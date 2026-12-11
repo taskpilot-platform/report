@@ -1,0 +1,11 @@
+flowchart TB
+    subgraph Build["Build stage"]
+        direction LR
+        Source["Backend source"]:::person --> Maven["Maven build<br/>Java 21"]:::backend --> Jar["taskpilot-app<br/>JAR"]:::process
+    end
+    subgraph Runtime["Runtime stage"]
+        direction LR
+        JRE["JRE Alpine<br/>runtime"]:::backend --> NonRoot["Non-root<br/>appuser"]:::process --> Port["SERVER_PORT<br/>EXPOSE 7860"]:::process
+    end
+    Build --> Runtime
+    Runtime --> HF(["Hugging Face Space<br/>serves the container"]):::ok

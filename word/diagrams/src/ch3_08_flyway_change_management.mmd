@@ -1,0 +1,12 @@
+flowchart TB
+    subgraph Author["Authoring and build"]
+        direction LR
+        Dev["Developer creates<br/>V__*.sql migration"]:::person --> Repo["Git repository"]:::external --> Build["Build / deploy<br/>backend"]:::app
+    end
+    Author --> Flyway["Flyway startup validation"]:::backend
+    Flyway --> History[("flyway_schema_history")]:::data
+    Flyway --> Apply["Apply pending migrations"]:::backend
+    History --> Validate["Checksum + success state"]:::process
+    Apply --> Schema[("PostgreSQL schema")]:::data
+    Validate --> App(["Spring Boot starts<br/>with valid schema"]):::ok
+    Schema --> App

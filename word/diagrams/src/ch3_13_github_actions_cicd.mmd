@@ -1,0 +1,9 @@
+flowchart TB
+    subgraph CI["Build and test"]
+        direction LR
+        Push(["Push / PR /<br/>manual trigger"]):::person --> Checkout["Checkout code"]:::backend --> Java["Setup Java 21"]:::backend --> Test["mvn clean test"]:::backend
+    end
+    CI --> Gate{"Main branch<br/>deploy?"}:::warn
+    Gate -->|Yes| Sync["Sync to Hugging Face Space"]:::backend
+    Gate -->|No| Report(["Report CI result"]):::process
+    Sync --> Backend(["Backend Space<br/>rebuilds Docker"]):::ok

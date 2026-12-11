@@ -1,0 +1,9 @@
+flowchart TB
+    U(["User"]):::person --> P["Prompt / request"]:::app
+    P --> L["LLM interprets intent"]:::backend
+    L -->|needs data| T["Proposed tool call<br/>+ arguments"]:::process
+    T --> V["Backend validates schema<br/>and permissions"]:::backend
+    V --> E["Execute domain function"]:::backend
+    E --> R["Structured result"]:::data
+    R -->|result returned to LLM| L
+    L -->|enough information| F(["Final response to user"]):::ok

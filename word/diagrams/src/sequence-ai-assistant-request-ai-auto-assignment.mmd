@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    actor PM as Project Manager
+    participant TV as TaskDetailView
+    participant AC as AIChatController
+    participant DB as Database<br/>(TASKS, PROJECT_MEMBERS,<br/>USER_SKILLS, USERS,<br/>SYSTEM_SETTINGS)
+    participant LG as AI_LOGS
+    PM->>TV: Click "AI Auto-Assign" on task
+    TV->>AC: Request AI assignment (project_id, task_id)
+    AC->>DB: Query task details (required_skills, difficulty)
+    DB-->>AC: Task data
+    AC->>DB: Query heuristic weights and AI configuration
+    DB-->>AC: Weights and config
+    AC->>DB: Query project members, skills and current_workload
+    DB-->>AC: Members, skills and workloads data
+    AC->>AC: AI algorithm: calculate matching score per member<br/>(skills fit × availability × heuristic weights)
+    AC->>LG: Insert log (reasoning, action_taken, tool_output)
+    LG-->>AC: Log saved
+    AC-->>TV: AI recommendation (ranked member list with scores)
+    TV-->>PM: Display AI suggestion<br/>(recommended member, score, reasoning)
+    PM->>TV: Accept or reject suggestion
+    alt Accept
+        PM->>TV: Confirm assignment
+        TV->>AC: Confirm assignment
+        AC->>DB: Update assignee_id and assignee workload
+        DB-->>AC: Updated
+        AC-->>TV: Assignment confirmed
+        TV-->>PM: Display success
+    else Reject
+        TV->>TV: Close suggestion panel
+    end

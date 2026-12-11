@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant CV as CreateTaskView
+    participant TC as TaskController
+    participant T as TASKS table
+    U->>CV: Click "Create Task"
+    CV->>TC: Initialize create (project_id, parent_id?)
+    TC-->>CV: Form ready
+    CV-->>U: Display create task form<br/>(title, description, priority, sprint, tags, difficulty_level,<br/>required_skills, assignee, reporter, start/due date)
+    U->>CV: Enter task information
+    U->>CV: Click "Create"
+    CV->>CV: Validate data
+    break Invalid data
+        CV-->>U: Display validation errors
+    end
+    CV->>TC: Send create request
+    TC->>T: Insert new task
+    T->>T: Insert record (status = TODO)
+    T-->>TC: Task created
+    TC-->>CV: Success notification
+    CV-->>U: Display success and redirect

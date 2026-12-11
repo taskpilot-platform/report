@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant TV as TaskDetailView
+    participant TC as TaskController
+    participant PM as PROJECT_MEMBERS table
+    participant T as TASKS table
+    participant US as USERS table
+    U->>TV: Click "Assign" on task
+    TV->>TC: Request assignable members (project_id, task_id)
+    TC->>PM: Query project members
+    PM->>PM: Query by project_id (join users)
+    PM-->>TC: Members list
+    TC-->>TV: Assignable members
+    TV-->>U: Display assignment form<br/>(assignee dropdown, reporter dropdown)
+    U->>TV: Select assignee and/or reporter
+    U->>TV: Click "Save"
+    TV->>TC: Send assign request
+    TC->>T: Update assignee_id and/or reporter_id
+    T->>T: Update record, set updated_at = NOW()
+    T-->>TC: Update successful
+    TC->>US: Update assignee current_workload
+    US->>US: Recalculate workload
+    US-->>TC: Workload updated
+    TC-->>TV: Success notification
+    TV-->>U: Display updated assignment

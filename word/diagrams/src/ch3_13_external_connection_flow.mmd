@@ -1,0 +1,9 @@
+flowchart TB
+    FE["Frontend SPA"]:::app -->|REST| BE["Backend"]:::backend
+    BE -->|SSE| FE
+    BE --> DB[("PostgreSQL")]:::data
+    BE --> S3[("Supabase<br/>Storage")]:::data
+    BE --> Mail["Brevo SMTP"]:::external
+    BE --> Push["OneSignal API"]:::external
+    BE --> AI["AI providers"]:::external
+    Push --> Browser(["Browser / device<br/>push"]):::ok

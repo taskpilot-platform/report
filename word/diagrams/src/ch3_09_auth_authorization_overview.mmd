@@ -1,0 +1,15 @@
+flowchart TB
+    subgraph S1["1. Authentication"]
+        direction LR
+        Login(["Login"]):::person --> Auth["Authenticate<br/>email / password"]:::backend --> JWT["Issue access JWT<br/>+ refresh token"]:::backend
+    end
+    subgraph S2["2. Request validation"]
+        direction LR
+        Req["Request with<br/>Bearer token"]:::app --> Filter["JWT filter<br/>+ blocklist check"]:::backend
+    end
+    subgraph S3["3. Authorization"]
+        direction LR
+        SysRole["System role<br/>ADMIN / USER"]:::process --> ProjRole["Project role<br/>MANAGER / MEMBER"]:::process --> Rule["Service checks<br/>membership and rules"]:::backend
+    end
+    Res(["Project / task / comment<br/>/ AI resource"]):::ok
+    S1 --> S2 --> S3 --> Res

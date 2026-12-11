@@ -1,0 +1,16 @@
+flowchart TB
+    subgraph G1["1. Collect data"]
+        direction LR
+        Task["Task to assign"]:::person --> Members["Load project<br/>members"]:::backend --> Filter["Filter DEACTIVATED<br/>/ OOO"]:::backend --> Data["Collect skill,<br/>workload, performance"]:::backend
+    end
+    subgraph G2["2. Score"]
+        direction LR
+        Norm["Compute and<br/>normalize F, L, P"]:::process --> Mode["Select mode<br/>BALANCED / URGENT<br/>/ TRAINING"]:::process --> Score["Score = w_fit·F<br/>− w_load·L + w_perf·P"]:::warn --> Rank["Rank candidates"]:::process
+    end
+    subgraph G3["3. Return"]
+        direction LR
+        Explain["Return component<br/>scores and explanation"]:::backend --> Confirm{"AI flow<br/>writes data?"}:::warn
+        Confirm -->|Yes| Pending(["Pending confirmation"]):::warn
+        Confirm -->|No| Result(["Recommendation list"]):::ok
+    end
+    G1 --> G2 --> G3

@@ -1,0 +1,8 @@
+flowchart TB
+    A(["User requests AI help"]):::person --> B["AI proposes<br/>a write action"]:::backend
+    B --> C["Backend creates<br/>pending action"]:::backend
+    C --> D["Frontend shows preview"]:::app
+    D --> E{"User confirms?"}:::warn
+    E -->|Yes| F["Backend checks permissions<br/>and executes"]:::backend
+    E -->|No| G(["Cancel action"]):::process
+    F --> H(["Write log / update data"]):::ok

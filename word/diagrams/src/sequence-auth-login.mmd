@@ -1,0 +1,37 @@
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant SI as SignInView
+    participant HV as HomeView
+    participant AC as AuthController
+    participant DB as USER table
+    U->>SI: Access sign in page
+    SI-->>U: Display sign in form
+    U->>SI: Enter username/email and password
+    U->>SI: Click "Sign In"
+    SI->>SI: Validate data format
+    break Invalid data format
+        SI-->>U: Display error notification
+    end
+    SI->>AC: Send login request
+    AC->>DB: Query user by username or email
+    DB-->>AC: Find user and get password hash
+    break User not found
+        AC-->>SI: Error notification
+        SI-->>U: Display "Username/Email or password incorrect" error
+    end
+    AC->>AC: Verify password hash
+    break Password incorrect
+        AC-->>SI: Error notification
+        SI-->>U: Display "Username/Email or password incorrect" error
+    end
+    AC->>DB: Check account lock status (is_lock)
+    DB-->>AC: Account status
+    break Account locked
+        AC-->>SI: Error notification
+        SI-->>U: Display "Account locked. Please contact support" error
+    end
+    AC->>AC: Generate JWT token
+    AC-->>SI: Success with JWT token
+    SI->>HV: Redirect to home page
+    HV-->>U: Display home view

@@ -1,0 +1,22 @@
+flowchart TB
+    Users(["Guest / Admin / PM / Member"]):::person --> Browser["Web browser"]:::app
+    Browser --> FE
+    GH["GitHub Actions"]:::external --> TP
+    subgraph TP["TaskPilot system boundary"]
+        direction LR
+        FE["React SPA"]:::app -->|REST API / SSE| BE["Spring Boot<br/>Modular Monolith"]:::backend
+    end
+    subgraph Data["Data and storage"]
+        direction TB
+        PG[("Supabase<br/>PostgreSQL")]:::data
+        Storage[("Supabase<br/>Storage")]:::data
+        Redis[("Redis")]:::data
+    end
+    subgraph Ext["External services"]
+        direction TB
+        Brevo["Brevo<br/>email"]:::external
+        OneSignal["OneSignal<br/>push"]:::external
+        Providers["Gemini / GitHub<br/>Models / Groq"]:::external
+    end
+    TP --> Data
+    TP --> Ext

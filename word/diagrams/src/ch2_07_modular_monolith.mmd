@@ -1,0 +1,13 @@
+flowchart TB
+    subgraph APP["Single application process · one deployable artifact"]
+        Shell["Application shell<br/>Spring Boot entrypoint"]:::backend
+        subgraph Modules["Modules"]
+            direction LR
+            Users["Users module<br/>Auth, profiles, skills"]:::app
+            Projects["Projects module<br/>Projects, sprints, tasks"]:::app
+            AI["AI module<br/>Copilot, tools, routing"]:::app
+        end
+        Contracts["Internal contracts / ports<br/>DTOs and interfaces keep module<br/>dependencies explicit"]:::process
+        Shell --> Modules
+        Modules --> Contracts
+    end
