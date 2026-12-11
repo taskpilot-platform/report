@@ -27,7 +27,7 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
-from docx.shared import Cm, Pt
+from docx.shared import Cm, Pt, Twips
 
 FONT = "Times New Roman"
 TEXT_WIDTH_CM = 21.0 - 3.5 - 2.0
@@ -111,7 +111,7 @@ def configure_styles(doc: Document) -> None:
     pf = normal.paragraph_format
     pf.line_spacing = 1.5
     pf.space_before = Pt(0)
-    pf.space_after = Pt(6)
+    pf.space_after = Pt(4)
     pf.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 
     title = styles["Title"]
@@ -181,8 +181,8 @@ def configure_styles(doc: Document) -> None:
     set_fonts(caption.element)
     caption.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
     caption.paragraph_format.line_spacing = 1.0
-    caption.paragraph_format.space_before = Pt(6)
-    caption.paragraph_format.space_after = Pt(10)
+    caption.paragraph_format.space_before = Pt(3)
+    caption.paragraph_format.space_after = Pt(6)
 
     # Style used for every table cell: 12 pt, single spacing, left aligned.
     if "Table Text" in [s.name for s in styles]:
@@ -195,8 +195,18 @@ def configure_styles(doc: Document) -> None:
     set_fonts(table_text.element)
     table_text.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
     table_text.paragraph_format.line_spacing = 1.0
-    table_text.paragraph_format.space_before = Pt(2)
-    table_text.paragraph_format.space_after = Pt(2)
+    table_text.paragraph_format.space_before = Pt(1)
+    table_text.paragraph_format.space_after = Pt(1)
+
+    # Big tables (many rows or many columns) use 11 pt to stay compact.
+    if "Table Text Small" in [x.name for x in styles]:
+        small = styles["Table Text Small"]
+    else:
+        small = styles.add_style("Table Text Small", 1)
+    small.base_style = table_text
+    small.font.name = FONT
+    small.font.size = Pt(11)
+    set_fonts(small.element)
 
 
 def configure_heading_numbering(doc: Document) -> None:
@@ -265,21 +275,104 @@ def classify_headings(doc: Document) -> None:
 
 
 # --------------------------------------------------------------------------- tables
+TEXT_WIDTH_TWIPS = 8780  # 15.5 cm
+MAX_WORD_MIN_CM = 3.0  # cap on the width reserved for one long unbreakable token in a body cell
+
+
+def _cell_text(tc) -> str:
+    return "".join(t.text or "" for t in tc.iter(qn("w:t"))).strip()
+
+
+def text_width_cm(text: str, font_pt: float, bold: bool = False) -> float:
+    """Width of a string in Times New Roman, from per-character widths (in em)."""
+    em = 0.0
+    for ch in text:
+        if ch.isupper():
+            em += 0.70
+        elif ch.isdigit():
+            em += 0.50
+        elif ch == " ":
+            em += 0.25
+        elif ch.isalpha():
+            em += 0.46
+        else:
+            em += 0.42
+    return em * font_pt * 0.03528 * (1.08 if bold else 1.0)
+
+
+def column_widths(rows: list[list[str]], font_pt: float) -> list[int]:
+    """Column widths (twips) that fit the text: every column at least as wide as its longest word
+    (so words are never cut), the remaining width shared by how much text the column holds.
+    The first row is the bold header."""
+    pad = 0.42  # cell margins left + right, plus a little slack
+    ncols = max(len(r) for r in rows)
+    mins, prefs = [], []
+    for c in range(ncols):
+        col = [(r[c], i == 0) for i, r in enumerate(rows) if c < len(r)]
+        def longest(rows_):
+            return max(
+                (text_width_cm(w, font_pt, bold) for t, bold in rows_ for w in re.split(r"[\s​]+", t) if w),
+                default=0.5,
+            )
+
+        header_word = longest([x for x in col if x[1]])
+        body_word = min(longest([x for x in col if not x[1]]), MAX_WORD_MIN_CM)  # a very long token may wrap
+        longest_word = max(header_word, body_word)
+        widths_ = [text_width_cm(t, font_pt, bold) for t, bold in col]
+        avg = sum(widths_) / len(widths_)
+        mins.append(longest_word * 1.10 + pad)
+        prefs.append(min(0.7 * avg + 0.3 * max(widths_), 22.0) + pad)
+    total = TEXT_WIDTH_TWIPS / 567
+    if sum(mins) >= total:
+        widths = [m * total / sum(mins) for m in mins]
+    else:
+        extra = total - sum(mins)
+        need = [max(p - m, 0.0) for p, m in zip(prefs, mins)]
+        if sum(need) <= extra:
+            spare = extra - sum(need)
+            widths = [m + n + spare * p / sum(prefs) for m, n, p in zip(mins, need, prefs)]
+        else:
+            widths = [m + extra * n / sum(need) for m, n in zip(mins, need)]
+    twips = [int(round(w * 567)) for w in widths]
+    twips[-1] += TEXT_WIDTH_TWIPS - sum(twips)
+    return twips
+
+
+def apply_column_widths(table, font_pt: float) -> None:
+    tbl = table._tbl
+    row_cells = [list(tr.tc_lst) for tr in tbl.tr_lst]
+    if not row_cells or any(len(r) != len(row_cells[0]) for r in row_cells):
+        return  # merged cells: leave the layout to Word
+    widths = column_widths([[_cell_text(tc) for tc in r] for r in row_cells], font_pt)
+    grid = tbl.tblGrid
+    for col in list(grid):
+        grid.remove(col)
+    for w in widths:
+        col = OxmlElement("w:gridCol")
+        col.set(qn("w:w"), str(w))
+        grid.append(col)
+    for r in row_cells:
+        for tc, w in zip(r, widths):
+            tc.get_or_add_tcPr().width = Twips(w)
+
+
 def style_tables(doc: Document) -> None:
     border = '<w:{0} w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
     for table in doc.tables:
         tbl = table._tbl
+        small = len(table.rows) > 12 or len(table.columns) >= 5
+        cell_style = doc.styles["Table Text Small" if small else "Table Text"]
         tbl_pr = tbl.tblPr
         for child in list(tbl_pr):
             tbl_pr.remove(child)
         for xml in (
-            '<w:tblW %s w:w="5000" w:type="pct"/>',
+            '<w:tblW %s w:w="8780" w:type="dxa"/>',
             '<w:tblBorders %s>'
             + "".join(border.format(side) for side in ("top", "left", "bottom", "right", "insideH", "insideV"))
             + "</w:tblBorders>",
-            '<w:tblLayout %s w:type="autofit"/>',
-            '<w:tblCellMar %s><w:top w:w="40" w:type="dxa"/><w:left w:w="100" w:type="dxa"/>'
-            '<w:bottom w:w="40" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar>',
+            '<w:tblLayout %s w:type="fixed"/>',
+            '<w:tblCellMar %s><w:top w:w="25" w:type="dxa"/><w:left w:w="90" w:type="dxa"/>'
+            '<w:bottom w:w="25" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar>',
             '<w:tblLook %s w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" '
             'w:noHBand="0" w:noVBand="1"/>',
         ):
@@ -303,11 +396,12 @@ def style_tables(doc: Document) -> None:
                     else:
                         tc_pr.append(shd)
                 for para in cell.paragraphs:
-                    para.style = doc.styles["Table Text"]
+                    para.style = cell_style
                     if r_index == 0:
                         para.alignment = WD_ALIGN_PARAGRAPH.CENTER
                         for run in para.runs:
                             run.font.bold = True
+        apply_column_widths(table, 11 if small else 12)
 
 
 def split_flow_cells(doc: Document) -> None:
@@ -411,8 +505,8 @@ def style_pictures(doc: Document) -> None:
             para.alignment = WD_ALIGN_PARAGRAPH.CENTER
             para.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
             para.paragraph_format.keep_with_next = True
-            para.paragraph_format.space_before = Pt(6)
-            para.paragraph_format.space_after = Pt(4)
+            para.paragraph_format.space_before = Pt(3)
+            para.paragraph_format.space_after = Pt(2)
 
 
 # --------------------------------------------------------------------------- cover & sections
