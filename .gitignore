@@ -17,4 +17,5 @@ scratch/
 word/tmp/
 word/diagrams/out/
 !word/template/*.docx
+!word/output/*.docx
 __pycache__/

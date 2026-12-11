@@ -8,6 +8,7 @@ Thư mục này tạo ra một bản Word chỉnh sửa được từ chính mã
 | --- | --- |
 | `build_report_docx.py` | Đọc `src/*.typ`, đổi sang Markdown, gọi Pandoc, rồi gọi hậu xử lý. |
 | `report_docx_postprocess.py` | Áp quy định UIT: trang bìa, lề, font, heading tự đánh số, số trang, bảng có viền. |
+| `output/` | Bản Word mới nhất đã build sẵn (`DA1_BaoCao_TaskPilot.docx`), để chia sẻ và xem ngay mà không cần cài công cụ. Build lại bằng lệnh bên dưới rồi commit đè lên file này. |
 | `template/` | Hai file mẫu của UIT. Phụ lục 2 (mẫu báo cáo) là reference-doc cho Pandoc; Phụ lục 1 (quy định trình bày) chỉ để tham khảo. |
 | `diagrams/` | Sơ đồ vẽ lại bằng Mermaid (`src/*.mmd`) và script `render.py` xuất ra PNG. |
 
@@ -52,6 +53,13 @@ Ghi chú:
 - Phần Phụ lục (`src/appendix/`) hiện chưa được đưa vào bản Word.
 - `*.docx` bị bỏ qua bởi `.gitignore` (trừ `word/template/`), vì bản Word là sản phẩm sinh ra, không phải nguồn.
 - File `template/uit_phu_luc_1_...docx` (quy định trình bày) chỉ để tham khảo, code không đọc nó.
+
+## Độ dài và bố cục bảng
+
+Bản Word dài khoảng 137 trang, trong đó phần nội dung chính (từ Tóm tắt đến hết Chương 5) khoảng 117 trang. Để giữ độ dài này mà vẫn đúng quy định (Times New Roman 13, dãn dòng 1.5 cho văn bản):
+
+- Độ rộng từng cột bảng được tính từ nội dung (`column_widths` trong `report_docx_postprocess.py`): mỗi cột đủ rộng để không cắt đôi từ, phần còn lại chia theo lượng chữ. Bảng lớn (hơn 12 dòng hoặc từ 5 cột) dùng cỡ chữ 11, bảng còn lại dùng 12.
+- Khoảng cách trong sequence diagram được nén trong `diagrams/config.json` để sơ đồ thấp hơn mà chữ vẫn đọc được.
 
 ## Lưu ý về file mẫu UIT
 

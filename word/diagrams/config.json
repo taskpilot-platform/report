@@ -42,12 +42,16 @@
   "sequence": {
     "useMaxWidth": false,
     "mirrorActors": false,
-    "actorMargin": 25,
-    "messageMargin": 26,
+    "actorMargin": 22,
+    "messageMargin": 18,
     "wrap": true,
     "width": 150,
     "diagramMarginX": 20,
-    "diagramMarginY": 20
+    "diagramMarginY": 20,
+    "boxMargin": 6,
+    "noteMargin": 8,
+    "boxTextMargin": 4,
+    "bottomMarginAdj": 1
   },
   "er": {
     "useMaxWidth": false,
