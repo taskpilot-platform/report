@@ -12,3 +12,9 @@ discovered_metadata.json
 *.docx
 *.doc
 scratch/
+
+# Word export (word/)
+word/tmp/
+word/diagrams/out/
+!word/template/*.docx
+__pycache__/

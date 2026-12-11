@@ -1,0 +1,18 @@
+flowchart TB
+    User(["User browser"]):::person --> FEHost["Netlify<br/>frontend hosting"]:::app
+    FEHost --> SPA["React / Vite<br/>static SPA"]:::app
+    SPA -->|REST API / SSE| HF["Hugging Face Space<br/>Docker backend"]:::backend
+    GH["GitHub Actions"]:::external --> HF
+    subgraph Managed["Managed services"]
+        direction LR
+        PG[("Supabase<br/>PostgreSQL")]:::data
+        Storage[("Supabase S3<br/>Storage")]:::data
+        Brevo["Brevo SMTP"]:::external
+        OS["OneSignal"]:::external
+        AI["Gemini / GitHub<br/>Models / Groq"]:::external
+    end
+    HF --> PG
+    HF --> Storage
+    HF --> Brevo
+    HF --> OS
+    HF --> AI

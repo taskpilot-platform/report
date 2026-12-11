@@ -1,0 +1,9 @@
+flowchart TB
+    Dev(["Developer"]):::person -->|git push| Repo["GitHub repository"]:::external
+    Repo --> Build
+    subgraph GA["GitHub Actions CI/CD"]
+        direction LR
+        Build["1. Build & test"]:::backend --> Pack["2. Docker package"]:::backend
+    end
+    Build -->|Deploy SPA| FE["Frontend hosting"]:::app
+    Pack -->|Deploy image| BE["Backend container"]:::app

@@ -1,0 +1,10 @@
+flowchart TB
+    Code(["Feature complete"]):::ok
+    Code --> API["API testing<br/>Postman"]:::app
+    Code --> UI["Browser UI testing"]:::app
+    Code --> DBCheck["Data validation<br/>DBeaver / Supabase"]:::app
+    API --> CI["GitHub Actions"]:::external
+    UI --> CI
+    DBCheck --> CI
+    CI --> FE["Deploy frontend<br/>Netlify"]:::backend
+    CI --> BE["Deploy backend<br/>Hugging Face Space"]:::backend

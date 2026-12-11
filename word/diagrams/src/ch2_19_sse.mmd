@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant C as Frontend client<br/>EventSource API
+    participant S as Backend server<br/>SseEmitter
+    C->>S: 1. HTTP GET (Accept: text/event-stream)
+    S-->>C: 2. HTTP 200 OK (Content-Type: text/event-stream)
+    loop persistent stream
+        S-->>C: data: {"event":"AI_STREAM",<br/>"chunk":"Here is the task..."}
+        S-->>C: data: {"event":"KANBAN_UPDATE",<br/>"taskId":42}
+    end
+    Note over C,S: 3. Persistent uni-directional stream over a single TCP connection

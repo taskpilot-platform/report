@@ -1,0 +1,23 @@
+flowchart LR
+    Admin(["Admin"]):::person
+    PM(["Project Manager"]):::person
+    Member(["Project Member"]):::person
+    SysActor(["System<br/>(external services)"]):::external
+    PM -->|is a| Member
+    subgraph SYS["TaskPilot system"]
+        direction TB
+        ADM["<b>System administration</b><br/>Manage system skill directory<br/>Configure system parameters<br/>Manage system users<br/>View AI activity logs"]:::backend
+        ACC["<b>Access and profile</b><br/>Authenticate account<br/>Recover password (extends Authenticate)<br/>Manage profile<br/>Manage personal skills"]:::app
+        DEL["<b>Project delivery</b><br/>Manage projects<br/>Manage tasks / Kanban<br/>Manage comments<br/>Manage notifications"]:::app
+        PLAN["<b>Project planning</b><br/>Manage project members<br/>Manage sprints<br/>AI assignment recommendation"]:::warn
+        AIA["<b>AI assistant</b><br/>Create AI chat session<br/>Chat with AI Copilot<br/>View chat history<br/>Pending action confirmation<br/>(extends Chat and AI recommendation;<br/>recommendation includes Chat)"]:::data
+    end
+    Admin --> ADM
+    Admin -->|authenticate, profile| ACC
+    Admin -->|notifications| DEL
+    Member --> ACC
+    Member --> DEL
+    Member --> AIA
+    PM --> PLAN
+    SysActor -->|notifications| DEL
+    SysActor -->|AI providers| AIA

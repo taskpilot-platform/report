@@ -1,0 +1,11 @@
+flowchart TB
+    Registry["Tool Calling Registry"]:::backend
+    Registry --> Read["Read tools"]:::app
+    Registry --> Write["Write-action tools"]:::warn
+    Registry --> Control["Confirm / cancel tools"]:::process
+    Read --> PQ["Project / task /<br/>workload query"]:::process
+    Read --> CQ["Comment /<br/>sprint query"]:::process
+    Write --> Pending["Create pending action"]:::warn
+    Pending --> Confirm["User confirmation"]:::person
+    Confirm --> Domain["Domain service<br/>through ports"]:::backend
+    Domain --> DB[("PostgreSQL")]:::data

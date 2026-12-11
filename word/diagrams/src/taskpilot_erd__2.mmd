@@ -1,0 +1,37 @@
+---
+title: "(b) Công việc: dự án, sprint, task, nhãn và kỹ năng yêu cầu"
+---
+erDiagram
+    direction LR
+    projects ||--o{ tasks : "contains"
+    projects ||--o{ labels : "defines"
+    sprints |o--o{ tasks : "groups"
+    tasks |o--o{ tasks : "parent of"
+    tasks ||--o{ task_labels : "tagged"
+    labels ||--o{ task_labels : "applied"
+    tasks ||--o{ task_required_skills : "requires"
+    skills ||--o{ task_required_skills : "needed by"
+    tasks {
+        bigint id PK
+        bigint project_id FK
+        bigint sprint_id FK
+        bigint parent_id FK
+        bigint assignee_id FK
+        bigint reporter_id FK
+        varchar title
+        enum status
+        enum priority
+    }
+    labels {
+        bigint id PK
+        bigint project_id FK
+        varchar name
+    }
+    task_labels {
+        bigint task_id PK, FK
+        bigint label_id PK, FK
+    }
+    task_required_skills {
+        bigint task_id PK, FK
+        bigint skill_id PK, FK
+    }

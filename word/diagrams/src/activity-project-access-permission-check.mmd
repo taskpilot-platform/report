@@ -1,0 +1,12 @@
+flowchart TB
+    Start(["User sends request<br/>to a project resource"]):::person --> Auth["Read authenticated user from JWT"]:::backend
+    Auth --> V1{"User valid?"}:::warn
+    V1 -->|No| E401(["401 Unauthorized"]):::bad
+    V1 -->|Yes| Load["Load target project / resource"]:::backend
+    Load --> V2{"Resource exists?"}:::warn
+    V2 -->|No| E404(["404 Not Found"]):::bad
+    V2 -->|Yes| Role["Check system role and project membership"]:::backend
+    Role --> V3{"Allowed?"}:::warn
+    V3 -->|No| E403(["403 Forbidden"]):::bad
+    V3 -->|"Yes: ADMIN or sufficient project role"| Exec["Execute domain operation"]:::backend
+    Exec --> OK(["200 OK, return response"]):::ok

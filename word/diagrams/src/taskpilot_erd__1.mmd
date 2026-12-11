@@ -1,0 +1,55 @@
+---
+title: "(a) Người dùng, kỹ năng và dự án"
+---
+erDiagram
+    direction LR
+    users ||--o{ refresh_tokens : "has"
+    users ||--o{ password_reset_tokens : "has"
+    users ||--o{ user_skills : "owns"
+    skills ||--o{ user_skills : "rated in"
+    users ||--o{ project_members : "joins"
+    projects ||--o{ project_members : "has"
+    projects ||--o{ sprints : "plans"
+    users {
+        bigint id PK
+        varchar email UK
+        varchar full_name
+        enum role
+        enum status
+        int current_workload
+    }
+    refresh_tokens {
+        bigint id PK
+        bigint user_id FK
+    }
+    password_reset_tokens {
+        bigint id PK
+        bigint user_id FK
+    }
+    skills {
+        bigint id PK
+        varchar name UK
+    }
+    user_skills {
+        bigint user_id PK, FK
+        bigint skill_id PK, FK
+        int level
+    }
+    projects {
+        bigint id PK
+        varchar name
+        enum status
+        enum heuristic_mode
+    }
+    project_members {
+        bigint project_id PK, FK
+        bigint user_id PK, FK
+        enum role
+        float performance_score
+    }
+    sprints {
+        bigint id PK
+        bigint project_id FK
+        varchar name
+        enum status
+    }

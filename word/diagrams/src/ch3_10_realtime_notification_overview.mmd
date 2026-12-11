@@ -1,0 +1,8 @@
+flowchart TB
+    Event(["Business event"]):::person --> Save[("notifications table")]:::data
+    Save --> SSE["SSE emitter<br/>per user"]:::backend
+    Save --> Push["OneSignal<br/>(if configured)"]:::external
+    SSE --> Online["User online in app"]:::app
+    Push --> Offline["Registered browser<br/>/ device"]:::app
+    Online --> UI(["Update badge /<br/>notification panel"]):::ok
+    Offline --> Browser(["Push notification"]):::ok

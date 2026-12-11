@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    actor PM as Project Manager
+    participant PL as ProjectListView
+    participant CV as CreateProjectView
+    participant PC as ProjectController
+    participant P as PROJECTS table
+    participant M as PROJECT_MEMBERS table
+    PM->>PL: Click "Create Project"
+    PL->>CV: Navigate to create form
+    CV-->>PM: Display create project form<br/>(name, description, start/end date, heuristic_mode)
+    PM->>CV: Enter project information
+    PM->>CV: Click "Create"
+    CV->>CV: Validate data
+    break Invalid data
+        CV-->>PM: Display validation errors
+    end
+    CV->>PC: Send create request
+    PC->>P: Insert new project
+    P->>P: Insert record (status = ACTIVE)
+    P-->>PC: Project created with id
+    PC->>M: Add creator as project member
+    M->>M: Insert record (role = MANAGER)
+    M-->>PC: Member added
+    PC-->>CV: Success notification
+    CV-->>PM: Display success message
+    CV->>PL: Redirect to project list

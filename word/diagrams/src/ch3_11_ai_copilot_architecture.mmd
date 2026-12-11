@@ -1,0 +1,28 @@
+flowchart TB
+    User(["User"]):::person --> FE["AI chat UI"]:::app
+    FE -->|REST / SSE| AI
+    subgraph Backend["Backend-controlled boundary"]
+        AI["taskpilot-ai module"]:::backend
+        subgraph Core["AI services"]
+            direction LR
+            Memory["Session, messages,<br/>memories"]:::process
+            Router["Smart routing"]:::process
+            Tools["Tool registry"]:::process
+            Logs["AI logs / requests"]:::process
+        end
+        Pending["Pending action<br/>confirmation"]:::warn
+        Contracts["taskpilot-contracts"]:::process
+        subgraph Mods["Domain modules"]
+            direction LR
+            Projects["Projects module"]:::backend
+            Users["Users module"]:::backend
+        end
+        AI --> Core
+        Tools --> Pending
+        Tools --> Contracts
+        Contracts --> Projects
+        Contracts --> Users
+    end
+    Router --> Providers["Gemini / GitHub Models<br/>/ Groq"]:::external
+    Projects --> DB[("PostgreSQL")]:::data
+    Users --> DB

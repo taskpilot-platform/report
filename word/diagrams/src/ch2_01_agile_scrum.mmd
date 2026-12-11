@@ -1,0 +1,24 @@
+block-beta
+    columns 5
+    Init(["Initial planning"]) Plan["Planning"] Req["Requirements"] Ana["Analysis & design"] space
+    space Eval["Evaluation"] Test["Testing"] Impl["Implementation"] Deploy(["Deployment"])
+    Init --> Plan
+    Plan --> Req
+    Req --> Ana
+    Ana --> Impl
+    Impl --> Test
+    Test --> Eval
+    Eval --> Plan
+    Impl --> Deploy
+    classDef warn fill:#fffbeb,stroke:#d97706,color:#78350f,stroke-width:1.5px
+    classDef app fill:#eef6ff,stroke:#2563eb,color:#172554,stroke-width:1.5px
+    classDef proc fill:#f8fafc,stroke:#64748b,color:#0f172a,stroke-width:1.5px
+    classDef person fill:#fff7ed,stroke:#f97316,color:#7c2d12,stroke-width:1.5px
+    classDef ok fill:#f0fdf4,stroke:#16a34a,color:#14532d,stroke-width:1.5px
+    classDef be fill:#eef2ff,stroke:#4f46e5,color:#1e1b4b,stroke-width:1.5px
+    class Init person
+    class Plan warn
+    class Req,Ana app
+    class Impl be
+    class Test,Eval proc
+    class Deploy ok

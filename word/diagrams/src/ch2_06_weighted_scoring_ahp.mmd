@@ -1,0 +1,12 @@
+flowchart TB
+    subgraph Weights["Weights"]
+        direction TB
+        Crit["Criteria<br/>Fit, Load, Performance"]:::app --> AHP["AHP derives<br/>initial weights"]:::backend --> W["w_fit, w_load, w_perf"]:::process
+    end
+    subgraph Data["Candidate data"]
+        direction TB
+        Cand["Candidate + task data"]:::app --> Norm["Normalize<br/>F, L, P scores"]:::backend
+    end
+    Weights --> Score["Score = w_fit·F − w_load·L + w_perf·P"]:::warn
+    Data --> Score
+    Score --> Rank["Rank candidates"]:::backend --> Explain(["Explain recommendation"]):::ok

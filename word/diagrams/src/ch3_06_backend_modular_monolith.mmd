@@ -1,0 +1,23 @@
+flowchart TB
+    Client(["Frontend / client"]):::person --> Gateway["REST controllers<br/>+ SSE endpoints"]:::app
+    Gateway --> App
+    subgraph Runtime["Backend Spring Boot runtime"]
+        App["taskpilot-app"]:::backend
+        subgraph Modules["Maven modules"]
+            direction LR
+            Users["taskpilot-users"]:::backend
+            Projects["taskpilot-projects"]:::backend
+            AI["taskpilot-ai"]:::backend
+            Infra["taskpilot-infrastructure"]:::backend
+        end
+        Contracts["taskpilot-contracts<br/>shared ports and DTOs"]:::process
+    end
+    App --> Users
+    App --> Projects
+    App --> AI
+    App --> Infra
+    Users --> Contracts
+    Projects --> Contracts
+    AI --> Contracts
+    Infra --> Store[("PostgreSQL / Redis<br/>/ Storage")]:::data
+    AI --> Providers["AI providers"]:::external

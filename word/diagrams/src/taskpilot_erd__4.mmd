@@ -1,0 +1,42 @@
+---
+title: "(d) AI Copilot và cấu hình hệ thống"
+---
+erDiagram
+    users ||--o{ chat_sessions : "opens"
+    chat_sessions ||--o{ chat_messages : "contains"
+    chat_sessions ||--o| ai_chat_memories : "remembers"
+    chat_sessions ||--o{ ai_chat_requests : "triggers"
+    chat_sessions ||--o{ ai_logs : "logged in"
+    chat_messages |o--o{ ai_logs : "produces"
+    chat_sessions {
+        bigint id PK
+        bigint user_id FK
+        varchar title
+    }
+    chat_messages {
+        bigint id PK
+        bigint session_id FK
+        enum sender
+    }
+    ai_chat_memories {
+        bigint session_id PK, FK
+        text messages_json
+    }
+    ai_chat_requests {
+        bigint id PK
+        bigint session_id FK
+        bigint user_id FK
+        varchar phase
+    }
+    ai_logs {
+        bigint id PK
+        bigint project_id FK
+        bigint user_id FK
+        bigint session_id FK
+        bigint chat_message_id FK
+        varchar model_used
+    }
+    system_settings {
+        varchar key_name PK
+        jsonb value_json
+    }

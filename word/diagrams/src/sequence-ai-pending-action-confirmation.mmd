@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant FE as Frontend
+    participant AI as AIController /<br/>AIService
+    participant W as PendingAction<br/>Workflow
+    participant DS as DomainService<br/>and data
+    participant LOG as AI log
+    U->>FE: Ask AI to perform a write action
+    FE->>AI: Send chat/tool request
+    AI->>AI: Analyze request and tool call
+    AI->>W: Create pending action with preview and params
+    W->>LOG: Record pending action
+    W-->>AI: actionId and summary
+    AI-->>FE: Confirmation required
+    FE-->>U: Show Confirm / Cancel
+    alt User confirms
+        U->>FE: Confirm action
+        FE->>AI: POST /ai/actions/confirm
+        AI->>W: Check ownership, session, expiry
+        W->>DS: Execute write action
+        DS->>DS: Update domain data
+        DS-->>W: Execution result
+        W->>LOG: Record confirmed result
+        W-->>FE: Success
+        FE-->>U: Show updated state
+    else User cancels
+        U->>FE: Cancel action
+        FE->>AI: POST /ai/actions/cancel
+        AI->>W: Mark action canceled
+        W->>LOG: Record cancellation
+        W-->>FE: Canceled
+    end

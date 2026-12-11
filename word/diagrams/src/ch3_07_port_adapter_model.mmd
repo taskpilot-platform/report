@@ -1,0 +1,24 @@
+flowchart TB
+    subgraph Consumer["AI module"]
+        direction LR
+        Chat["Chat / tool workflow"]:::backend --> Need["Needs project, task<br/>and user context"]:::backend
+    end
+    subgraph Contracts["taskpilot-contracts (ports)"]
+        direction LR
+        UserPort["UserSkillPort /<br/>UserProfilePort"]:::process
+        ProjectPort["ProjectInsightsPort"]:::process
+        MemberPort["MemberAnalyticsPort"]:::process
+        TaskPort["TaskCommandPort"]:::process
+    end
+    subgraph Providers["Owning modules (adapters)"]
+        direction LR
+        UserAdapter["User adapters<br/>in users module"]:::app
+        ProjectAdapter["Project adapters<br/>in projects module"]:::app
+    end
+    Need --> UserPort
+    Need --> ProjectPort
+    Need --> TaskPort
+    UserPort -.->|implemented by| UserAdapter
+    ProjectPort -.->|implemented by| ProjectAdapter
+    MemberPort -.->|implemented by| ProjectAdapter
+    TaskPort -.->|implemented by| ProjectAdapter

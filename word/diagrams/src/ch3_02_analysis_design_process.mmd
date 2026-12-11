@@ -1,0 +1,11 @@
+flowchart TB
+    subgraph P1["Study and analysis"]
+        direction LR
+        S1["Survey tools<br/>Jira, Trello, Asana"]:::person --> S2["Requirements<br/>scope, workflows"]:::app --> S3["Use cases<br/>actors, boundary"]:::app
+    end
+    subgraph P2["System design"]
+        direction LR
+        S4["Architecture<br/>frontend, backend"]:::backend --> S5["Data model<br/>ERD, migration"]:::data --> S6["Behavior<br/>sequence, activity"]:::backend
+    end
+    S7["AI flow<br/>copilot, assignment"]:::warn
+    P1 --> P2 --> S7

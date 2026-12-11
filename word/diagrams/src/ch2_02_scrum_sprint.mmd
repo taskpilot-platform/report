@@ -1,0 +1,9 @@
+flowchart LR
+    PB[("Product backlog")]:::data --> SB["Sprint backlog"]:::app
+    subgraph Sprint["Sprint · 30 days"]
+        direction TB
+        Daily["Daily work cycle<br/>24 h"]:::backend
+        Daily -->|every day| Daily
+    end
+    SB --> Sprint
+    Sprint --> Inc(["Working increment<br/>of the software"]):::ok

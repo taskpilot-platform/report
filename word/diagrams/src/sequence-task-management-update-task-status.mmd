@@ -1,0 +1,13 @@
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant KV as KanbanView
+    participant TC as TaskController
+    participant T as TASKS table
+    U->>KV: Drag task card to new column
+    KV->>TC: Send status update<br/>(project_id, task_id, new_status)
+    TC->>T: Update task status and position
+    T->>T: Update status, position, updated_at
+    T-->>TC: Update successful
+    TC-->>KV: Success notification
+    KV-->>U: Confirm card in new column
