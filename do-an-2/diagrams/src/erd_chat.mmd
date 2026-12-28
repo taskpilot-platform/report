@@ -1,0 +1,45 @@
+erDiagram
+    projects ||--o{ project_chat_messages : "có"
+    project_files |o--o{ project_chat_messages : "đính kèm"
+    projects |o--o{ team_chat_rooms : "có thể thuộc"
+    team_chat_rooms ||--o{ team_chat_room_members : "gồm"
+    team_chat_rooms ||--o{ team_chat_messages : "chứa"
+    team_chat_messages |o--o{ team_chat_messages : "trả lời"
+    team_chat_messages ||--o{ team_chat_message_reactions : "nhận"
+    project_chat_messages {
+        bigint id PK
+        bigint project_id FK
+        bigint sender_id FK
+        text content
+        varchar message_type
+        bigint file_id FK
+    }
+    team_chat_rooms {
+        bigint id PK
+        bigint project_id FK
+        varchar name
+        varchar type
+        boolean is_private
+        bigint created_by FK
+    }
+    team_chat_room_members {
+        bigint id PK
+        bigint room_id FK
+        bigint user_id FK
+        varchar role
+        bigint last_read_message_id
+    }
+    team_chat_messages {
+        bigint id PK
+        bigint room_id FK
+        bigint sender_id FK
+        text content
+        bigint reply_to_id FK
+        boolean is_deleted
+    }
+    team_chat_message_reactions {
+        bigint id PK
+        bigint message_id FK
+        bigint user_id FK
+        varchar emoji
+    }

@@ -1,0 +1,4 @@
+# Giữ nguyên từng byte để ma-bam.txt vẫn khớp sau khi tải về máy khác
+evidence/danh-gia-rag/tai-lieu/** -text
+evidence/danh-gia-rag/cau-hoi.csv -text
+evidence/danh-gia-rag/tao_cau_hoi.py -text

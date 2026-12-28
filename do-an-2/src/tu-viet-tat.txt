@@ -1,0 +1,21 @@
+AHP | Analytic Hierarchy Process | Phương pháp so sánh từng cặp tiêu chí
+AI | Artificial Intelligence | Trí tuệ nhân tạo
+API | Application Programming Interface | Giao diện lập trình ứng dụng
+CI | Continuous Integration | Tự động dựng và kiểm thử mã nguồn
+CSDL | Cơ sở dữ liệu | Nơi lưu dữ liệu bền vững của hệ thống
+HNSW | Hierarchical Navigable Small World | Chỉ mục dạng đồ thị cho vector
+ICE | Interactive Connectivity Establishment | Cách tìm đường kết nối qua NAT
+JWT | JSON Web Token | Token có chữ ký, dùng để xác thực
+LLM | Large Language Model | Mô hình ngôn ngữ lớn
+MRR | Mean Reciprocal Rank | Trung bình nghịch đảo thứ hạng
+OAuth | Open Authorization | Chuẩn ủy quyền truy cập
+OGD | Online Gradient Descent | Cập nhật tham số sau từng mẫu dữ liệu
+OTLP | OpenTelemetry Protocol | Giao thức gửi log, metric và trace
+PKCE | Proof Key for Code Exchange | Chống đánh cắp mã ủy quyền
+RAG | Retrieval-Augmented Generation | Sinh câu trả lời từ tài liệu tìm được
+SFU | Selective Forwarding Unit | Máy chủ chuyển tiếp luồng video
+SSE | Server-Sent Events | Kênh đẩy dữ liệu về trình duyệt
+STOMP | Simple Text Oriented Messaging Protocol | Giao thức nhắn tin qua WebSocket
+STUN | Session Traversal Utilities for NAT | Giúp máy biết địa chỉ công khai
+TURN | Traversal Using Relays around NAT | Chuyển tiếp khi không nối trực tiếp
+WebRTC | Web Real-Time Communication | Âm thanh, hình ảnh thời gian thực

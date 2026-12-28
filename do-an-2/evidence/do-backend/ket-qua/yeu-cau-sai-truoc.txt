@@ -1,0 +1,18 @@
+san sang sau 1 giay
+DAT  403 (dung ra 403) | DEF-002 nguoi ngoai xin goi y | You are not a member of this project
+SAI  200 (dung ra 403) | DEF-002 thanh vien thuong xin goi y | Success
+DAT  200 (dung ra 200) | DEF-002 quan ly xin goi y (phai duoc) | Success
+SAI  500 (dung ra 400) | DEF-004 tai tep du an, thieu tep | Lỗi máy chủ nội bộ. Vui lòng thử lại sau!
+SAI  500 (dung ra 400) | DEF-004 tai tai lieu RAG, thieu tep | Lỗi máy chủ nội bộ. Vui lòng thử lại sau!
+SAI  500 (dung ra 400) | DEF-004 doi anh dai dien, thieu tep | Lỗi máy chủ nội bộ. Vui lòng thử lại sau!
+SAI  500 (dung ra 400) | DEF-007 trang thai khong ton tai | Lỗi máy chủ nội bộ. Vui lòng thử lại sau!
+SAI  500 (dung ra 400) | DEF-007 JSON bi hong | Lỗi máy chủ nội bộ. Vui lòng thử lại sau!
+SAI  401 (dung ra 404) | DEF-010 nguoi ngoai, POST, Accept nhu giao dien | Unauthorized. Please provide a valid token.
+SAI  401 (dung ra 404) | DEF-010 nguoi ngoai, GET | Unauthorized. Please provide a valid token.
+SAI  500 (dung ra 404) | DEF-010 nguoi ngoai, POST, Accept */* | Lỗi máy chủ nội bộ. Vui lòng thử lại sau!
+SAI  401 (dung ra 400) | Cung goc: tin nhan rong, Accept nhu giao dien | Unauthorized. Please provide a valid token.
+DAT  403 (dung ra 403) | Cung goc: luong binh luan cua viec, nguoi ngoai | Access denied
+SAI  500 (dung ra 405) | Cung goc: sai phuong thuc HTTP | Lỗi máy chủ nội bộ. Vui lòng thử lại sau!
+SAI  500 (dung ra 415) | Cung goc: sai Content-Type | Lỗi máy chủ nội bộ. Vui lòng thử lại sau!
+SAI  500 (dung ra 404) | Cung goc: dia chi khong ton tai | Lỗi máy chủ nội bộ. Vui lòng thử lại sau!
+TRUOC-KHI-SUA: 3/16 dung

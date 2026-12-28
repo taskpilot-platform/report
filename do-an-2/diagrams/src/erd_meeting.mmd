@@ -1,0 +1,34 @@
+erDiagram
+    projects ||--o{ project_meetings : "có"
+    project_meetings ||--o{ project_meeting_participants : "ghi nhận"
+    project_meetings ||--o{ project_meeting_recordings : "có nhiều bản ghi"
+    project_files ||--o| project_meeting_recordings : "lưu tệp"
+    users ||--o{ project_meeting_participants : "tham gia"
+    project_meetings {
+        bigint id PK
+        bigint project_id FK
+        bigint host_id FK
+        varchar room_name
+        varchar status
+        timestamptz scheduled_start_time
+        text transcript
+        text ai_summary
+        text action_items_json
+    }
+    project_meeting_participants {
+        bigint id PK
+        bigint meeting_id FK
+        bigint user_id FK
+        varchar role
+        timestamptz joined_at
+        timestamptz left_at
+    }
+    project_meeting_recordings {
+        uuid id PK
+        bigint meeting_id FK
+        bigint project_file_id FK
+        varchar origin
+        varchar state
+        bigint duration_ms
+        bigint byte_length
+    }

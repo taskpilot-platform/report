@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    actor U as Trình duyệt
+    participant BE as TaskPilot
+    participant DB as CSDL
+    participant G as Google
+    U->>BE: Bấm Đăng nhập<br/>bằng Google
+    BE->>DB: Lưu mã băm của<br/>state và nonce,<br/>hạn 300 giây
+    BE-->>U: Cookie HttpOnly,<br/>chuyển sang Google
+    U->>G: Đăng nhập và đồng ý
+    G-->>U: Chuyển về kèm code và state
+    U->>BE: code, state, cookie
+    BE->>DB: Đối chiếu và<br/>đánh dấu đã dùng
+    BE->>G: Đổi code lấy token (có PKCE)
+    G-->>BE: Danh tính và email đã xác minh
+    alt Đã liên kết hoặc email chưa có tài khoản
+        BE-->>U: Mã dùng một lần,<br/>hạn 60 giây
+        U->>BE: Đổi mã lấy phiên
+        BE-->>U: Access token,<br/>refresh token
+    else Email đã thuộc tài khoản khác
+        BE-->>U: Yêu cầu đăng nhập<br/>rồi tự liên kết<br/>trong Hồ sơ
+    end

@@ -1,0 +1,17 @@
+%%{init: {"flowchart": {"nodeSpacing": 18, "rankSpacing": 34, "padding": 9}}}%%
+flowchart TB
+    subgraph OLD["Trước tái cấu trúc"]
+        direction LR
+        C0["AiChatController"]:::app --> S0["<b>AiStreamingService</b><br/>3.527 dòng: chọn mô hình,<br/>chạy hàm, xử lý lỗi, lưu lịch sử"]:::bad --> T0["<b>TaskPilotAiTools</b><br/>2.155 dòng"]:::bad
+    end
+    subgraph NEW["Sau tái cấu trúc"]
+        direction TB
+        C1["AiChatController"]:::app --> F1["<b>AiStreamingService</b><br/>187 dòng, chỉ chuyển tiếp (Facade)"]:::ok
+        F1 --> E1["<b>StreamingChatEngine</b><br/>vòng lặp hội thoại"]:::backend
+        E1 --> R1["SmartRouting<br/>Service<br/>chọn mô hình"]:::backend
+        E1 --> K1["StreamingTool<br/>Coordinator<br/>chạy hàm"]:::backend
+        E1 --> P1["Session<br/>PostProcessor<br/>lưu lịch sử"]:::backend
+        E1 --> X1["AiSse<br/>Transport<br/>đẩy sự kiện"]:::backend
+        K1 --> T1["<b>TaskPilotAiTools</b> (Facade)<br/>12 lớp theo nghiệp vụ, 85 hàm"]:::ok
+    end
+    OLD ==> NEW

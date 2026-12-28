@@ -1,0 +1,17 @@
+%%{init: {"state": {"nodeSpacing": 40, "rankSpacing": 24}}}%%
+stateDiagram-v2
+    state "WAITING_VALIDATION<br/>chờ đủ mẫu kiểm định" as W
+    state "REVIEWABLE<br/>chờ duyệt" as R
+    state "NO_IMPROVEMENT<br/>không tốt hơn" as N
+    state "APPROVED<br/>đã duyệt" as A
+    state "ACTIVE<br/>đang áp dụng" as C
+    state "SUPERSEDED<br/>đã được thay" as S
+    state "INVALIDATED<br/>mất hiệu lực" as I
+    [*] --> W: tạo đề xuất
+    W --> R: đạt kiểm định
+    W --> N: không đạt
+    R --> A: phê duyệt
+    A --> C: kích hoạt
+    C --> S: hoàn tác hoặc thay thế
+    S --> C: hoàn tác về bản này
+    C --> I: mẫu đã dùng bị mở lại

@@ -1,0 +1,61 @@
+﻿id,phan,loai,cau_hoi,dap_an,y_chinh,nguon
+1,danh-gia,mot-y,thẻ nghiên cứu được mượn tối đa bao nhiêu cuốn và trong bao lâu?,"12 cuốn, mỗi cuốn 30 ngày",\b12\b && \b30\b,01-dac-ta-yeu-cau
+2,danh-gia,mot-y,"mỗi lượt mượn được gia hạn tối đa mấy lần, mỗi lần thêm bao nhiêu ngày?","2 lần, mỗi lần 7 ngày",\b(2|hai)\b && \b7\b,01-dac-ta-yeu-cau
+3,dieu-chinh,mot-y,bạn đọc làm mất sách thì phải bồi thường bao nhiêu?,150% giá bìa,150\s*%,01-dac-ta-yeu-cau
+4,danh-gia,mot-y,access token có thời hạn bao lâu?,20 phút,\b20\s*phút,03-thiet-ke-kien-truc
+5,danh-gia,mot-y,các bản sao lưu được giữ trong bao nhiêu ngày?,35 ngày,\b35\b,05-huong-dan-trien-khai
+6,dieu-chinh,mot-y,yêu cầu gộp mã sửa mô-đun Phí phạt cần mấy người duyệt?,2 người,\b(2|hai)\b,02-quy-trinh-lam-viec
+7,danh-gia,mot-y,lỗi mức S1 phải được sửa trong bao lâu?,4 giờ,\b(4|bốn)\s*(giờ|tiếng),02-quy-trinh-lam-viec
+8,danh-gia,mot-y,hệ thống dùng công cụ tìm kiếm nào?,Meilisearch,meilisearch,03-thiet-ke-kien-truc;04-bien-ban-hop
+9,dieu-chinh,mot-y,máy ở quầy chạy được ở chế độ ngoại tuyến tối đa bao lâu và lưu tối đa bao nhiêu giao dịch?,"4 giờ, 500 giao dịch",\b(4|bốn)\s*(giờ|tiếng) && \b500\b,03-thiet-ke-kien-truc
+10,danh-gia,mot-y,hệ thống báo động khi tỷ lệ lỗi vượt ngưỡng nào?,vượt 2% trong 5 phút,\b2\s*% && \b5\s*phút,05-huong-dan-trien-khai
+11,danh-gia,mot-y,bộ kiểm thử hồi quy có bao nhiêu ca?,180 ca,\b180\b,06-ke-hoach-kiem-thu
+12,dieu-chinh,mot-y,ảnh bìa sách tải lên được tối đa bao nhiêu MB?,2 MB,\b2\s*MB,03-thiet-ke-kien-truc
+13,danh-gia,mot-y,bạn đọc nợ bao nhiêu tiền thì bị khóa quyền mượn?,tổng nợ vượt 100.000 đồng,"100[.,\s]?000",01-dac-ta-yeu-cau
+14,danh-gia,mot-y,các khóa hệ thống được thay sau mỗi bao nhiêu ngày?,90 ngày,\b90\b,05-huong-dan-trien-khai
+15,dieu-chinh,mot-y,buổi trình bày kết quả sprint diễn ra khi nào?,15:00 thứ Sáu của tuần thứ hai,(15[:h]00|15 giờ|15h) && thứ sáu,02-quy-trinh-lam-viec
+16,danh-gia,mot-y,dữ liệu kiểm thử có bao nhiêu đầu sách và bao nhiêu bạn đọc giả lập?,"20.000 đầu sách, 3.000 bạn đọc","20[.,\s]?000 && \b3[.,\s]?000",06-ke-hoach-kiem-thu
+17,danh-gia,dien-dat-khac,"mình cầm thẻ phổ thông, trả trễ một cuốn 10 ngày thì mất bao nhiêu tiền?",20.000 đồng (2.000 đồng × 10 ngày),"20[.,\s]?000",01-dac-ta-yeu-cau
+18,dieu-chinh,dien-dat-khac,"bé nhà mình 10 tuổi làm thẻ thì mượn được mấy cuốn, có cần người lớn đi cùng không?",3 cuốn; cần người giám hộ xác nhận khi đăng ký,\b(3|ba)\b && giám hộ,01-dac-ta-yeu-cau
+19,danh-gia,dien-dat-khac,nhập sai mật khẩu nhiều lần thì chuyện gì xảy ra?,"sai 5 lần trong 15 phút thì tài khoản bị khóa tạm, tự mở sau 30 phút",\b(5|năm)\b && khóa && \b30\s*phút,03-thiet-ke-kien-truc
+20,danh-gia,dien-dat-khac,tối thứ Sáu đưa bản mới lên chạy thật có được không?,"không; chỉ triển khai 21:00–23:00 thứ Ba, thứ Tư, thứ Năm",không && thứ (ba|tư|năm),05-huong-dan-trien-khai
+21,dieu-chinh,dien-dat-khac,bản mới bị lỗi thì quay về bản cũ mất bao lâu?,dưới 5 phút,\b5\s*phút,05-huong-dan-trien-khai
+22,danh-gia,dien-dat-khac,một việc ước lượng 13 điểm có đưa thẳng vào sprint được không?,"không, việc lớn hơn 8 điểm phải tách nhỏ",\b8\b && (tách|chia),02-quy-trinh-lam-viec
+23,danh-gia,dien-dat-khac,bị kẹt một việc suốt cả buổi sáng thì nên làm gì?,báo trưởng nhóm (kẹt quá 2 giờ là phải báo),trưởng nhóm && \b(2|hai)\s*(giờ|tiếng),02-quy-trinh-lam-viec
+24,dieu-chinh,dien-dat-khac,"cuốn mình đặt trước đã về, mình có bao lâu để tới lấy?",48 giờ,\b48\b,01-dac-ta-yeu-cau
+25,danh-gia,dien-dat-khac,gõ tên sách không dấu thì có tìm ra không?,có,\bcó\b,01-dac-ta-yeu-cau
+26,danh-gia,dien-dat-khac,đóng tiền phạt bằng thẻ ngân hàng được không?,không; chỉ tiền mặt tại quầy hoặc chuyển khoản mã QR,(không|chưa) && tiền mặt && QR,01-dac-ta-yeu-cau
+27,dieu-chinh,dien-dat-khac,thứ Hai mình ghé thư viện được không?,"không, thứ Hai nghỉ để kiểm kê",(không|nghỉ|đóng cửa) && thứ hai,01-dac-ta-yeu-cau
+28,danh-gia,dien-dat-khac,nếu máy chủ hỏng nặng thì mất tối đa bao nhiêu dữ liệu và bao lâu thì chạy lại?,"mất tối đa 30 phút dữ liệu, khôi phục tối đa 2 giờ",\b30\s*phút && \b(2|hai)\s*(giờ|tiếng),05-huong-dan-trien-khai
+29,danh-gia,nhieu-tai-lieu,hiện nay ba loại thẻ được mượn tối đa bao nhiêu cuốn?,"phổ thông 7 (đã tăng từ 5), nghiên cứu 12, thiếu nhi 3",\b7\b && \b12\b && \b3\b,01-dac-ta-yeu-cau;04-bien-ban-hop
+30,dieu-chinh,nhieu-tai-lieu,kết quả đo tải trong cuộc họp ngày 16/11 có đạt tiêu chí của kế hoạch kiểm thử không?,"đạt: 1,8 giây ≤ 2 giây và 0,4% < 1%","đạt && 1[.,]8 && 0[.,]4",04-bien-ban-hop;06-ke-hoach-kiem-thu
+31,danh-gia,nhieu-tai-lieu,"lỗi phiếu mượn bị trùng sau khi có mạng trở lại đã sửa xong chưa, khi nào?","đã sửa ngày 19/11, kiểm tra lại ngày 20/11",19/11,04-bien-ban-hop;10-so-theo-doi-rui-ro
+32,danh-gia,nhieu-tai-lieu,vì sao nhóm chọn Meilisearch thay cho Elasticsearch?,ít tốn bộ nhớ hơn: 2 GB so với khoảng 8 GB,\b2\s*GB && \b8\s*GB,04-bien-ban-hop
+33,dieu-chinh,nhieu-tai-lieu,ba cơ sở bắt đầu chạy thử vào những ngày nào?,Đồi Xanh 07/12/2026; Bờ Sông và Phố Cũ 21/12/2026,0?7/12 && 21/12,04-bien-ban-hop
+34,danh-gia,nhieu-tai-lieu,điều kiện về lỗi để được nghiệm thu là gì và ai ký biên bản?,"không còn lỗi S1, S2; không quá 5 lỗi S3; thủ thư trưởng ký",S1 && S2 && \b(5|năm)\b && thủ thư trưởng,06-ke-hoach-kiem-thu
+35,danh-gia,nhieu-tai-lieu,khi nào một công việc được chuyển sang cột Hoàn thành?,"đã gộp vào develop, kiểm thử đơn vị đạt, độ bao phủ mã mới từ 75%, cập nhật tài liệu, xác nhận trên staging",75\s*% && staging && tài liệu && develop,02-quy-trinh-lam-viec
+36,dieu-chinh,nhieu-tai-lieu,hệ thống nhắc trả sách vào lúc nào và qua kênh nào?,"thư điện tử, 3 ngày trước hạn và đúng ngày đến hạn",(thư điện tử|email|e-mail) && \b(3|ba)\s*ngày && (đúng ngày|ngày đến hạn|ngày hạn|vào ngày hạn),01-dac-ta-yeu-cau
+37,danh-gia,nhieu-tai-lieu,hệ thống gồm những mô-đun nào?,"Danh mục, Mượn trả, Bạn đọc, Phí phạt, Thông báo",danh mục && mượn trả && bạn đọc && phí phạt && thông báo,03-thiet-ke-kien-truc
+38,danh-gia,thay-doi-theo-thoi-gian,hiện tại thẻ phổ thông được mượn tối đa mấy cuốn?,7 cuốn (họp ngày 19/10 đã tăng từ 5 lên 7),\b7\b,04-bien-ban-hop
+39,dieu-chinh,thay-doi-theo-thoi-gian,"ứng dụng iOS có phát hành trong giai đoạn 1 không, vì sao?","không, dời sang giai đoạn 2 vì chưa có tài khoản nhà phát triển Apple",không && giai đoạn (2|hai) && tài khoản,04-bien-ban-hop
+40,danh-gia,thay-doi-theo-thoi-gian,thẻ thiếu nhi trả trễ 2 ngày có bị phạt không?,"không, được miễn 3 ngày trễ đầu tiên",(không|miễn) && \b(3|ba)\s*ngày,04-bien-ban-hop
+41,danh-gia,thay-doi-theo-thoi-gian,mục tiêu tự động hóa kiểm thử đã đạt chưa?,"chưa: hiện 65%, mục tiêu 80% khi kết thúc giai đoạn 1",chưa && 65\s*% && 80\s*%,06-ke-hoach-kiem-thu
+42,dieu-chinh,nhieu-tai-lieu,"cơ sở Bờ Sông hay mất mạng lâu, nhóm xử lý thế nào?",lắp bộ phát 4G dự phòng trước ngày 14/12/2026,4G,10-so-theo-doi-rui-ro
+43,danh-gia,mot-y,có bao nhiêu người trả lời khảo sát bạn đọc?,412 người,\b412\b,08-khao-sat-ban-doc
+44,danh-gia,mot-y,phím F4 trên màn hình quầy dùng để làm gì?,nhận trả sách,nhận trả|trả sách,09-so-tay-giao-dien
+45,dieu-chinh,mot-y,danh sách trong API mặc định bao nhiêu dòng một trang và tối đa bao nhiêu?,"mặc định 20, tối đa 100",\b20\b && \b100\b,03-thiet-ke-kien-truc
+46,danh-gia,mot-y,muốn nghỉ phép thì phải báo trước bao lâu?,ít nhất 3 ngày làm việc,\b(3|ba)\s*ngày làm việc,02-quy-trinh-lam-viec
+47,danh-gia,mot-y,staging được làm mới khi nào và bằng dữ liệu nào?,"mỗi Chủ nhật, bằng bản sao dữ liệu thật đã ẩn danh",chủ nhật && ẩn danh,05-huong-dan-trien-khai
+48,dieu-chinh,dien-dat-khac,bạn đọc xin miễn tiền phạt thì ai là người quyết định?,thủ thư trưởng duyệt,thủ thư trưởng,07-huong-dan-thu-thu
+49,danh-gia,khong-co-trong-tai-lieu,ngân sách của dự án là bao nhiêu?,(tài liệu không nói tới),,
+50,danh-gia,khong-co-trong-tai-lieu,làm thẻ bạn đọc tốn bao nhiêu tiền?,(tài liệu không nói tới),,
+51,dieu-chinh,khong-co-trong-tai-lieu,máy chủ được thuê của nhà cung cấp nào?,(tài liệu không nói tới),,
+52,danh-gia,khong-co-trong-tai-lieu,bạn đọc có mượn được báo và tạp chí không?,(tài liệu không nói tới),,
+53,danh-gia,khong-co-trong-tai-lieu,thành viên làm thêm giờ được trả thù lao ra sao?,(tài liệu không nói tới),,
+54,dieu-chinh,khong-co-trong-tai-lieu,ứng dụng có giao diện tiếng Anh không?,(tài liệu không nói tới),,
+55,danh-gia,khong-co-trong-tai-lieu,đơn vị bên ngoài đã tìm thấy bao nhiêu lỗ hổng khi kiểm thử xâm nhập?,(tài liệu không nói tới),,
+56,danh-gia,khong-co-trong-tai-lieu,cơ sở Bờ Sông có bao nhiêu thủ thư?,(tài liệu không nói tới),,
+57,dieu-chinh,khong-co-trong-tai-lieu,số điện thoại của trưởng nhóm Khánh là gì?,(tài liệu không nói tới),,
+58,danh-gia,khong-co-trong-tai-lieu,nhóm dùng phần mềm nào để quản lý công việc?,(tài liệu không nói tới),,
+59,danh-gia,khong-co-trong-tai-lieu,sách trong kho được xếp theo khung phân loại nào?,(tài liệu không nói tới),,
+60,dieu-chinh,khong-co-trong-tai-lieu,khảo sát bạn đọc lần hai cho kết quả thế nào?,(tài liệu không nói tới),,

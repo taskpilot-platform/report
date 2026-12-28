@@ -1,0 +1,17 @@
+flowchart TB
+    APP["<b>taskpilot-app</b><br/>khởi động, cấu hình bảo mật, migration"]:::app
+    AI["<b>taskpilot-ai</b><br/>Copilot, RAG,<br/>trọng số thích ứng"]:::backend
+    PRJ["<b>taskpilot-projects</b><br/>dự án, task, sprint, chat,<br/>tệp, họp, phân tích"]:::backend
+    USR["<b>taskpilot-users</b><br/>tài khoản, kỹ năng,<br/>OAuth2, phiên"]:::backend
+    INF["<b>taskpilot-infrastructure</b><br/>bảo mật, lưu trữ, email, giám sát"]:::process
+    CON["<b>taskpilot-contracts</b><br/>35 port, DTO, sự kiện dùng chung"]:::data
+    APP --> AI
+    APP --> PRJ
+    APP --> USR
+    AI --> INF
+    PRJ --> INF
+    USR --> INF
+    INF --> CON
+    AI -.->|"gọi qua port"| CON
+    PRJ -.->|"hiện thực port"| CON
+    USR -.->|"hiện thực port"| CON

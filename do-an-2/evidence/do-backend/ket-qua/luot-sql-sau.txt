@@ -1,0 +1,34 @@
+Danh sách dự án (/projects/my): 5 lượt; các lần đo hợp lệ [5, 5, 5]
+    
+    select rte1_0.id,rte1_0.created_at,rte1_0.expiry_date,rte1_0.last_used_at,rte1_0.revocation_reason,rte1_0.revoked_at,rte1_0.session_id,rte1_0.token_hash,rte1_0.token_vers
+    BEGIN READ ONLY
+    select pme1_0.project_id,pme1_0.user_id,pme1_0.joined_at,pme1_0.performance_score,pme1_0.role from project_members pme1_0 where pme1_0.user_id=$1 order by pme1_0.joined_a
+    select pe1_0.id,pe1_0.created_at,pe1_0.description,pe1_0.end_date,pe1_0.heuristic_mode,pe1_0.management_attention_event_id,pe1_0.management_attention_reason,pe1_0.managem
+    COMMIT
+Phiên trò chuyện AI (/ai/sessions): 4 lượt; các lần đo hợp lệ [4, 4, 4, 4]
+    
+    select rte1_0.id,rte1_0.created_at,rte1_0.expiry_date,rte1_0.last_used_at,rte1_0.revocation_reason,rte1_0.revoked_at,rte1_0.session_id,rte1_0.token_hash,rte1_0.token_vers
+    BEGIN READ ONLY
+    select cse1_0.id,cse1_0.created_at,cse1_0.title,cse1_0.updated_at,cse1_0.user_id from chat_sessions cse1_0 where cse1_0.user_id=$1 order by cse1_0.updated_at desc fetch f
+    COMMIT
+Thông tin người dùng (/users/me): 5 lượt; các lần đo hợp lệ [6, 5, 5, 5]
+    
+    select rte1_0.id,rte1_0.created_at,rte1_0.expiry_date,rte1_0.last_used_at,rte1_0.revocation_reason,rte1_0.revoked_at,rte1_0.session_id,rte1_0.token_hash,rte1_0.token_vers
+    BEGIN READ ONLY
+    select ue1_0.id,ue1_0.account_state,ue1_0.avatar_url,ue1_0.created_at,ue1_0.current_workload,ue1_0.email,ue1_0.email_verification_provenance,ue1_0.email_verified,ue1_0.em
+    select uie1_0.id,uie1_0.created_at,uie1_0.email,uie1_0.email_verified_at,uie1_0.last_login_at,uie1_0.provider,uie1_0.provider_subject,uie1_0.user_id,uie1_0.verification_p
+    COMMIT
+Số thông báo chưa đọc (/notifications/my/unread-count): 4 lượt; các lần đo hợp lệ [4, 4, 4, 4]
+    
+    select rte1_0.id,rte1_0.created_at,rte1_0.expiry_date,rte1_0.last_used_at,rte1_0.revocation_reason,rte1_0.revoked_at,rte1_0.session_id,rte1_0.token_hash,rte1_0.token_vers
+    BEGIN READ ONLY
+    select count(ne1_0.id) from notifications ne1_0 where ne1_0.user_id=$1 and ne1_0.is_read=false
+    COMMIT
+Bảng công việc (/projects/13/board): 6 lượt; các lần đo hợp lệ [6, 5, 6]
+    
+    select rte1_0.id,rte1_0.created_at,rte1_0.expiry_date,rte1_0.last_used_at,rte1_0.revocation_reason,rte1_0.revoked_at,rte1_0.session_id,rte1_0.token_hash,rte1_0.token_vers
+    BEGIN READ ONLY
+    select pe1_0.id,pe1_0.created_at,pe1_0.description,pe1_0.end_date,pe1_0.heuristic_mode,pe1_0.management_attention_event_id,pe1_0.management_attention_reason,pe1_0.managem
+    select pme1_0.user_id,pme1_0.project_id from project_members pme1_0 where pme1_0.project_id=$1 and pme1_0.user_id=$2 fetch first $3 rows only
+    select te1_0.id,te1_0.assignee_id,te1_0.assignment_decision_id,te1_0.assignment_version,te1_0.completed_at,te1_0.completion_evidence_status,te1_0.created_at,te1_0.criteri
+    COMMIT

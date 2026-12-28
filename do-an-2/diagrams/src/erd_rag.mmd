@@ -1,0 +1,32 @@
+erDiagram
+    projects ||--o{ documents : "có"
+    users ||--o{ documents : "tải lên"
+    documents ||--o{ document_chunks : "đã công bố"
+    documents ||--o{ document_chunk_staging : "đang xử lý"
+    documents {
+        bigint id PK
+        bigint project_id FK
+        bigint created_by FK
+        varchar original_filename
+        varchar storage_key
+        varchar status
+        int processing_version
+        timestamptz lease_until
+        int retry_count
+        timestamptz next_attempt_at
+    }
+    document_chunks {
+        bigint id PK
+        bigint document_id FK
+        bigint project_id FK
+        int chunk_index
+        text content
+        vector embedding "768 chiều"
+    }
+    document_chunk_staging {
+        bigint id PK
+        bigint document_id FK
+        int chunk_index
+        text content
+        vector embedding "rỗng khi chưa có"
+    }

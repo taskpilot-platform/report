@@ -1,0 +1,11 @@
+flowchart TB
+    DEV(["Nhóm phát triển"]):::person -->|"pull request"| GH["GitHub<br/>hai kho mã nguồn"]:::process
+    GH --> CI1["CI backend<br/>kiểm tra migration, chạy kiểm thử,<br/>dựng ảnh Docker"]:::backend
+    GH --> CI2["CI frontend<br/>chạy Vitest,<br/>dựng bản phát hành"]:::app
+    CI1 -->|"nhánh main đạt"| HF["Hugging Face Space<br/>Docker, cổng 7860<br/>Java và Prometheus Agent"]:::backend
+    CI2 -->|"nhánh main đạt"| NL["Netlify<br/>tệp tĩnh React"]:::app
+    USER(["Trình duyệt người dùng"]):::person --> NL
+    USER -->|"REST, SSE, WebSocket"| HF
+    USER -->|"WebRTC"| LK["LiveKit Cloud"]:::external
+    HF --> SB[("Supabase<br/>PostgreSQL, Storage")]:::data
+    HF --> LK

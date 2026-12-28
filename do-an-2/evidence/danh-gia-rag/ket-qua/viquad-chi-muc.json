@@ -1,0 +1,83 @@
+{
+ "projectId": 18,
+ "giay_lap_chi_muc": 202,
+ "tai_lieu": [
+  {
+   "id": 32,
+   "originalFilename": "gia-cam.md",
+   "status": "READY",
+   "chunkCount": 14,
+   "errorMessage": null
+  },
+  {
+   "id": 33,
+   "originalFilename": "kien.md",
+   "status": "READY",
+   "chunkCount": 12,
+   "errorMessage": null
+  },
+  {
+   "id": 37,
+   "originalFilename": "nouvelle-caledonie.md",
+   "status": "READY",
+   "chunkCount": 38,
+   "errorMessage": null
+  },
+  {
+   "id": 38,
+   "originalFilename": "nuoc-bien.md",
+   "status": "READY",
+   "chunkCount": 12,
+   "errorMessage": null
+  },
+  {
+   "id": 31,
+   "originalFilename": "de-quoc-la-ma-than-thanh.md",
+   "status": "READY",
+   "chunkCount": 39,
+   "errorMessage": null
+  },
+  {
+   "id": 40,
+   "originalFilename": "than-hoc.md",
+   "status": "READY",
+   "chunkCount": 15,
+   "errorMessage": null
+  },
+  {
+   "id": 41,
+   "originalFilename": "uganda.md",
+   "status": "READY",
+   "chunkCount": 10,
+   "errorMessage": null
+  },
+  {
+   "id": 39,
+   "originalFilename": "puerto-rico.md",
+   "status": "READY",
+   "chunkCount": 41,
+   "errorMessage": null
+  },
+  {
+   "id": 34,
+   "originalFilename": "montreal.md",
+   "status": "READY",
+   "chunkCount": 14,
+   "errorMessage": null
+  },
+  {
+   "id": 35,
+   "originalFilename": "nam-ossetia.md",
+   "status": "READY",
+   "chunkCount": 29,
+   "errorMessage": null
+  },
+  {
+   "id": 36,
+   "originalFilename": "noi-chien-anh.md",
+   "status": "READY",
+   "chunkCount": 16,
+   "errorMessage": null
+  }
+ ]
+}

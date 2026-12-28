@@ -1,0 +1,67 @@
+=== 1. KICH BAN MINH HOA (cung du lieu voi tools/uat/adaptive/seed.py) ===
+diem goc: nguoi 1 = 0.046, nguoi 2 = 0.235
+so gia tri da thu 22, alpha 0.261 -> 0.650, trong so 0.572 / 0.308 / 0.120
+diem moi: nguoi 1 = 0.517, nguoi 2 = 0.495
+Top-1 0/20 -> 20/20, MRR 0.200 -> 1.000
+Top-1 0/5 -> 5/5, MRR 0.200 -> 1.000
+kiem dinh: REVIEWABLE
+
+=== 2. TI LE DAT KIEM DINH (2000 nguoi quan ly gia lap moi dong, %) ===
+Giong trong so goc             hoc  20 kiem dinh  5 | co de xuat  21.3 (+-1.8) | dat kiem dinh   0.4 (+-0.3) | trong so dat: 7, trong do te hon goc 7, Top-1 that doi trung binh -10.5 diem
+Hoi khac (alpha 0,35-0,50)     hoc  20 kiem dinh  5 | co de xuat  96.5 (+-0.8) | dat kiem dinh  47.3 (+-2.2) | trong so dat: 945, trong do te hon goc 5, Top-1 that doi trung binh +17.3 diem
+Rat khac (alpha 0,55-0,80)     hoc  20 kiem dinh  5 | co de xuat  99.8 (+-0.2) | dat kiem dinh  81.9 (+-1.7) | trong so dat: 1639, trong do te hon goc 0, Top-1 that doi trung binh +40.3 diem
+Giong trong so goc             hoc  20 kiem dinh 20 | co de xuat  24.3 (+-1.9) | dat kiem dinh   0.5 (+-0.3) | trong so dat: 9, trong do te hon goc 9, Top-1 that doi trung binh -6.9 diem
+Hoi khac (alpha 0,35-0,50)     hoc  20 kiem dinh 20 | co de xuat  96.9 (+-0.8) | dat kiem dinh  82.1 (+-1.7) | trong so dat: 1642, trong do te hon goc 2, Top-1 that doi trung binh +16.7 diem
+Rat khac (alpha 0,55-0,80)     hoc  20 kiem dinh 20 | co de xuat 100.0 (+-0.0) | dat kiem dinh  99.2 (+-0.4) | trong so dat: 1985, trong do te hon goc 0, Top-1 that doi trung binh +39.4 diem
+Giong trong so goc             hoc  40 kiem dinh  5 | co de xuat  17.6 (+-1.7) | dat kiem dinh   0.2 (+-0.2) | trong so dat: 3, trong do te hon goc 3, Top-1 that doi trung binh -6.5 diem
+Hoi khac (alpha 0,35-0,50)     hoc  40 kiem dinh  5 | co de xuat  99.3 (+-0.4) | dat kiem dinh  51.6 (+-2.2) | trong so dat: 1033, trong do te hon goc 2, Top-1 that doi trung binh +18.3 diem
+Rat khac (alpha 0,55-0,80)     hoc  40 kiem dinh  5 | co de xuat 100.0 (+-0.0) | dat kiem dinh  84.7 (+-1.6) | trong so dat: 1695, trong do te hon goc 0, Top-1 that doi trung binh +41.9 diem
+Giong trong so goc             hoc  40 kiem dinh 20 | co de xuat  15.8 (+-1.6) | dat kiem dinh   0.2 (+-0.2) | trong so dat: 4, trong do te hon goc 4, Top-1 that doi trung binh -5.3 diem
+Hoi khac (alpha 0,35-0,50)     hoc  40 kiem dinh 20 | co de xuat  99.7 (+-0.2) | dat kiem dinh  89.3 (+-1.4) | trong so dat: 1786, trong do te hon goc 1, Top-1 that doi trung binh +17.7 diem
+Rat khac (alpha 0,55-0,80)     hoc  40 kiem dinh 20 | co de xuat 100.0 (+-0.0) | dat kiem dinh  99.3 (+-0.4) | trong so dat: 1986, trong do te hon goc 0, Top-1 that doi trung binh +41.5 diem
+Giong trong so goc             hoc 100 kiem dinh 20 | co de xuat   9.0 (+-1.3) | dat kiem dinh   0.1 (+-0.1) | trong so dat: 1, trong do te hon goc 1, Top-1 that doi trung binh -1.2 diem
+Hoi khac (alpha 0,35-0,50)     hoc 100 kiem dinh 20 | co de xuat  99.9 (+-0.1) | dat kiem dinh  91.5 (+-1.2) | trong so dat: 1831, trong do te hon goc 0, Top-1 that doi trung binh +18.3 diem
+Rat khac (alpha 0,55-0,80)     hoc 100 kiem dinh 20 | co de xuat 100.0 (+-0.0) | dat kiem dinh  99.5 (+-0.3) | trong so dat: 1991, trong do te hon goc 0, Top-1 that doi trung binh +42.6 diem
+
+=== 3. TOP-1 TREN 400 CONG VIEC MOI (1000 nguoi quan ly gia lap moi dong, %) ===
+Giong trong so goc             n= 20 | goc 100.0 (+-0.0) | luoi  98.0 (+-0.3) | luoi hai chieu  96.0 (+-0.4)
+      OGD 3 trong so:  eta 0.003:  99.9 (+-0.0)  eta 0.01:  99.8 (+-0.0)  eta 0.03:  99.3 (+-0.0)  eta 0.1:  97.8 (+-0.1)  eta 0.3:  94.8 (+-0.2)  eta 1.0:  87.8 (+-0.5)
+      OGD chi alpha :  eta 0.003:  98.9 (+-0.1)  eta 0.01:  96.8 (+-0.1)  eta 0.03:  94.0 (+-0.3)  eta 0.1:  90.0 (+-0.4)  eta 0.3:  82.0 (+-0.7)  eta 1.0:  69.7 (+-1.1)
+Hoi khac (alpha 0,35-0,50)     n= 20 | goc  79.9 (+-0.3) | luoi  95.0 (+-0.3) | luoi hai chieu  92.8 (+-0.4)
+      OGD 3 trong so:  eta 0.003:  80.0 (+-0.3)  eta 0.01:  80.5 (+-0.3)  eta 0.03:  81.6 (+-0.3)  eta 0.1:  85.2 (+-0.4)  eta 0.3:  90.3 (+-0.4)  eta 1.0:  87.2 (+-0.5)
+      OGD chi alpha :  eta 0.003:  82.0 (+-0.3)  eta 0.01:  86.3 (+-0.4)  eta 0.03:  91.5 (+-0.4)  eta 0.1:  89.4 (+-0.5)  eta 0.3:  81.1 (+-0.7)  eta 1.0:  67.0 (+-0.9)
+Rat khac (alpha 0,55-0,80)     n= 20 | goc  55.8 (+-0.4) | luoi  95.1 (+-0.3) | luoi hai chieu  92.4 (+-0.4)
+      OGD 3 trong so:  eta 0.003:  56.1 (+-0.4)  eta 0.01:  56.8 (+-0.4)  eta 0.03:  58.9 (+-0.4)  eta 0.1:  65.5 (+-0.4)  eta 0.3:  77.6 (+-0.6)  eta 1.0:  84.8 (+-0.7)
+      OGD chi alpha :  eta 0.003:  60.1 (+-0.4)  eta 0.01:  69.1 (+-0.4)  eta 0.03:  84.0 (+-0.5)  eta 0.1:  89.9 (+-0.5)  eta 0.3:  84.4 (+-0.8)  eta 1.0:  73.5 (+-1.1)
+Coi trong ket qua truoc day    n= 20 | goc  55.6 (+-0.2) | luoi  70.4 (+-0.3) | luoi hai chieu  92.6 (+-0.5)
+      OGD 3 trong so:  eta 0.003:  55.8 (+-0.2)  eta 0.01:  56.3 (+-0.2)  eta 0.03:  57.7 (+-0.2)  eta 0.1:  62.4 (+-0.2)  eta 0.3:  72.1 (+-0.4)  eta 1.0:  83.4 (+-0.6)
+      OGD chi alpha :  eta 0.003:  58.4 (+-0.2)  eta 0.01:  63.7 (+-0.2)  eta 0.03:  70.0 (+-0.3)  eta 0.1:  71.2 (+-0.3)  eta 0.3:  67.9 (+-0.5)  eta 1.0:  60.4 (+-0.7)
+Giong trong so goc             n= 40 | goc 100.0 (+-0.0) | luoi  99.4 (+-0.1) | luoi hai chieu  98.0 (+-0.2)
+      OGD 3 trong so:  eta 0.003:  99.9 (+-0.0)  eta 0.01:  99.7 (+-0.0)  eta 0.03:  99.2 (+-0.0)  eta 0.1:  97.7 (+-0.1)  eta 0.3:  94.5 (+-0.2)  eta 1.0:  87.2 (+-0.4)
+      OGD chi alpha :  eta 0.003:  98.7 (+-0.1)  eta 0.01:  96.9 (+-0.1)  eta 0.03:  94.8 (+-0.2)  eta 0.1:  91.6 (+-0.4)  eta 0.3:  85.4 (+-0.6)  eta 1.0:  73.3 (+-1.0)
+Hoi khac (alpha 0,35-0,50)     n= 40 | goc  80.1 (+-0.3) | luoi  97.1 (+-0.2) | luoi hai chieu  96.1 (+-0.2)
+      OGD 3 trong so:  eta 0.003:  80.4 (+-0.3)  eta 0.01:  81.0 (+-0.3)  eta 0.03:  82.7 (+-0.3)  eta 0.1:  87.3 (+-0.3)  eta 0.3:  92.3 (+-0.3)  eta 1.0:  87.1 (+-0.5)
+      OGD chi alpha :  eta 0.003:  83.2 (+-0.3)  eta 0.01:  88.6 (+-0.3)  eta 0.03:  93.6 (+-0.3)  eta 0.1:  91.4 (+-0.4)  eta 0.3:  84.7 (+-0.6)  eta 1.0:  70.3 (+-0.9)
+Rat khac (alpha 0,55-0,80)     n= 40 | goc  56.0 (+-0.4) | luoi  97.3 (+-0.2) | luoi hai chieu  95.8 (+-0.2)
+      OGD 3 trong so:  eta 0.003:  56.5 (+-0.4)  eta 0.01:  57.6 (+-0.4)  eta 0.03:  60.5 (+-0.4)  eta 0.1:  69.1 (+-0.4)  eta 0.3:  81.9 (+-0.5)  eta 1.0:  84.6 (+-0.6)
+      OGD chi alpha :  eta 0.003:  62.3 (+-0.4)  eta 0.01:  73.7 (+-0.4)  eta 0.03:  88.6 (+-0.4)  eta 0.1:  91.9 (+-0.4)  eta 0.3:  87.4 (+-0.7)  eta 1.0:  77.2 (+-1.0)
+Coi trong ket qua truoc day    n= 40 | goc  55.5 (+-0.2) | luoi  71.5 (+-0.2) | luoi hai chieu  97.3 (+-0.3)
+      OGD 3 trong so:  eta 0.003:  55.8 (+-0.2)  eta 0.01:  56.6 (+-0.2)  eta 0.03:  58.7 (+-0.2)  eta 0.1:  65.3 (+-0.2)  eta 0.3:  77.6 (+-0.3)  eta 1.0:  87.3 (+-0.5)
+      OGD chi alpha :  eta 0.003:  59.6 (+-0.2)  eta 0.01:  66.1 (+-0.2)  eta 0.03:  71.6 (+-0.2)  eta 0.1:  71.8 (+-0.2)  eta 0.3:  68.9 (+-0.4)  eta 1.0:  62.5 (+-0.6)
+Giong trong so goc             n=100 | goc 100.0 (+-0.0) | luoi  99.8 (+-0.0) | luoi hai chieu  99.3 (+-0.1)
+      OGD 3 trong so:  eta 0.003:  99.9 (+-0.0)  eta 0.01:  99.6 (+-0.0)  eta 0.03:  99.0 (+-0.0)  eta 0.1:  97.2 (+-0.1)  eta 0.3:  93.5 (+-0.2)  eta 1.0:  85.6 (+-0.3)
+      OGD chi alpha :  eta 0.003:  98.7 (+-0.1)  eta 0.01:  97.1 (+-0.1)  eta 0.03:  95.9 (+-0.2)  eta 0.1:  93.7 (+-0.3)  eta 0.3:  89.4 (+-0.5)  eta 1.0:  78.6 (+-0.9)
+Hoi khac (alpha 0,35-0,50)     n=100 | goc  80.0 (+-0.3) | luoi  98.0 (+-0.1) | luoi hai chieu  97.6 (+-0.1)
+      OGD 3 trong so:  eta 0.003:  80.5 (+-0.3)  eta 0.01:  81.5 (+-0.3)  eta 0.03:  84.1 (+-0.3)  eta 0.1:  90.2 (+-0.3)  eta 0.3:  92.4 (+-0.2)  eta 1.0:  84.5 (+-0.4)
+      OGD chi alpha :  eta 0.003:  84.9 (+-0.3)  eta 0.01:  91.8 (+-0.2)  eta 0.03:  95.4 (+-0.2)  eta 0.1:  93.1 (+-0.3)  eta 0.3:  88.3 (+-0.5)  eta 1.0:  76.3 (+-0.8)
+Rat khac (alpha 0,55-0,80)     n=100 | goc  55.8 (+-0.4) | luoi  98.4 (+-0.1) | luoi hai chieu  97.7 (+-0.1)
+      OGD 3 trong so:  eta 0.003:  56.6 (+-0.4)  eta 0.01:  58.4 (+-0.4)  eta 0.03:  62.9 (+-0.4)  eta 0.1:  74.6 (+-0.3)  eta 0.3:  85.4 (+-0.3)  eta 1.0:  81.7 (+-0.5)
+      OGD chi alpha :  eta 0.003:  65.7 (+-0.4)  eta 0.01:  80.3 (+-0.3)  eta 0.03:  93.2 (+-0.3)  eta 0.1:  93.7 (+-0.3)  eta 0.3:  89.9 (+-0.5)  eta 1.0:  81.3 (+-0.9)
+Coi trong ket qua truoc day    n=100 | goc  55.5 (+-0.2) | luoi  72.4 (+-0.2) | luoi hai chieu  99.8 (+-0.1)
+      OGD 3 trong so:  eta 0.003:  56.0 (+-0.2)  eta 0.01:  57.3 (+-0.2)  eta 0.03:  60.8 (+-0.2)  eta 0.1:  70.4 (+-0.2)  eta 0.3:  86.2 (+-0.3)  eta 1.0:  88.8 (+-0.4)
+      OGD chi alpha :  eta 0.003:  61.9 (+-0.2)  eta 0.01:  69.6 (+-0.2)  eta 0.03:  72.8 (+-0.1)  eta 0.1:  72.4 (+-0.2)  eta 0.3:  70.6 (+-0.3)  eta 1.0:  65.3 (+-0.6)
+
+=== 4. ANH HUONG CUA THU TU MAU (1000 nguoi quan ly, 20 quyet dinh) ===
+chenh lech alpha lon nhat - nho nhat qua 30 thu tu (x100): luoi   0.0 (+-0.0), OGD chi alpha eta 0.03   8.1 (+-0.1)
+
+thoi gian chay: 23.6 giay

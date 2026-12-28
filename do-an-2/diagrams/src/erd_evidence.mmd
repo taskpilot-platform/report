@@ -1,0 +1,36 @@
+erDiagram
+    recommendation_snapshots ||--o{ recommendation_decision_events : "dẫn tới"
+    tasks ||--o{ task_submissions : "được nộp"
+    task_submissions ||--o{ task_reviews : "được duyệt"
+    task_reviews ||--o{ task_evaluations : "tạo ra"
+    recommendation_decision_events |o--o{ adaptive_reviewed_outcomes : "đối chiếu"
+    task_evaluations ||..o{ adaptive_reviewed_outcomes : "đối chiếu"
+    recommendation_snapshots {
+        varchar snapshot_id PK
+        bigint task_id
+        varchar required_skills
+        bigint recommended_candidate_id
+        varchar weight_version
+    }
+    recommendation_decision_events {
+        varchar decision_id PK
+        varchar snapshot_id FK
+        bigint decided_by_user_id
+        bigint selected_candidate_id
+        varchar decision_type
+    }
+    task_evaluations {
+        bigint id PK
+        bigint review_id FK
+        int quality_rating
+        varchar evidence_status
+        varchar timeliness_status
+    }
+    adaptive_reviewed_outcomes {
+        varchar outcome_id PK
+        varchar decision_id FK
+        bigint evaluation_id
+        int quality_rating
+        boolean invalidated
+        boolean synthetic
+    }

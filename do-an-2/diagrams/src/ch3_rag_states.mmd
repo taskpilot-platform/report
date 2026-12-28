@@ -1,0 +1,15 @@
+%%{init: {"state": {"nodeSpacing": 34, "rankSpacing": 34}}}%%
+stateDiagram-v2
+    direction LR
+    state "QUEUED<br/>chờ xử lý" as Q
+    state "PROCESSING<br/>đang xử lý" as P
+    state "RETRY_WAIT<br/>chờ thử lại" as W
+    state "READY<br/>dùng được" as R
+    state "FAILED<br/>thất bại" as F
+    [*] --> Q: tải lên
+    Q --> P: nhận việc
+    P --> R: công bố mọi đoạn
+    P --> W: hết hạn ngạch,<br/>lỗi tạm thời
+    W --> P: đến giờ hẹn
+    P --> F: lỗi vĩnh viễn,<br/>thử lại quá 5 lần
+    F --> Q: quản lý bấm thử lại

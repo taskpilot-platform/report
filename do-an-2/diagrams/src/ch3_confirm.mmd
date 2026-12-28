@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    actor L as Lan (quản lý)
+    participant FE as Giao diện
+    participant AI as Trợ lý AI
+    participant P as PendingAi<br/>ActionService
+    participant DB as Nghiệp vụ và CSDL
+    L->>AI: “Xóa task Thiết kế CSDL”
+    AI->>P: Đề xuất gọi hàm<br/>deleteTask
+    Note over P: Đóng băng tham số, tính mã băm, hạn 10 phút
+    P-->>FE: Thẻ xác nhận kèm bản xem trước
+    Note over AI,P: Mô hình tự gọi hàm xác nhận sẽ bị từ chối (403)
+    L->>FE: Bấm Xác nhận
+    FE->>P: POST /actions/{id}/confirm kèm mã băm
+    Note over P: Kiểm tra lại chủ sở hữu, hạn, quyền, phiên bản
+    alt Dữ liệu và quyền không đổi
+        P->>DB: Thực thi đúng<br/>tham số đã đóng băng
+        DB-->>P: Thành công
+        P-->>FE: Kết quả
+    else Đã thay đổi hoặc hết hạn
+        P-->>FE: 409 hoặc 410, yêu cầu tạo đề xuất mới
+    end

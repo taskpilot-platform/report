@@ -19,3 +19,8 @@ word/diagrams/out/
 !word/template/*.docx
 !word/output/*.docx
 __pycache__/
+
+# Đồ án 2 (do-an-2/)
+!do-an-2/*.docx
+!do-an-2/*.pdf
+!do-an-2/evidence/danh-gia-rag/tai-lieu/tai-len/*
