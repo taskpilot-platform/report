@@ -1,0 +1,3 @@
+{"nguoi":10,"tin":20,"nhip":"1000","noi_xong_ms":67,"can_nhan":200,"da_nhan":200,"trung":0,"loi":0,"bi_dong":0,"tre_ms":{"trung_vi":60,"p95":97,"lon_nhat":137},"nguoi_nhan_dau_tien_tb_ms":30,"nguoi_nhan_cuoi_cung_tb_ms":95,"tong_giay":20.2}
+{"nguoi":50,"tin":20,"nhip":"1000","noi_xong_ms":127,"can_nhan":1000,"da_nhan":1000,"trung":0,"loi":0,"bi_dong":0,"tre_ms":{"trung_vi":193,"p95":361,"lon_nhat":481},"nguoi_nhan_dau_tien_tb_ms":28,"nguoi_nhan_cuoi_cung_tb_ms":373,"tong_giay":20.2}
+{"nguoi":100,"tin":20,"nhip":"1000","noi_xong_ms":431,"can_nhan":2000,"da_nhan":2000,"trung":0,"loi":0,"bi_dong":0,"tre_ms":{"trung_vi":412,"p95":888,"lon_nhat":1310},"nguoi_nhan_dau_tien_tb_ms":29,"nguoi_nhan_cuoi_cung_tb_ms":820,"tong_giay":20.6}

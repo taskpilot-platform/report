@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    actor H as Chủ trì
+    participant BE as TaskPilot
+    participant LK as LiveKit Cloud
+    participant B2 as Backblaze B2
+    H->>BE: Vào phòng họp
+    Note over BE: Kiểm tra quyền thành viên
+    BE-->>H: Token, hạn 5 phút
+    H->>LK: Kết nối, gửi và nhận video
+    H->>BE: Bấm ghi hình
+    Note over BE: Giành quyền ghi trong giao dịch ngắn
+    BE->>LK: Yêu cầu Egress ghi toàn phòng
+    LK->>B2: Ghi tệp MP4 1080p
+    LK-->>BE: Webhook ghi hình xong
+    Note over BE: Kiểm tra chữ ký, lưu thông tin bản ghi
+    loop Khi khởi động và mỗi 120 giây
+        BE->>LK: Đối soát nếu<br/>webhook thất lạc
+    end
+    H->>BE: Xem lại
+    BE->>B2: Đọc đúng khoảng byte cần xem
+    BE-->>H: Luồng video

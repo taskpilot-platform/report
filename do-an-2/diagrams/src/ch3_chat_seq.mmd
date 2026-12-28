@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    participant A as Trình duyệt của An
+    participant S as Bộ lọc STOMP
+    participant C as Dịch vụ chat
+    participant DB as CSDL
+    participant B as Trình duyệt của Bình
+    A->>S: CONNECT kèm JWT
+    S->>DB: Kiểm tra tài khoản và phiên
+    S-->>A: CONNECTED
+    A->>S: SUBSCRIBE kênh chat
+    S->>DB: An còn là thành viên?
+    B->>S: SEND tin nhắn
+    S->>C: Chuyển tin tới dịch vụ
+    C->>DB: Lưu tin nhắn, commit
+    C->>S: Phát tin tới kênh
+    S->>DB: Kiểm tra lại quyền của từng người nhận
+    alt Còn quyền
+        S-->>A: MESSAGE
+    else Đã bị xóa khỏi dự án
+        S-->>A: Đóng kết nối, mã 4403
+    end
+    Note over A,DB: Mất kết nối: tải các tin sau mã tin cuối cùng qua REST

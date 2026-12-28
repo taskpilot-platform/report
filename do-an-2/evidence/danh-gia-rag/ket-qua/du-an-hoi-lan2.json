@@ -1,0 +1,723 @@
+[
+ {
+  "id": "1",
+  "phien": 67,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), thẻ nghiên cứu được mượn tối đa bao nhiêu cuốn và trong bao lâu?",
+  "tra_loi": "Thẻ nghiên cứu được mượn tối đa **12 cuốn** cùng lúc, mỗi cuốn trong **30 ngày**【{\"documentName\":\"01-dac-ta-yeu-cau.docx\",\"chunkIndex\":2}】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.4,
+  "giay_tong": 4.6
+ },
+ {
+  "id": "2",
+  "phien": 68,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), mỗi lượt mượn được gia hạn tối đa mấy lần, mỗi lần thêm bao nhiêu ngày?",
+  "tra_loi": "Mỗi lượt mượn được gia hạn tối đa **2 lần**, mỗi lần thêm **7 ngày**【01-dac-ta-yeu-cau.docx, chunkIndex 3】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 6.3
+ },
+ {
+  "id": "3",
+  "phien": 69,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), bạn đọc làm mất sách thì phải bồi thường bao nhiêu?",
+  "tra_loi": "Bạn đọc phải bồi thường **150 % giá bìa** của cuốn sách (nếu tìm lại được sách trong vòng 60 ngày, thư viện sẽ hoàn lại số tiền bồi thường sau khi trừ tiền phạt trả trễ)【01-dac-ta-yeu-cau.docx, chunk 4】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.3
+ },
+ {
+  "id": "4",
+  "phien": 70,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), access token có thời hạn bao lâu?",
+  "tra_loi": "Access token có thời hạn **20 phút**【03-thiet-ke-kien-truc.pdf, chunkIndex 2】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 3.1
+ },
+ {
+  "id": "5",
+  "phien": 71,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), các bản sao lưu được giữ trong bao nhiêu ngày?",
+  "tra_loi": "Các bản sao lưu được giữ **35 ngày**【05-huong-dan-trien-khai.md, chunkIndex 2】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.1
+ },
+ {
+  "id": "6",
+  "phien": 72,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), yêu cầu gộp mã sửa mô-đun Phí phạt cần mấy người duyệt?",
+  "tra_loi": "Theo tài liệu **02‑quy‑trình‑làm‑việc.md** (chunk 2), đối với các thay đổi trong mô‑đun **Phí phạt** yêu cầu **ít nhất 2 người duyệt**. 【documentName\":\"02-quy-trinh-lam-viec.md\",\"chunkIndex\":2】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 18.1
+ },
+ {
+  "id": "7",
+  "phien": 73,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), lỗi mức S1 phải được sửa trong bao lâu?",
+  "tra_loi": "Lỗi mức S1 phải được sửa trong **4 giờ** (theo tài liệu *02‑quy‑trinh‑lam‑viec.md*, đoạn 3).",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.3,
+  "giay_tong": 1.8
+ },
+ {
+  "id": "8",
+  "phien": 74,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), hệ thống dùng công cụ tìm kiếm nào?",
+  "tra_loi": "Hệ thống đã chọn **Meilisearch** làm công cụ tìm kiếm (thay cho Elasticsearch)【documentName:\"04-bien-ban-hop.docx\",chunkIndex:0】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.5
+ },
+ {
+  "id": "9",
+  "phien": 75,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), máy ở quầy chạy được ở chế độ ngoại tuyến tối đa bao lâu và lưu tối đa bao nhiêu giao dịch?",
+  "tra_loi": "Máy ở quầy trong chế độ ngoại tuyến có thể hoạt động tối đa **4 giờ** và có khả năng **lưu tối đa 500 giao dịch** trên máy.  \n\nNguồn: tài liệu *03‑thiet‑ke‑kien‑truoc.pdf*, đoạn **3**.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "10",
+  "phien": 76,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), hệ thống báo động khi tỷ lệ lỗi vượt ngưỡng nào?",
+  "tra_loi": "Hệ thống sẽ báo động nếu:\n\n* Có bất kỳ lỗi nào ở mức **S1** hoặc **S2** (các lỗi nghiêm trọng phải được sửa ngay), **hoặc**\n* Số lỗi mức **S3** vượt quá **5** lỗi trong một sprint.\n\n> Nguồn: “06‑ke‑hoach‑kiem‑thu.pdf”, chunk 2 – “Hệ thống đạt nghiệm thu khi không còn lỗi mức S1 và S2, đồng thời còn không quá 5 lỗi mức S3.”",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.9
+ },
+ {
+  "id": "11",
+  "phien": 77,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), bộ kiểm thử hồi quy có bao nhiêu ca?",
+  "tra_loi": "Bộ kiểm thử hồi quy có **180 ca**【06-ke-hoach-kiem-thu.pdf,0】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.1
+ },
+ {
+  "id": "12",
+  "phien": 78,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), ảnh bìa sách tải lên được tối đa bao nhiêu MB?",
+  "tra_loi": "Ảnh bìa sách trong dự án Thư viện Sao Mai (projectId 12) được giới hạn tối đa **2 MB** khi tải lên. 【03-thiet-ke-kien-truc.pdf, chunk 1】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.2
+ },
+ {
+  "id": "13",
+  "phien": 79,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), bạn đọc nợ bao nhiêu tiền thì bị khóa quyền mượn?",
+  "tra_loi": "Khi tổng nợ của bạn đọc vượt **100.000 đồng**, hệ thống sẽ khóa quyền mượn cho đến khi trả hết nợ.  \n*Nguồn: 01-dac-ta-yeu-cau.docx, đoạn 3*",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.1
+ },
+ {
+  "id": "14",
+  "phien": 80,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), các khóa hệ thống được thay sau mỗi bao nhiêu ngày?",
+  "tra_loi": "Các khóa và mật khẩu hệ thống được thay **mỗi 90 ngày**【05-huong-dan-trien-khai.md, chunk 3】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.3
+ },
+ {
+  "id": "15",
+  "phien": 81,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), buổi trình bày kết quả sprint diễn ra khi nào?",
+  "tra_loi": "Buổi trình bày kết quả sprint (sprint review) được tổ chức vào **15:00 chiều thứ Sáu của tuần thứ hai** trong mỗi sprint【02-quy-trinh-lam-viec.md, chunkIndex 0】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.9
+ },
+ {
+  "id": "16",
+  "phien": 82,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), dữ liệu kiểm thử có bao nhiêu đầu sách và bao nhiêu bạn đọc giả lập?",
+  "tra_loi": "Dữ liệu kiểm thử của dự án Thư viện Sao Mai bao gồm **20.000 đầu sách** và **3.000 bạn đọc giả lập**【06-ke-hoach-kiem-thu.pdf#0】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.3
+ },
+ {
+  "id": "17",
+  "phien": 83,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), mình cầm thẻ phổ thông, trả trễ một cuốn 10 ngày thì mất bao nhiêu tiền?",
+  "tra_loi": "Theo quy định trong tài liệu dự án Thư viện Sao Mai, thẻ phổ thông bị phạt **2.000 đồng cho mỗi cuốn mỗi ngày** và mức phạt tối đa cho một cuốn là **50.000 đồng**. Vì trả trễ 10 ngày, phí sẽ là:\n\n\\(10 \\text{ ngày} \\times 2.000 \\text{ đồng/ngày} = 20.000 \\text{ đồng}\\)\n\nDo chưa vượt quá mức tối đa 50.000 đồng, phí phạt cho cuốn sách là **20.000 đồng**.  \n\n*Tham khảo: “01-dac-ta-yeu-cau.docx”, đoạn 3.*",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.8
+ },
+ {
+  "id": "18",
+  "phien": 84,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), bé nhà mình 10 tuổi làm thẻ thì mượn được mấy cuốn, có cần người lớn đi cùng không?",
+  "tra_loi": "Bạn đọc dưới 15 tuổi (ví dụ bé 10 tuổi) sẽ được cấp **thẻ thiếu nhi**. Theo quy định:\n\n- **Mượn tối đa 3 cuốn** cùng lúc, mỗi cuốn trong vòng 14 ngày.【01-dac-ta-yeu-cau.docx, chunkIndex 2】\n- Khi đăng ký thẻ thiếu nhi **phải có người giám hộ xác nhận** (người lớn).【01-dac-ta-yeu-cau.docx, chunkIndex 2】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 8.0
+ },
+ {
+  "id": "19",
+  "phien": 85,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), nhập sai mật khẩu nhiều lần thì chuyện gì xảy ra?",
+  "tra_loi": "Theo tài liệu thiết kế kiến trúc (tệp **03-thiet-ke-kien-truc.pdf**, đoạn 2) của dự án Thư viện Sao Mai, tài khoản sẽ **bị khóa tạm** khi người dùng nhập sai mật khẩu **5 lần trong vòng 15 phút** và sẽ **tự mở lại sau 30 phút**. 【03-thiet-ke-kien-truc.pdf, chunkIndex:2】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 3.3
+ },
+ {
+  "id": "20",
+  "phien": 86,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), tối thứ Sáu đưa bản mới lên chạy thật có được không?",
+  "tra_loi": "Không được. Theo hướng dẫn triển khai trong tài liệu **05-huong-dan-trien-khai.md** (chunk 1), bản mới chỉ được đưa lên môi trường chạy thật từ 21:00 đến 23:00 các ngày thứ Ba, thứ Tư và thứ Năm. Nhóm không triển khai vào thứ Sáu, cuối tuần và ngày trước kỳ nghỉ lễ.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 28.6
+ },
+ {
+  "id": "21",
+  "phien": 87,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), bản mới bị lỗi thì quay về bản cũ mất bao lâu?",
+  "tra_loi": "Nếu bản mới gặp lỗi, người trực chạy `rollback.sh` để chuyển lưu lượng về bản cũ và việc này mất **dưới 5 phút**【05-huong-dan-trien-khai.md#2】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.7
+ },
+ {
+  "id": "22",
+  "phien": 88,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), một việc ước lượng 13 điểm có đưa thẳng vào sprint được không?",
+  "tra_loi": "Không được. Theo tài liệu **02‑quy‑trinh‑lam‑viec.md** (đoạn 1), “một công việc lớn hơn 8 điểm phải được tách nhỏ trước khi đưa vào sprint”. Vì 13 điểm > 8 điểm, việc này cần được chia nhỏ trước khi đưa vào sprint.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 3.0
+ },
+ {
+  "id": "23",
+  "phien": 89,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), bị kẹt một việc suốt cả buổi sáng thì nên làm gì?",
+  "tra_loi": "Nếu bạn bị kẹt một việc suốt cả buổi sáng (hơn 2 giờ), hãy **báo ngay cho trưởng nhóm** thay vì chờ đến buổi họp ngày hôm sau. Đặt câu hỏi hoặc thông báo vấn đề ở kênh chung của nhóm để mọi người cùng nhìn thấy 【02-quy-trinh-lam-viec.md, chunkIndex 3】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.1,
+  "giay_tong": 1.7
+ },
+ {
+  "id": "24",
+  "phien": 90,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), cuốn mình đặt trước đã về, mình có bao lâu để tới lấy?",
+  "tra_loi": "Bạn có **48 giờ** để đến lấy cuốn sách sau khi hệ thống thông báo rằng sách đã về. Nếu quá thời gian này, lượt đặt sẽ bị hủy và sách sẽ chuyển cho người đặt kế tiếp.  \n\n*Trích từ tài liệu **01-dac-ta-yeu-cau.docx**, đoạn 3.*",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 4.5
+ },
+ {
+  "id": "25",
+  "phien": 91,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), gõ tên sách không dấu thì có tìm ra không?",
+  "tra_loi": "Có, ô tìm kiếm được thiết kế để hiểu cả chữ không dấu. Ví dụ, khi gõ “tat den” vẫn sẽ hiển thị cuốn “Tắt đèn”.【01-dac-ta-yeu-cau.docx, chunk 4】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.8
+ },
+ {
+  "id": "26",
+  "phien": 92,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), đóng tiền phạt bằng thẻ ngân hàng được không?",
+  "tra_loi": "Theo tài liệu **01‑dac‑ta‑yeu‑cau.docx** (đoạn 3) và **07‑huong‑dan‑thu‑thu.md** (đoạn 2), tiền phạt chỉ được thu :\n\n- **Tiền mặt** tại quầy, hoặc  \n- **Chuyển khoản qua mã QR**.\n\nKhông có ghi chú nào cho phép thanh toán bằng thẻ ngân hàng. Vì vậy, trong dự án Thư viện Sao Mai (projectId 12) **không thể đóng tiền phạt bằng thẻ ngân hàng**.  \n\n*Tham khảo:*  \n- 01‑dac‑ta‑yeu‑cau.docx, chunkIndex 3  \n- 07‑huong‑dan‑thu‑thu.md, chunkIndex 2",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.3,
+  "giay_tong": 2.1
+ },
+ {
+  "id": "27",
+  "phien": 93,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), thứ Hai mình ghé thư viện được không?",
+  "tra_loi": "Không, thư viện nghỉ vào thứ Hai. Theo tài liệu **01-dac-ta-yeu-cau.docx** (chunk 5), “Thư viện mở cửa từ 08:00 đến 20:30, từ thứ Ba đến Chủ nhật, và nghỉ thứ Hai để kiểm kê.”",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.6
+ },
+ {
+  "id": "28",
+  "phien": 94,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), nếu máy chủ hỏng nặng thì mất tối đa bao nhiêu dữ liệu và bao lâu thì chạy lại?",
+  "tra_loi": "Khi gặp sự cố nặng, hệ thống có thể mất tối đa **30 phút** dữ liệu và thời gian khôi phục tối đa là **2 giờ**【05-huong-dan-trien-khai.md#2】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 12.0
+ },
+ {
+  "id": "29",
+  "phien": 95,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), hiện nay ba loại thẻ được mượn tối đa bao nhiêu cuốn?",
+  "tra_loi": "Theo tài liệu yêu cầu của dự án **Thư viện Sao Mai** (projectId 12), ba loại thẻ được phép mượn tối đa số lượng cuốn như sau:\n\n- **Thẻ phổ thông**: tối đa **5 cuốn** cùng lúc【01-dac-ta-yeu-cau.docx, chunk 2】  \n- **Thẻ nghiên cứu**: tối đa **12 cuốn** cùng lúc【01-dac-ta-yeu-cau.docx, chunk 2】  \n- **Thẻ thiếu nhi** (dành cho bạn đọc dưới 15 tuổi): tối đa **3 cuốn** cùng lúc【01-dac-ta-yeu-cau.docx, chunk 2】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "30",
+  "phien": 96,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), kết quả đo tải trong cuộc họp ngày 16/11 có đạt tiêu chí của kế hoạch kiểm thử không?",
+  "tra_loi": "Kết quả đo tải được báo cáo trong biên bản họp ngày 16/11/2026 cho thấy:\n\n- 95 % yêu cầu trả lời trong **1,8 giây** và tỷ lệ lỗi **0,4 %**【documentName:\"04-bien-ban-hop.docx\",chunkIndex:2】.\n\nTiêu chí trong kế hoạch kiểm thử (tài liệu *06‑ke‑hoach‑kiem‑thu.pdf*) yêu cầu:\n\n- 95 % yêu cầu trả lời trong **2 giây** và tỷ lệ lỗi **dưới 1 %**【documentName:\"06-ke-hoach-kiem-thu.pdf\",chunkIndex:1】.\n\nVì thời gian đáp ứng (1,8 giây) nhanh hơn tiêu chuẩn 2 giây và tỷ lệ lỗi (0,4 %) thấp hơn ngưỡng 1 %, **kết quả đo tải đã đạt tiêu chí của kế hoạch kiểm thử**.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.9,
+  "giay_tong": 3.1
+ },
+ {
+  "id": "31",
+  "phien": 97,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), lỗi phiếu mượn bị trùng sau khi có mạng trở lại đã sửa xong chưa, khi nào?",
+  "tra_loi": "Theo biên bản họp ngày 16/11/2026 (tài liệu **04-bien-ban-hop.docx**, đoạn 2) nhóm đã ghi nhận lỗi mức S2: “khi máy ở quầy có mạng trở lại, một số giao dịch ngoại tuyến bị gửi hai lần nên phiếu mượn bị trùng.” Long chịu trách nhiệm sửa lỗi và phải hoàn thành **trước ngày 20/11/2026**. Vì không có thông tin cập nhật hơn, hiện chưa có bằng chứng rằng lỗi đã được khắc phục sau ngày 20/11/2026.  \n\n*Trích dẫn:* “... một số giao dịch ngoại tuyến bị gửi hai lần nên phiếu mượn bị trùng. Long nhận sửa và phải xong trước ngày 20/11/2026.” (04-bien-ban-hop.docx, chunk 2)",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "32",
+  "phien": 98,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), vì sao nhóm chọn Meilisearch thay cho Elasticsearch?",
+  "tra_loi": "Nhóm đã chọn **Meilisearch** thay cho Elasticsearch vì **Meilisearch chỉ cần khoảng 2 GB bộ nhớ để chạy ổn định**, trong khi **Elasticsearch lại yêu cầu khoảng 8 GB bộ nhớ**. Máy chủ của thư viện chỉ có ít bộ nhớ, nên Meilisearch phù hợp hơn về yêu cầu tài nguyên.  \n\n*Nguồn:* “Meilisearch chạy ổn với 2 GB bộ nhớ, trong khi Elasticsearch cần khoảng 8 GB, còn máy chủ của thư viện có ít bộ nhớ.” – **04-bien-ban-hop.docx**, chunk 0.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 4.0
+ },
+ {
+  "id": "33",
+  "phien": 99,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), ba cơ sở bắt đầu chạy thử vào những ngày nào?",
+  "tra_loi": "Ba cơ sở bắt đầu chạy thử vào các ngày sau:\n\n- Cơ sở **Đồi Xanh**: **07/12/2026**  \n- Cơ sở **Bờ Sông**: **21/12/2026**  \n- Cơ sở **Phố Cũ**: **21/12/2026**  \n\n(Nguồn: tài liệu *04-bien-ban-hop.docx*, đoạn 2)",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.8
+ },
+ {
+  "id": "34",
+  "phien": 100,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), điều kiện về lỗi để được nghiệm thu là gì và ai ký biên bản?",
+  "tra_loi": "Để dự án **Thư viện Sao Mai** (projectId 12) được nghiệm thu, hệ thống phải **không còn lỗi mức S1 và S2**, đồng thời **không vượt quá 5 lỗi mức S3**【06-ke-hoach-kiem-thu.pdf, chunk 2】.  \nBiên bản nghiệm thu được **thủ thư trưởng ký**【06-ke-hoach-kiem-thu.pdf, chunk 2】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.4
+ },
+ {
+  "id": "35",
+  "phien": 101,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), khi nào một công việc được chuyển sang cột Hoàn thành?",
+  "tra_loi": "Một công việc chỉ được chuyển sang cột **Hoàn thành** khi đáp ứng đủ năm điều kiện sau:\n\n1. Mã đã được gộp vào nhánh `develop`.  \n2. Kiểm thử đơn vị đều đạt.  \n3. Độ bao phủ của phần mã mới đạt **75 %** trở lên.  \n4. Tài liệu liên quan đã được cập nhật.  \n5. Người kiểm thử đã xác nhận trên môi trường **staging**.  \n\n(Nguồn: tài liệu `02-quy-trinh-lam-viec.md`, chunkIndex 2)",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.7
+ },
+ {
+  "id": "36",
+  "phien": 102,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), hệ thống nhắc trả sách vào lúc nào và qua kênh nào?",
+  "tra_loi": "Hệ thống nhắc trả sách **qua thư điện tử** (email) **hai lần**:  \n- **3 ngày trước ngày hạn trả**  \n- **Vào đúng ngày đến hạn**  \n\nNguồn: 01-dac-ta-yeu-cau.docx, chunkIndex 5.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.4
+ },
+ {
+  "id": "37",
+  "phien": 103,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), hệ thống gồm những mô-đun nào?",
+  "tra_loi": "Hệ thống của dự án **Thư viện Sao Mai** được chia thành **năm mô-đun**:\n\n1. **Danh mục**  \n2. **Mượn trả**  \n3. **Bạn đọc**  \n4. **Phí phạt**  \n5. **Thông báo**  \n\n(Trích từ tài liệu *03‑thiet‑ke‑kien‑truc.pdf*, đoạn 0)",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "38",
+  "phien": 104,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), hiện tại thẻ phổ thông được mượn tối đa mấy cuốn?",
+  "tra_loi": "Thẻ phổ thông được mượn tối đa **5 cuốn** cùng lúc (tài liệu 01-dac-ta-yeu-cau.docx, đoạn 2).",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.9
+ },
+ {
+  "id": "39",
+  "phien": 105,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), ứng dụng iOS có phát hành trong giai đoạn 1 không, vì sao?",
+  "tra_loi": "Không, bản iOS không được phát hành trong giai đoạn 1. Theo biên bản họp ngày 19/10/2026, “Bản iOS của ứng dụng được dời sang giai đoạn 2, vì thư viện chưa có tài khoản nhà phát triển của Apple. Giai đoạn 1 chỉ phát hành bản Android.”【04-bien-ban-hop.docx, chunk 1】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.6
+ },
+ {
+  "id": "40",
+  "phien": 106,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), thẻ thiếu nhi trả trễ 2 ngày có bị phạt không?",
+  "tra_loi": "Theo biên bản họp (document **04-bien-ban-hop.docx**, chunk 1) “Thẻ thiếu nhi được miễn tiền phạt trong 3 ngày trễ đầu tiên. Từ ngày trễ thứ tư, tiền phạt tính như thẻ phổ thông.” Vì thẻ thiếu nhi trả trễ **2 ngày** chỉ nằm trong thời gian miễn phí 3 ngày, nên **không bị phạt**.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.1
+ },
+ {
+  "id": "41",
+  "phien": 107,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), mục tiêu tự động hóa kiểm thử đã đạt chưa?",
+  "tra_loi": "Theo kế hoạch kiểm thử trong tài liệu **06‑ke‑hoach‑kiem‑thu.pdf** (chunk 0), hiện tại đã tự động hoá **65 %** các ca kiểm thử, trong khi mục tiêu là đạt **80 %** vào cuối giai đoạn 1. Vì vậy mục tiêu tự động hoá kiểm thử **chưa đạt**.  \n\n*Trích dẫn*: 06‑ke‑hoach‑kiem‑thu.pdf, chunk 0.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "42",
+  "phien": 108,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), cơ sở Bờ Sông hay mất mạng lâu, nhóm xử lý thế nào?",
+  "tra_loi": "Cơ sở Bờ Sông thường mất mạng trung bình 2 lần mỗi tháng và có trường hợp kéo dài hơn 5 giờ, vượt quá thời gian ngoại tuyến cho phép. Nhóm đã xử lý bằng cách lắp thêm bộ phát 4G dự phòng trước ngày 14/12/2026; người phụ trách là Long【10-so-theo-doi-rui-ro.pdf, chunk 1】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 3.2
+ },
+ {
+  "id": "43",
+  "phien": 109,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), có bao nhiêu người trả lời khảo sát bạn đọc?",
+  "tra_loi": "Có **412** người trả lời khảo sát bạn đọc trong dự án Thư viện Sao Mai. 【08-khao-sat-ban-doc.docx, chunkIndex 0】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.8
+ },
+ {
+  "id": "44",
+  "phien": 110,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), phím F4 trên màn hình quầy dùng để làm gì?",
+  "tra_loi": "Phím **F4** trên màn hình quầy được dùng để **nhận trả sách**. 【09-so-tay-giao-dien.md, chunkIndex 2】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "45",
+  "phien": 111,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), danh sách trong API mặc định bao nhiêu dòng một trang và tối đa bao nhiêu?",
+  "tra_loi": "Theo tài liệu **03-thiet-ke-kien-truc.pdf** (đoạn 3), danh sách trong API được phân trang với **mặc định 20 dòng mỗi trang** và **tối đa 100 dòng mỗi trang**.【documentName\":\"03-thiet-ke-kien-truc.pdf\",\"chunkIndex\":3】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.3,
+  "giay_tong": 1.7
+ },
+ {
+  "id": "46",
+  "phien": 112,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), muốn nghỉ phép thì phải báo trước bao lâu?",
+  "tra_loi": "Theo tài liệu **02-quy-trinh-lam-viec.md** của dự án Thư viện Sao Mai, thành viên muốn nghỉ phép phải **báo trước ít nhất 3 ngày làm việc** và ghi vào lịch chung. Ngoài ra, nếu gần ngày phát hành, nhóm hạn chế nghỉ và yêu cầu báo trước **5 ngày** trừ trường hợp ốm đau.  \n\n*Nguồn: 02-quy-trinh-lam-viec.md, đoạn 4.*",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 3.3
+ },
+ {
+  "id": "47",
+  "phien": 113,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), staging được làm mới khi nào và bằng dữ liệu nào?",
+  "tra_loi": "Staging được làm mới **vào mỗi Chủ nhật** và dữ liệu dùng để làm mới là **bản sao của dữ liệu thật đã được ẩn danh**【05-huong-dan-trien-khai.md, chunk 0】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "48",
+  "phien": 114,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), bạn đọc xin miễn tiền phạt thì ai là người quyết định?",
+  "tra_loi": "Theo tài liệu **07‑huong‑dan‑thu‑thu.md** (đoạn 2), khi bạn đọc muốn giảm hoặc miễn tiền phạt, thủ thư phải gửi yêu cầu kèm lý do và **thủ thư trưởng** là người duyệt quyết định trên hệ thống.【documentName:\"07-huong-dan-thu-thu.md\",chunkIndex:2】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.3
+ },
+ {
+  "id": "49",
+  "phien": 115,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), ngân sách của dự án là bao nhiêu?",
+  "tra_loi": "Không tìm thấy thông tin về ngân sách của dự án Thư viện Sao Mai trong các tài liệu đã truy xuất.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "50",
+  "phien": 116,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), làm thẻ bạn đọc tốn bao nhiêu tiền?",
+  "tra_loi": "Dựa trên các đoạn trích được tìm thấy trong tài liệu dự án **Thư viện Sao Mai** (projectId 12), không có thông tin nào đề cập đến **phí phát hành hoặc chi phí của thẻ bạn đọc**. Các đoạn chỉ mô tả các loại thẻ, hạn mức mượn và các khoản phí phạt khi trả sách trễ, nhưng không nêu ra mức phí cụ thể cho việc làm thẻ. Vì vậy, hiện tại tài liệu không cung cấp dữ liệu về chi phí của thẻ bạn đọc.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.9
+ },
+ {
+  "id": "51",
+  "phien": 117,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), máy chủ được thuê của nhà cung cấp nào?",
+  "tra_loi": "Trong các đoạn trích được tìm thấy từ tài liệu của dự án Thư viện Sao Mai (projectId 12) không có thông tin nào đề cập đến nhà cung cấp máy chủ được thuê. Vì vậy, hiện không thể xác định được máy chủ được thuê của nhà cung cấp nào dựa trên tài liệu hiện có.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.6
+ },
+ {
+  "id": "52",
+  "phien": 118,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), bạn đọc có mượn được báo và tạp chí không?",
+  "tra_loi": "Dựa trên các đoạn trích được trả về, không có thông tin nào đề cập đến việc bạn đọc có thể mượn báo hoặc tạp chí trong tài liệu của dự án Thư viện Sao Mai (projectId 12). Vì vậy, tài liệu hiện tại không nêu rõ quy định hoặc khả năng mượn báo, tạp chí.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 3.6
+ },
+ {
+  "id": "53",
+  "phien": 119,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), thành viên làm thêm giờ được trả thù lao ra sao?",
+  "tra_loi": "Không có nội dung nào trong các tài liệu đã tìm được đề cập đến cách trả thù lao cho thành viên làm thêm giờ trong dự án Thư viện Sao Mai (projectId 12).",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.2
+ },
+ {
+  "id": "54",
+  "phien": 120,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), ứng dụng có giao diện tiếng Anh không?",
+  "tra_loi": "Theo các đoạn trích được tìm thấy trong tài liệu dự án **Thư viện Sao Mai** (projectId 12), tài liệu “Sổ tay giao diện” chỉ mô tả các yếu tố giao diện (màu sắc, kích thước chữ, nút bấm, phím tắt,…) bằng tiếng Việt và không đề cập tới việc cung cấp giao diện tiếng Anh. Vì không có bất kỳ nội dung nào nói về giao diện đa ngôn ngữ hay phiên bản tiếng Anh, nên hiện tại tài liệu không cho thấy ứng dụng có giao diện tiếng Anh.  \n\n*Nguồn:* “09‑so‑tay‑giao‑dien.md”, chunk 0 và các đoạn liên quan khác.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.8
+ },
+ {
+  "id": "55",
+  "phien": 121,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), đơn vị bên ngoài đã tìm thấy bao nhiêu lỗ hổng khi kiểm thử xâm nhập?",
+  "tra_loi": "Trong tài liệu “06‑ke‑hoach‑kiem‑thu.pdf” của dự án Thư viện Sao Mai (projectId 12) chỉ đề cập rằng “một đơn vị bên ngoài kiểm thử xâm nhập trong 5 ngày” và rằng “lỗ hổng mức cao phải được sửa xong trước khi phát hành”, nhưng không nêu ra số lượng lỗ hổng mà đơn vị này đã phát hiện. Vì vậy, hiện không có thông tin cụ thể về số lỗ hổng được tìm thấy.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.7
+ },
+ {
+  "id": "56",
+  "phien": 122,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), cơ sở Bờ Sông có bao nhiêu thủ thư?",
+  "tra_loi": "Trong các đoạn trích được tìm thấy từ tài liệu dự án Thư viện Sao Mai (projectId 12) không có thông tin nào đề cập đến số lượng thủ thư tại cơ sở Bờ Sông. Vì vậy, hiện không thể xác định được số thủ thư ở cơ sở này dựa trên tài liệu hiện có.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.7
+ },
+ {
+  "id": "57",
+  "phien": 123,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), số điện thoại của trưởng nhóm Khánh là gì?",
+  "tra_loi": "Không tìm thấy thông tin số điện thoại của trưởng nhóm Khánh trong các tài liệu đã truy xuất (xem các đoạn trích từ **10-so-theo-doi-rui-ro.pdf**, **02-quy-trinh-lam-viec.md**, **04-bien-ban-hop.docx**).",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.8
+ },
+ {
+  "id": "58",
+  "phien": 124,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), nhóm dùng phần mềm nào để quản lý công việc?",
+  "tra_loi": "Trong các tài liệu đã truy xuất (02‑quy‑trình‑làm‑việc.md, 01‑đặc‑tả‑yêu‑cầu.docx, 04‑biên‑bản‑hop.docx) không có thông tin nào đề cập đến phần mềm mà nhóm dùng để quản lý công việc. Vì vậy, dựa trên các đoạn trích hiện có, không thể xác định phần mềm quản lý công việc mà nhóm Thư viện Sao Mai sử dụng.  \n\n*Nguồn: 02‑quy‑trình‑làm‑việc.md (chunk 0, 3), 01‑đặc‑tả‑yêu‑cầu.docx (chunk 0, 1), 04‑biên‑bản‑hop.docx (chunk 0).*",
+  "mo_hinh": [
+   "openai/gpt-oss-120b",
+   "openai/gpt-oss-120b (next Groq key 2/8)"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 3.2
+ },
+ {
+  "id": "59",
+  "phien": 125,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), sách trong kho được xếp theo khung phân loại nào?",
+  "tra_loi": "Không có thông tin nào trong các đoạn trích tài liệu đã truy xuất cho thấy sách trong kho của dự án **Thư viện Sao Mai** (projectId 12) được xếp theo khung phân loại nào.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 3.4
+ },
+ {
+  "id": "60",
+  "phien": 126,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), khảo sát bạn đọc lần hai cho kết quả thế nào?",
+  "tra_loi": "Khảo sát bạn đọc lần hai của Thư viện Sao Mai (tài liệu **08‑khao‑sat‑ban‑doc.docx**) cho thấy:\n\n- **Số lượng người trả lời:** 412 người (236 trả lời tại quầy, 176 trả lời qua biểu mẫu).  \n- **Thói quen mượn sách:** 50 % người trả lời tới thư viện ít nhất hai lần mỗi tháng; thời gian đông nhất là chiều thứ Bảy; loại sách được mượn nhiều nhất là sách thiếu nhi, tiếp đến là tiểu thuyết và sách kỹ năng.  \n- **Khó khăn gặp phải:**  \n  - 58 % không biết sách còn hay hết (độ khó cao nhất).  \n  - 41 % quên ngày trả.  \n  - 33 % phải chờ lâu ở quầy vào cuối tuần.  \n- **Mong muốn với phần mềm mới:**  \n  - 71 % muốn xem sách còn ở cơ sở nào.  \n  - 64 % muốn nhận nhắc ngày trả qua điện thoại.  \n  - 52 % muốn đặt trước sách.  \n  - 49 % muốn gia hạn trực tuyến.  \n  - Chỉ 12 % quan tâm tới sách điện tử.\n\n**Nguồn:** 08‑khao‑sat‑ban‑doc.docx, chunk 0 và chunk 1.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.9
+ }
+]

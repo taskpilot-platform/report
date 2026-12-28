@@ -1,0 +1,17 @@
+%%{init: {"flowchart": {"nodeSpacing": 22, "rankSpacing": 36, "padding": 9}}}%%
+flowchart TB
+    subgraph R1["1. Thu thập từ công việc hằng ngày"]
+        direction LR
+        A(["Lan xin<br/>gợi ý"]):::person --> B["Chấm điểm, lưu<br/>ảnh chụp dữ liệu"]:::backend --> C["Lan chọn người,<br/>lưu quyết định"]:::app --> D["Làm, nộp,<br/>nghiệm thu"]:::app
+    end
+    subgraph R2["2. Học và kiểm định"]
+        direction LR
+        E["Lọc mẫu<br/>hợp lệ"]:::backend --> F["20 mẫu cũ:<br/>tìm kiếm lưới"]:::backend --> G["5 mẫu mới hơn:<br/>so với trọng số gốc"]:::warn
+        G -->|"không<br/>tốt hơn"| X["Giữ trọng<br/>số gốc"]:::process
+    end
+    subgraph R3["3. Con người quyết định"]
+        direction LR
+        H["Đề xuất<br/>chờ duyệt"]:::app --> I(["Quản trị viên<br/>phê duyệt"]):::person --> J(["Kích hoạt"]):::person --> K["Lan nhận gợi ý<br/>theo trọng số mới"]:::ok
+    end
+    R1 -->|"mỗi công việc là một mẫu"| R2
+    R2 -->|"tốt hơn trọng số gốc"| R3

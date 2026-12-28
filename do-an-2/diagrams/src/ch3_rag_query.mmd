@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    actor U as Thành viên
+    participant A as Trợ lý AI
+    participant K as Dịch vụ tri thức
+    participant G as Gemini Embedding
+    participant V as pgvector
+    U->>A: “Tài liệu yêu cầu<br/>đăng nhập thế nào?”
+    A->>K: searchProject<br/>Knowledge(...)
+    Note over K: Kiểm tra người hỏi còn là thành viên
+    K->>G: Tạo vector cho câu hỏi<br/>(ưu tiên trước việc nạp)
+    G-->>K: Vector 768 chiều
+    K->>V: 20 đoạn gần nhất trong đúng dự án
+    V-->>K: Đoạn, tên tài liệu, độ tương đồng
+    Note over K: Bỏ đoạn dưới 0,40, tối đa 2 đoạn mỗi tài liệu, bù cho đủ 6
+    K-->>A: Các đoạn kèm nguồn
+    A-->>U: Câu trả lời kèm nguồn

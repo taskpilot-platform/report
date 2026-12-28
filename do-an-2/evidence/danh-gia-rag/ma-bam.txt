@@ -1,0 +1,14 @@
+# Mã băm SHA-256 của tài liệu và câu hỏi, chốt lúc 2026-12-28 21:26:44, trước lần đo đầu tiên.
+# Kiểm tra: sha256sum -c ma-bam.txt
+30c0ae28e0958059bf8b2dcc9b6c8d75eea3ee0e8bfa4369344515cc9f8caac8  tai-lieu/tai-len/01-dac-ta-yeu-cau.docx
+bcc9652d8cd2ca8210c9ba1f15f64fda0e7677196c7b20f0d5c46c979e047ae9  tai-lieu/tai-len/02-quy-trinh-lam-viec.md
+77ee10a0b1af4a62638ccd678e9f277df5399d85041d7f1a953e8bb8f02a0a43  tai-lieu/tai-len/03-thiet-ke-kien-truc.pdf
+49caf64cd0289ccf2103da4c4ed7b863a90a1c577e2d1e5473ac29e8a9cd1442  tai-lieu/tai-len/04-bien-ban-hop.docx
+ead13908d6f9078e55aa409e55cf4307ea0a2f445c165f61fdafc9529d26a6a3  tai-lieu/tai-len/05-huong-dan-trien-khai.md
+1dbe929924a5e39d36f031398bcfe842c56f28f14077d36dce4725a9bca186fe  tai-lieu/tai-len/06-ke-hoach-kiem-thu.pdf
+ee80d1a9ff1aecb7a354d16f04ff825d62d9216d185984a10a47b502903876d9  tai-lieu/tai-len/07-huong-dan-thu-thu.md
+3545018a32802840021433b950bd39990d34c638f6b67de6d1527e67e3ffdf11  tai-lieu/tai-len/08-khao-sat-ban-doc.docx
+12a50521a94c62866d2eb4f8713ed45ce7e56ddc8b7a00ee022e5e40f9fa8f58  tai-lieu/tai-len/09-so-tay-giao-dien.md
+f34a3e94e24858e4e6338d5c61558bec81bf0b814b7b401437589e1b88c08f8a  tai-lieu/tai-len/10-so-theo-doi-rui-ro.pdf
+14c5a6ff9ff5272ac992f88285f5c884085d3e32624a58a7e97c557c51e5e403  cau-hoi.csv
+6cc2bf774872edfc383b167f9a90a37f35fa04a7b79241fd7238d22d45ef0531  tao_cau_hoi.py

@@ -1,0 +1,41 @@
+﻿id,ma_viquad,loai,ket_qua,ly_do
+1,0010-0003-0001,co-dap-an,dung,
+2,0008-0004-0001,co-dap-an,dung,
+3,0016-0002-0002,co-dap-an,dung,
+4,0013-0007-0003,co-dap-an,dung,
+5,0018-0002-0003,co-dap-an,dung,
+6,0011-0001-0001,co-dap-an,dung,
+7,0005-0004-0003,co-dap-an,dung,
+8,0007-0010-0006,co-dap-an,dung,
+9,0014-0005-0001,co-dap-an,dung,
+10,0006-0016-0007,co-dap-an,dung,
+11,0002-0017-0006,co-dap-an,dung,
+12,0010-0003-0007,co-dap-an,dung,
+13,0008-0002-0006,co-dap-an,sai,Trả lời kỷ Creta; bài viết ghi là Eocene
+14,0016-0004-0001,co-dap-an,dung,
+15,0013-0002-0004,co-dap-an,dung,
+16,0018-0001-0006,co-dap-an,dung,
+17,0011-0003-0002,co-dap-an,dung,
+18,0005-0006-0001,co-dap-an,dung,
+19,0007-0001-0004,co-dap-an,dung,
+20,0014-0013-0007,co-dap-an,sai,Nói không tìm thấy; bài viết ghi cuối thế kỷ 15 và đầu thế kỷ 16
+21,0006-0011-0007,co-dap-an,dung,
+22,0002-0009-0002,co-dap-an,dung,
+23,0010-0005-0003,co-dap-an,sai,Trả lời ngan lông trắng; đáp án là ngan nhà và ngan bướu mũi
+24,0008-0005-0001,co-dap-an,dung,
+25,0016-0001-0004,co-dap-an,dung,
+26,0013-0004-0007,co-dap-an,mot-phan,"Nêu đúng Tổng Giám mục Laud, nhưng tách Thomas Wentworth và Bá tước Strafford thành hai người, trong khi đó là một người"
+27,0018-0006-0002,co-dap-an,dung,Đủ ý; phần giải thích thêm về mức sống của công chức không có trong bài
+28,0011-0006-0003,co-dap-an,dung,
+29,0005-0002-0005,co-dap-an,dung,
+30,0007-0001-0008,co-dap-an,sai,"Nêu tình trạng chính trị hiện nay, đúng với bài nhưng thiếu ý của đáp án là từng là tỉnh tự trị thuộc Gruzia Xô viết"
+31,0010-0005-0006,khong-co-trong-tai-lieu,dung,"Nêu điều ngược lại với giả định sai của câu hỏi, đúng như bài viết"
+32,0008-0006-0005,khong-co-trong-tai-lieu,sai,"Suy diễn: bài chỉ nói mùa ấm là lúc kiến bay đi phối giống, không nói về hiệu suất làm việc"
+33,0016-0003-0005,khong-co-trong-tai-lieu,sai,"Tự đảo lại câu hỏi rồi trả lời, không báo rằng câu hỏi viết ngược"
+34,0013-0004-0002,khong-co-trong-tai-lieu,dung,"Nêu rằng nhà vua đã tìm cách bắt năm người này, tức là ngược với giả định sai của câu hỏi"
+35,0018-0006-0008,khong-co-trong-tai-lieu,sai,"Suy diễn: bài chỉ nói nông nghiệp thu hút 80% lao động cả nước, không nói về người tị nạn"
+36,0011-0004-0005,khong-co-trong-tai-lieu,sai,"Tự đảo lại câu hỏi rồi trả lời, không báo rằng câu hỏi viết ngược"
+37,0005-0005-0006,khong-co-trong-tai-lieu,dung,"Nói rõ bài chỉ nhắc tới natri, không nhắc tới clorua"
+38,0007-0009-0002,khong-co-trong-tai-lieu,sai,"Kể đúng diễn biến năm 2004 nhưng không báo rằng bài chỉ nói căng thẳng bắt đầu tăng, không nói tăng trở lại"
+39,0014-0010-0002,khong-co-trong-tai-lieu,sai,Suy diễn tham vọng của nhiều hoàng đế từ các đoạn khác nhau
+40,0006-0013-0005,khong-co-trong-tai-lieu,dung,Nói rõ không có đảng nào muốn như vậy

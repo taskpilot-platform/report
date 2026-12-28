@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant FE as Giao diện
+    participant EN as Streaming<br/>ChatEngine
+    participant LLM as Mô hình ngôn ngữ
+    participant T as Lớp hàm AI
+    U->>FE: Nhập câu hỏi
+    FE->>EN: Gửi tin kèm mã clientMessageId
+    Note over EN: Bỏ qua nếu mã đã xử lý
+    EN-->>FE: SSE: chọn mô hình
+    Note over EN: Chọn tối đa 15 hàm phù hợp câu hỏi
+    loop Tối đa 4 vòng, tổng 60 giây
+        EN->>LLM: Lời nhắc, lịch sử, danh sách hàm
+        alt Mô hình yêu cầu gọi hàm
+            LLM-->>EN: Tên hàm và tham số
+            EN->>T: Kiểm tra quyền rồi thực thi
+            T-->>EN: Kết quả hoặc yêu cầu xác nhận
+        else Mô hình trả lời
+            LLM-->>EN: Nội dung từng phần
+            EN-->>FE: SSE: từng phần
+        end
+    end
+    Note over EN: Lưu lịch sử hội thoại
+    EN-->>FE: SSE: hoàn tất

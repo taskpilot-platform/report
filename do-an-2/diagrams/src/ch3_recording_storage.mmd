@@ -1,0 +1,8 @@
+%%{init: {"flowchart": {"nodeSpacing": 26, "rankSpacing": 36, "padding": 9}}}%%
+flowchart LR
+    A["<b>LiveKit Egress</b><br/>ghi trên máy chủ"]:::external --> B[("<b>Backblaze B2</b><br/>bản ghi mới")]:::data
+    A2["<b>MediaRecorder</b><br/>dự phòng khi<br/>Egress lỗi"]:::warn --> B
+    B -->|"sau<br/>3 ngày"| C["<b>Lưu trữ</b><br/>đối chiếu<br/>dung lượng, MD5"]:::backend
+    C --> D[("<b>Google Drive</b><br/>riêng tư")]:::data
+    B --> P["<b>Cổng xem lại</b><br/>kiểm tra quyền,<br/>HTTP Range"]:::app
+    D --> P

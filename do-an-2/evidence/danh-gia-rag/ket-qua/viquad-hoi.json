@@ -1,0 +1,489 @@
+[
+ {
+  "id": "1",
+  "ma_viquad": "0010-0003-0001",
+  "phien": 187,
+  "tra_loi": "Gà sao có thể nuôi ở nhiều nơi trên thế giới vì:\n\n- **Sức sống cao, tỉ lệ sống trung bình 95,6 %** → ít hao hụt, sinh sản ổn định.  \n- **Khả năng đề kháng mạnh** và **độ thích nghi rộng với nhiều vùng sinh thái**; chúng có thể sống trong môi trường nhốt hoặc thả vườn.  \n- **Dễ nuôi**: không đòi hỏi điều kiện đặc biệt, phù hợp với cả hệ thống nuôi công nghiệp và nuôi gia đình.  \n\n(Nguồn: *gia-cam.md*, đoạn 6)",
+  "mo_hinh": [
+   "openai/gpt-oss-120b",
+   "openai/gpt-oss-120b (next Groq key 2/8)"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.7
+ },
+ {
+  "id": "2",
+  "ma_viquad": "0008-0004-0001",
+  "phien": 188,
+  "tra_loi": "Bài **Kiến: Họ Kiến** trong dự án Kho bài đọc (projectId 18) được nghiên cứu dựa trên các cơ sở dữ liệu:\n\n- **AntBase**  \n- **Hymenoptera Name Server**\n\n(Tham khảo: `kien.md`, chunk 8)",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.1,
+  "giay_tong": 1.7
+ },
+ {
+  "id": "3",
+  "ma_viquad": "0016-0002-0002",
+  "phien": 189,
+  "tra_loi": "Theo tài liệu **montreal.md** trong dự án Kho bài đọc (projectId 18), hòn đảo Montréal đã là đất của các thổ dân **Algonquin, Huron và Iroquois** từ hàng ngàn năm trước khi người Pháp đến thám hiểm (xem nội dung ở `montreal.md`, chunkIndex 1).",
+  "mo_hinh": [
+   "openai/gpt-oss-120b",
+   "openai/gpt-oss-120b (next Groq key 2/8)"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 7.8
+ },
+ {
+  "id": "4",
+  "ma_viquad": "0013-0007-0003",
+  "phien": 190,
+  "tra_loi": "Theo hiến pháp, nước Anh sẽ dưới sự cai trị **cùng của Nhà vua và Nghị viện**【noi-chien-anh.md, chunkIndex 14】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b",
+   "openai/gpt-oss-120b (next Groq key 2/8)",
+   "openai/gpt-oss-120b (next Groq key 3/8)"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 3.0
+ },
+ {
+  "id": "5",
+  "ma_viquad": "0018-0002-0003",
+  "phien": 191,
+  "tra_loi": "Uganda (bao gồm thủ đô Kampala) giành độc lập từ Anh vào ngày **9 tháng 10 năm 1962**【uganda.md, chunkIndex 1】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 3.0
+ },
+ {
+  "id": "6",
+  "ma_viquad": "0011-0001-0001",
+  "phien": 192,
+  "tra_loi": "Ngày nay, thần học được giảng dạy trong các **chủng viện, trường dòng, học viện, đại học của các tôn giáo**【documentName:\"than-hoc.md\",chunkIndex:0】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.5
+ },
+ {
+  "id": "7",
+  "ma_viquad": "0005-0004-0003",
+  "phien": 193,
+  "tra_loi": "Edmond Halley đưa ra giả thuyết về nguồn gốc của muối trong nước biển vào năm **1715**.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "8",
+  "ma_viquad": "0007-0010-0006",
+  "phien": 194,
+  "tra_loi": "Theo tài liệu **nam‑ossetia.md** trong dự án Kho bài đọc (projectId 18), chính phủ Gruzia coi lực lượng gìn giữ hòa bình không trung lập và yêu cầu thay thế chúng. Gruzia cho rằng lực lượng này không độc lập, đã chỉ trích và đề xuất thay thế chúng bằng các lực lượng khác【{\"documentName\":\"nam-ossetia.md\",\"chunkIndex\":19}】. Ngoài ra, một lực lượng gìn giữ hòa bình bao gồm người Ossetia, người Nga và người Gruzia đã được thành lập, nhưng Gruzia vẫn cho rằng tính trung lập của lực lượng này bị ảnh hưởng và cần có sự thay đổi【{\"documentName\":\"nam-ossetia.md\",\"chunkIndex\":16}】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.9
+ },
+ {
+  "id": "9",
+  "ma_viquad": "0014-0005-0001",
+  "phien": 195,
+  "tra_loi": "Áo là trung tâm và **Viên (Vienna) là con tim** của thế giới Habsburg. 【de‑quoc‑la‑ma‑than‑thanh.md, chunk 8】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.9
+ },
+ {
+  "id": "10",
+  "ma_viquad": "0006-0016-0007",
+  "phien": 196,
+  "tra_loi": "Cuộc khủng hoảng ngân quỹ năm 2006 đã khiến **nhiều cơ quan chính phủ và 1 536 trường công đóng cửa**, và **gần 96 000 người bị cho nghỉ việc**【puerto-rico.md#30】. Ngoài ra, khủng hoảng này cũng làm **doanh nghiệp chuyển sang các nước Mỹ Latinh có chi phí nhân công thấp hơn** và **người dân Puerto Rico có xu hướng di cư ra nước ngoài, đặc biệt là sang Mỹ, để tìm việc làm tốt hơn**【puerto-rico.md#30】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b",
+   "openai/gpt-oss-120b (next Groq key 2/8)"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 22.1
+ },
+ {
+  "id": "11",
+  "ma_viquad": "0002-0017-0006",
+  "phien": 197,
+  "tra_loi": "Các tín đồ của các giáo hội Tin Lành (như Giáo hội Phúc Âm Tự do và Giáo hội Phúc Âm tại Nouvelle‑Calédonie và Quần đảo Loyauté) hầu như hoàn toàn là người **Melanesia**【{\"documentName\":\"nouvelle-caledonie.md\",\"chunkIndex\":24}]",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "12",
+  "ma_viquad": "0010-0003-0007",
+  "phien": 198,
+  "tra_loi": "Gà sao trong tài liệu “Gia cầm” dễ mắc **bệnh nấm mỏ két**【gia-cam.md, chunkIndex 7】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "13",
+  "ma_viquad": "0008-0002-0006",
+  "phien": 199,
+  "tra_loi": "Trong kỷ **Creta** (kỷ Cretaceous) đã có một vài loài kiến nguyên thủy, chiếm khoảng 1 % (gần 0,1 %) trong tổng số côn trùng thời đó【documentName\":\"kien.md\",\"chunkIndex\":4】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.3
+ },
+ {
+  "id": "14",
+  "ma_viquad": "0016-0004-0001",
+  "phien": 200,
+  "tra_loi": "Vào ngày Thánh bổn mạng của Ireland (Ngày St. Patrick), cư dân Montréal tổ chức một **đám rước** lớn – là lễ hội thứ hai trên thế giới (sau New York) – nhưng không còn mang tính tôn giáo mà biến thành **một trình diễn văn hoá cộng đồng**. Trong đám rước này còn có đại diện của cộng đồng Phật giáo Tây Tạng tham gia【montreal.md#7】.  \n\n(Thông tin được trích từ tài liệu *montreal.md* trong dự án Kho bài đọc, projectId 18.)",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "15",
+  "ma_viquad": "0013-0002-0004",
+  "phien": 201,
+  "tra_loi": "John Hampden là người đã từ chối nộp “tiền đóng tàu” và táo bạo đưa vấn đề ra tòa án để tranh cãi【noi-chien-anh.md, chunkIndex 6】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.1,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "16",
+  "ma_viquad": "0018-0001-0006",
+  "phien": 202,
+  "tra_loi": "Uganda là một quốc gia không giáp biển, nằm hoàn toàn trong lục địa châu Phi. Theo tài liệu, Uganda **giáp Kenya ở phía Đông**, **giáp Cộng hòa Dân chủ Congo ở phía Tây**, **giáp Rwanda ở phía Tây Nam**, **giáp Nam Sudan ở phía Bắc**, và **giáp Tanzania ở phía Nam**. Phía Nam Uganda còn giáp với **hồ Victoria**, chia sẻ quyền khai thác hồ với Kenya và Tanzania【uganda.md|0】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b",
+   "openai/gpt-oss-120b (next Groq key 2/8)",
+   "openai/gpt-oss-120b (next Groq key 3/8)"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 3.0
+ },
+ {
+  "id": "17",
+  "ma_viquad": "0011-0003-0002",
+  "phien": 203,
+  "tra_loi": "Bản chất của thần học là **nghiên cứu, suy tư về các vấn đề siêu nhiên và thiêng liêng bằng phương diện đức tin**; nó bao gồm mọi thắc mắc hay câu hỏi liên quan đến các hiện tượng thiêng liêng như thần linh, ma quỷ, thiên đàng, hỏa ngục, … Việc nghiên cứu thần học giúp các nhà thần học hiểu sâu sắc về truyền thống tôn giáo của mình và các tôn giáo khác, khám phá tư tưởng thần học trong thần thoại các tộc người và tìm hiểu “sự tự nhiên của thần học” ngoài các suy luận truyền thống riêng biệt【than-hoc.md, chunkIndex 3】.  \n\nNgoài ra, thần học còn được định nghĩa là **ngành nghiên cứu về các thần thánh, niềm tin tôn giáo, thực hành và trải nghiệm tôn giáo, cũng như linh hồn**; nguồn gốc từ tiếng La‑Tinh *Theologia* (Theos = thần linh, logos = lời) – tức là môn học nghiên cứu những lời, lý lẽ phù hợp với Thiên Chúa【than-hoc.md, chunkIndex 0】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "18",
+  "ma_viquad": "0005-0006-0001",
+  "phien": 204,
+  "tra_loi": "Uống quá nhiều nước biển sẽ làm nồng độ clorua‑natri trong máu tăng đột biến, vượt quá khả năng thận bài tiết. Khi nồng độ natri quá cao, nó sẽ hút nước ra khỏi các tế bào, gây mất cân bằng điện giải, làm rối loạn truyền tín hiệu thần kinh, gây ngập máu, loạn nhịp tim và có thể dẫn đến tử vong【nuoc-bien.md, chunkIndex 6】. Ngoài ra, do hàm lượng khoáng chất hòa tan rất cao, nước biển không thể dùng để uống【nuoc-bien.md, chunkIndex 9】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.9
+ },
+ {
+  "id": "19",
+  "ma_viquad": "0007-0001-0004",
+  "phien": 205,
+  "tra_loi": "Nam Ossetia là một **vùng ở Nam Kavkaz**【nam‑ossetia.md, chunk 2】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.1
+ },
+ {
+  "id": "20",
+  "ma_viquad": "0014-0013-0007",
+  "phien": 206,
+  "tra_loi": "Không có nội dung trong các đoạn trích được tìm thấy đề cập đến thời điểm các thành phố trong Đế quốc La Mã Thần thánh được hưởng nền độc lập.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "21",
+  "ma_viquad": "0006-0011-0007",
+  "phien": 207,
+  "tra_loi": "Luis Munoz Marín được người dân bầu chọn làm **thống đốc dân cử đầu tiên** của Puerto Rico (năm 1948)【puerto-rico.md, chunk 21】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.2
+ },
+ {
+  "id": "22",
+  "ma_viquad": "0002-0009-0002",
+  "phien": 208,
+  "tra_loi": "Theo tài liệu **nouvelle-caledonie.md** trong dự án Kho bài đọc (projectId 18), trong khoảng thời gian từ tháng 12 đến tháng 4, áp thấp và bão nhiệt đới có thể gây ra gió có tốc độ **lên đến 100 km/h** (với những cơn gió giật mạnh có thể đạt **250 km/h**)【14†nouvelle-caledonie.md†chunkIndex=14】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.8
+ },
+ {
+  "id": "23",
+  "ma_viquad": "0010-0005-0003",
+  "phien": 209,
+  "tra_loi": "Thịt ngan trong tài liệu được lấy chủ yếu từ **ngan có lông trắng** – loại ngan này được cho là thích hợp nhất cho việc sản xuất thịt【gia-cam.md, chunk 9】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.9
+ },
+ {
+  "id": "24",
+  "ma_viquad": "0008-0005-0001",
+  "phien": 210,
+  "tra_loi": "Các con kiến phân biệt những con không cùng một tổ bằng **mùi** của chúng【kien.md#10】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.8
+ },
+ {
+  "id": "25",
+  "ma_viquad": "0016-0001-0004",
+  "phien": 211,
+  "tra_loi": "Tổng cộng diện tích của đảo Montréal và các đảo nhỏ hơn xung quanh Montréal khoảng **500 km²**【montreal.md†0】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "26",
+  "ma_viquad": "0013-0004-0007",
+  "phien": 212,
+  "tra_loi": "Trong năm 1645, người bị hành quyết là **Tổng Giám mục Laud** (Archbishop William Laud), người đã bị tống giam cùng Thomas Wentworth và Bá tước Strafford bởi Quốc hội Dài hạn. 【noi-chien-anh.md#10】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.3
+ },
+ {
+  "id": "27",
+  "ma_viquad": "0018-0006-0002",
+  "phien": 213,
+  "tra_loi": "Các chính sách cải cách kinh tế của Uganda nhằm đạt được các mục tiêu sau (theo nội dung trong tài liệu *uganda.md* của dự án Kho bài đọc – projectId 18):\n\n1. **Cải cách chính sách tiền tệ** – nhằm ổn định nền kinh tế và kiểm soát lạm phát.  \n2. **Nâng giá các mặt hàng xuất khẩu** (đặc biệt là cà phê) và **tăng giá sản phẩm xăng dầu**, để tăng nguồn thu từ xuất khẩu.  \n3. **Cải thiện tiền lương công chức nhà nước**, giúp nâng mức sống và duy trì lực lượng công vụ.  \n4. **Thúc đẩy xuất khẩu và tăng nguồn thu từ xuất khẩu** thông qua các biện pháp trên, đồng thời hỗ trợ các doanh nghiệp trong việc mở rộng thị trường.  \n\n> Nguồn: *uganda.md* – đoạn 4 và 6.  \n\nCác biện pháp này được thực hiện nhằm **kiểm soát lạm phát**, **đẩy mạnh xuất khẩu**, và **tăng thu nhập quốc gia**.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.2
+ },
+ {
+  "id": "28",
+  "ma_viquad": "0011-0006-0003",
+  "phien": 214,
+  "tra_loi": "Thần học Ki‑tô giáo là **nghiên cứu niềm tin và thực hành đức tin Ki‑tô giáo** (xem “than‑hoc.md”, đoạn 8). Đây là lĩnh vực tập trung vào việc phân tích các bản văn Cựu Ước và Tân Ước, sử dụng các lời giải thích Kinh Thánh, phân tích và tranh luận hợp lý để hiểu sâu hơn về truyền thống và thực hành của Kitô giáo.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.0
+ },
+ {
+  "id": "29",
+  "ma_viquad": "0005-0002-0005",
+  "phien": 215,
+  "tra_loi": "Nước biển đóng băng ở khoảng **-2 °C** (28,4 °F) khi nồng độ muối là 35‰【nuoc-bien.md, chunkIndex 1】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.7
+ },
+ {
+  "id": "30",
+  "ma_viquad": "0007-0001-0008",
+  "phien": 216,
+  "tra_loi": "Nam Ossetia là một vùng ở Nam Kavkaz có **đặc điểm chính trị nổi bật** như sau:\n\n- **Tự khai độc lập thực tế** kể từ đầu thập niên 1990 sau các cuộc xung đột với Gruzia, tuy nhiên không được công nhận quốc tế và vẫn bị coi là một phần lãnh thổ của Gruzia【nam‑ossetia.md#2】.  \n- **Chính quyền ly khai** hiện đang cai quản khu vực này, trong khi Gruzia vẫn duy trì quyền kiểm soát ở các khu vực phía đông và phía nam và cố gắng thu hồi lại bằng vũ lực【nam‑ossetia.md#2】.  \n- **Tranh cãi chính trị** vẫn chưa được giải quyết; các cuộc đàm phán giữa hai phía ít tiến triển và các chính phủ Gruzia (như Eduard Shevardnadze, Mikheil Saakashvili) luôn coi việc “đòi lại” Nam Ossetia là ưu tiên chính trị【nam‑ossetia.md#22】.  \n- **Không được công nhận** bởi hầu hết các quốc gia thành viên Liên Hiệp Quốc (189/193), chỉ có một số ít quốc gia (như Nga, Venezuela, Nicaragua, Nauru) công nhận độc lập của nó【nam‑ossetia.md#4】.  \n- **Tổ chức trưng cầu dân ý** về độc lập đã được tổ chức vào năm 2006, nhưng không được cộng đồng quốc tế công nhận là hợp pháp【nam‑ossetia.md#5】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.4
+ },
+ {
+  "id": "31",
+  "ma_viquad": "0010-0005-0006",
+  "phien": 217,
+  "tra_loi": "Thịt vịt thường chứa nhiều mỡ hơn so với thịt ngan, nên vịt có độ béo và giàu chất béo hơn, trong khi thịt ngan “nạc hơn, chứ không chứa nhiều mỡ như thịt vịt” và độ nạc, mềm của nó có thể so sánh với thịt bê — điều này khiến thịt ngan được ưa chuộng hơn so với thịt vịt【{\"documentName\":\"gia-cam.md\",\"chunkIndex\":9}】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.1,
+  "giay_tong": 1.8
+ },
+ {
+  "id": "32",
+  "ma_viquad": "0008-0006-0005",
+  "phien": 218,
+  "tra_loi": "Thời tiết ấm áp, oi bức trong một khoảng thời gian ngắn mỗi năm (thường là các mùa ấm) tạo điều kiện cho kiến đực và cái trưởng thành bay để phối giống. Sau khi phối giống, con đực chết và cánh của chúng cùng cơ bắp trở thành nguồn thực phẩm cho kiến cái sinh sản, từ đó sinh ra các kiến thợ đầu tiên để thực hiện các công việc như tìm kiếm thức ăn, xây dựng và bảo vệ tổ. Vì vậy, mùa ấm, thời tiết nhiệt độ cao là thời điểm thuận lợi nhất cho hiệu suất làm việc của loài kiến【documentName\":\"kien.md\",\"chunkIndex\":10】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.2
+ },
+ {
+  "id": "33",
+  "ma_viquad": "0016-0003-0005",
+  "phien": 219,
+  "tra_loi": "Montréal là một thành phố quan trọng của Bắc Mỹ (và có thể nói là của thế giới) trên các phương diện sau:\n\n| Phương diện | Nội dung chi tiết (trích từ tài liệu) |\n|------------|----------------------------------------|\n| **Thương mại & Đầu tư** | “Montréal là hải cảng chính nối liền Ngũ Đại Hồ với Đại Tây Dương… trở thành một cái gạch nối tự nhiên giữa châu Âu và Bắc Mỹ.” (tài liệu **montreal.md**, đoạn **3**) |\n| **Kỹ nghệ & Công nghiệp** | “Montréal… giữ được rất nhiều kiến trúc cổ từ thế kỷ 18, thế kỷ 19… các cao ốc trụ sở kinh doanh xây vào thập niên 1950, thập niên 1960.” (tài liệu **montreal.md**, đoạn **3**) |\n| **Chính trị** | Được nhắc đến như “một thành phố quan trọng… về chính trị” trong cùng đoạn trên. (tài liệu **montreal.md**, đoạn **3**) |\n| **Du lịch** | “Montréal… về du lịch” (tài liệu **montreal.md**, đoạn **3**) |\n| **Văn hoá & Nghệ thuật** | - “Montréal… về các hoạt động văn hoá.” (đoạn **3**) <br> - “Montréal có 3 liên hoan phim hàng năm, trong đó Liên hoan phim thế giới Montréal đứng thứ ba sau Cannes và Toronto.” (đoạn **8**) <br> - “Đại hội nhạc Jazz Montréal… thu hút hàng trăm ngàn người mỗi năm.” (đoạn **8**) |\n| **Lễ hội & Sự kiện** | “Sang đến mùa hè thì Montréal lúc nào cũng có ít nhất một hội hè… ngày Thánh bổn mạng của Québec (St. Jean Bapstiste) là dịp vui chơi.” (đoạn **8**) |\n\n**Tóm lại**, Montréal đóng vai trò then chốt trong **thương mại, kỹ nghệ, đầu tư, chính trị, du lịch và đặc biệt là các hoạt động văn hoá** (liên hoan phim, lễ hội âm nhạc, hội hè), đồng thời là **cổng giao thương quan trọng** nhờ cảng và vị trí địa lý nối liền châu Âu – Bắc Mỹ.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.5
+ },
+ {
+  "id": "34",
+  "ma_viquad": "0013-0004-0002",
+  "phien": 220,
+  "tra_loi": "Vua Charles I đã cố gắng bắt giữ 5 dân biểu hàng đầu mà thường tỏ ra chống đối mình, nhưng các quan chức của họ đã được báo trước nên họ kịp trốn chạy. Vì không thể bắt được những người này, hành động của Charles I không thành công và nhanh chóng dẫn tới cuộc nội chiến.  \n\n**Nguồn:**  \n- “noi‑chien‑anh.md”, đoạn 11: mô tả Charles I dẫn binh sĩ vào Quốc hội để bắt 5 dân biểu, nhưng họ đã được báo trước và trốn thoát.  \n- “noi‑chien‑anh.md”, đoạn 3: nêu rằng các quyết định bất thường của Charles I (bao gồm việc bắt dân biểu) đã làm các lãnh đạo Quốc hội phản đối và gây căng thẳng dẫn tới giải tán Quốc hội.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.3
+ },
+ {
+  "id": "35",
+  "ma_viquad": "0018-0006-0008",
+  "phien": 221,
+  "tra_loi": "Lực lượng dân tị nạn ở Uganda tham gia đông đảo vào **ngành nông nghiệp**【uganda.md#6】【uganda.md#9】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 1.8
+ },
+ {
+  "id": "36",
+  "ma_viquad": "0011-0004-0005",
+  "phien": 222,
+  "tra_loi": "Trong tiếng Ấn Độ (Sanskrit), “Darshana” có nghĩa là **quan điểm**【than-hoc.md, chunkIndex 5】",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.9
+ },
+ {
+  "id": "37",
+  "ma_viquad": "0005-0005-0006",
+  "phien": 223,
+  "tra_loi": "Theo nội dung trong tài liệu **nuoc‑bien.md** (đoạn 5), chỉ có thông tin rằng **kể từ khi các đại dương hình thành** thì **natri** không còn được lọc ra từ đáy đại dương và bị giữ lại trong các lớp trầm tích. Tài liệu không đề cập cụ thể thời điểm hoặc quá trình mà **clorua** ngừng được lọc từ đáy đại dương.  \n\n*Trích dẫn:* “Kể từ khi các đại dương hình thành thì natri không còn được lọc ra từ đáy đại dương mà nó bị giữ lại trong các lớp trầm tích …” (nuoc‑bien.md, chunkIndex 5).",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.3
+ },
+ {
+  "id": "38",
+  "ma_viquad": "0007-0009-0002",
+  "phien": 224,
+  "tra_loi": "Khi căng thẳng gia tăng trở lại vào tháng 6 năm 2004, chính quyền Gruzia đã tăng cường các biện pháp chống buôn lậu ở khu vực Nam Ossetia. Điều này dẫn đến một loạt các vụ bắt cóc con tin, bắn giết và thỉnh thoảng đánh bom, khiến hàng chục người thiệt mạng và bị thương. Dù một thỏa thuận ngừng bắn được ký ngày 13 tháng 8 năm 2004, nhưng nó liên tục bị vi phạm và tình hình trở nên rất căng thẳng với nguy cơ chiến tranh. Moscow và Tskhinvali tỏ ra thận trọng trước những hành động tăng cường binh lực của Gruzia【nam‑ossetia.md#17】. (Xem thêm đoạn liên quan ở chunk 18)【nam‑ossetia.md#18】.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.1
+ },
+ {
+  "id": "39",
+  "ma_viquad": "0014-0010-0002",
+  "phien": 225,
+  "tra_loi": "Hoàng đế trong Đế quốc La Mã Thần thánh thường có những tham vọng lớn nhằm củng cố và mở rộng quyền lực của mình trong bộ máy chính quyền:\n\n* **Mong muốn tập trung và thống nhất** – Hoàng đế Joseph II muốn biến nền quân chủ Habsburg thành một quốc gia thống nhất, noi theo các cải cách của Friedrich II (Đại Đế nước Phổ) và cố gắng mở rộng lãnh thổ bằng cách chiếm xứ Bayern (năm 1778‑1779 và lại lần nữa vào thập niên 1780)【de-quoc-la-ma-than-thanh.md, chunk 38】.  \n* **Tham gia và chi phối Hội đồng Đế quốc** – Các hoàng đế phải thông qua Hội đồng Đế quốc để ban hành luật; mặc dù Hội đồng ngày càng chỉ còn chức năng tham khảo, hoàng đế vẫn cần sự đồng ý của nó để thực hiện các quyết sách quan trọng, cho thấy mong muốn duy trì ảnh hưởng pháp lý và lập pháp trong hệ thống đa tầng【de-quoc-la-ma-than-thanh.md, chunk 7】.  \n* **Định vị bản thân là trung tâm quyền lực** – Cuộc sống và nghi lễ tại cung điện Hofburg được thiết kế để thể hiện vị thế cao cả của hoàng đế; mọi thành viên trong triều đình phải cúi đầu và thực hiện nghi lễ khi hoàng đế xuất hiện, phản ánh mong muốn khẳng định quyền lực tối cao và sự tôn kính của toàn bộ bộ máy chính quyền【de-quoc-la-ma-than-thanh.md, chunk 10】.  \n\nNhư vậy, các hoàng đế không chỉ có tham vọng mở rộng lãnh thổ và thực hiện cải cách, mà còn cố gắng duy trì và tăng cường quyền lực chính trị, pháp lý và biểu tượng của mình trong cấu trúc phức tạp của Đế quốc La Mã Thần thánh.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.6
+ },
+ {
+  "id": "40",
+  "ma_viquad": "0006-0013-0005",
+  "phien": 226,
+  "tra_loi": "Theo tài liệu **puerto‑rico.md** trong dự án Kho bài đọc (projectId 18):\n\n- Đảng Dân chủ Nhân dân Puerto Rico (PPD) muốn duy trì hiện trạng hiện nay, tức là Puerto Rico vẫn là một lãnh thổ thịnh vượng chung của Hoa Kỳ.  \n- Đảng Cấp tiến Mới Puerto Rico (PNP) muốn đưa Puerto Rico trở thành **tiểu bang** của Hoa Kỳ (tức là sáp nhập vào Hoa Kỳ).  \n- Đảng Độc lập Puerto Rico (PIP) muốn Puerto Rico tách ra và trở thành một quốc gia độc lập.  \n\nDo đó, **không có phe nào trong ba đảng trên muốn lãnh thổ được sáp nhập vào Puerto Rico**; các phe chỉ muốn duy trì, trở thành tiểu bang Hoa Kỳ, hoặc độc lập 【{\"documentName\":\"puerto-rico.md\",\"chunkIndex\":26}]。",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.2,
+  "giay_tong": 2.3
+ }
+]

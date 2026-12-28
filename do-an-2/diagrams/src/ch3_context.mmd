@@ -1,0 +1,14 @@
+%%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 60, "padding": 9}}}%%
+flowchart LR
+    U(["Khách,<br/>thành viên,<br/>quản lý dự án,<br/>quản trị viên"]):::person --> TP
+    subgraph TP["Hệ thống TaskPilot"]
+        direction TB
+        FE["<b>Giao diện React</b><br/>Netlify"]:::app -->|"REST, SSE,<br/>WebSocket"| BE["<b>Backend Spring Boot</b><br/>Hugging Face Space"]:::backend
+    end
+    TP --> PG[("Supabase: PostgreSQL,<br/>pgvector, Storage")]:::data
+    TP --> B2[("Backblaze B2, Google Drive:<br/>bản ghi cuộc họp")]:::data
+    TP --> LLM["Groq, Gemini, OpenRouter:<br/>LLM và embedding"]:::external
+    TP --> LK["LiveKit Cloud:<br/>họp video, ghi hình"]:::external
+    TP --> IDP["Google, GitHub:<br/>đăng nhập OAuth2"]:::external
+    TP --> NT["Brevo, OneSignal:<br/>email, thông báo đẩy"]:::external
+    TP --> GC["Grafana Cloud:<br/>metric, log, trace"]:::external

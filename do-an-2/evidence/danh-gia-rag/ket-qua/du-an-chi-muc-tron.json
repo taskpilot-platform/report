@@ -1,0 +1,76 @@
+{
+ "projectId": 16,
+ "giay_lap_chi_muc": 21,
+ "tai_lieu": [
+  {
+   "id": 18,
+   "originalFilename": "08-khao-sat-ban-doc.docx",
+   "status": "READY",
+   "chunkCount": 3,
+   "errorMessage": null
+  },
+  {
+   "id": 19,
+   "originalFilename": "09-so-tay-giao-dien.md",
+   "status": "READY",
+   "chunkCount": 3,
+   "errorMessage": null
+  },
+  {
+   "id": 20,
+   "originalFilename": "10-so-theo-doi-rui-ro.pdf",
+   "status": "READY",
+   "chunkCount": 3,
+   "errorMessage": null
+  },
+  {
+   "id": 11,
+   "originalFilename": "01-dac-ta-yeu-cau.docx",
+   "status": "READY",
+   "chunkCount": 6,
+   "errorMessage": null
+  },
+  {
+   "id": 12,
+   "originalFilename": "02-quy-trinh-lam-viec.md",
+   "status": "READY",
+   "chunkCount": 5,
+   "errorMessage": null
+  },
+  {
+   "id": 13,
+   "originalFilename": "03-thiet-ke-kien-truc.pdf",
+   "status": "READY",
+   "chunkCount": 4,
+   "errorMessage": null
+  },
+  {
+   "id": 14,
+   "originalFilename": "04-bien-ban-hop.docx",
+   "status": "READY",
+   "chunkCount": 3,
+   "errorMessage": null
+  },
+  {
+   "id": 15,
+   "originalFilename": "05-huong-dan-trien-khai.md",
+   "status": "READY",
+   "chunkCount": 4,
+   "errorMessage": null
+  },
+  {
+   "id": 16,
+   "originalFilename": "06-ke-hoach-kiem-thu.pdf",
+   "status": "READY",
+   "chunkCount": 3,
+   "errorMessage": null
+  },
+  {
+   "id": 17,
+   "originalFilename": "07-huong-dan-thu-thu.md",
+   "status": "READY",
+   "chunkCount": 4,
+   "errorMessage": null
+  }
+ ]
+}

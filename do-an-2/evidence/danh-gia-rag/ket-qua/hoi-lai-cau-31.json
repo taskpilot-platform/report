@@ -1,0 +1,121 @@
+{
+ "cach_do": "Bản có đủ #70–#74, tài liệu của lần 3. so_doan_xin = 6 ở cả ba lượt (đọc từ ai_logs).",
+ "tim_lai": [
+  {
+   "luot": "luot 1",
+   "truy_van": "lỗi phiếu mượn bị trùng sau khi có mạng trở lại đã sửa chưa khi nào",
+   "vi_tri_doan_dap_an": null,
+   "doan": [
+    {
+     "tai_lieu": "01-dac-ta-yeu-cau.docx",
+     "doan": 3,
+     "diem": 0.7101
+    },
+    {
+     "tai_lieu": "08-khao-sat-ban-doc.docx",
+     "doan": 1,
+     "diem": 0.7099
+    },
+    {
+     "tai_lieu": "04-bien-ban-hop.docx",
+     "doan": 2,
+     "diem": 0.6971
+    },
+    {
+     "tai_lieu": "07-huong-dan-thu-thu.md",
+     "doan": 1,
+     "diem": 0.6954
+    },
+    {
+     "tai_lieu": "07-huong-dan-thu-thu.md",
+     "doan": 2,
+     "diem": 0.6954
+    },
+    {
+     "tai_lieu": "03-thiet-ke-kien-truc.pdf",
+     "doan": 2,
+     "diem": 0.6935
+    }
+   ]
+  },
+  {
+   "luot": "luot 2 va 3",
+   "truy_van": "lỗi phiếu mượn bị trùng sau khi có mạng trở lại đã sửa xong chưa, khi nào",
+   "vi_tri_doan_dap_an": 5,
+   "doan": [
+    {
+     "tai_lieu": "01-dac-ta-yeu-cau.docx",
+     "doan": 3,
+     "diem": 0.6965
+    },
+    {
+     "tai_lieu": "08-khao-sat-ban-doc.docx",
+     "doan": 1,
+     "diem": 0.6941
+    },
+    {
+     "tai_lieu": "04-bien-ban-hop.docx",
+     "doan": 2,
+     "diem": 0.6879
+    },
+    {
+     "tai_lieu": "07-huong-dan-thu-thu.md",
+     "doan": 1,
+     "diem": 0.6823
+    },
+    {
+     "tai_lieu": "10-so-theo-doi-rui-ro.pdf",
+     "doan": 1,
+     "diem": 0.682
+    },
+    {
+     "tai_lieu": "07-huong-dan-thu-thu.md",
+     "doan": 2,
+     "diem": 0.681
+    }
+   ]
+  }
+ ],
+ "tra_loi": [
+  {
+   "id": "31",
+   "phien": 227,
+   "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 17), lỗi phiếu mượn bị trùng sau khi có mạng trở lại đã sửa xong chưa, khi nào?",
+   "tra_loi": "Lỗi “phiếu mượn bị trùng” khi mạng trở lại đã được ghi nhận là mức S2 và được giao cho Long sửa. Theo biên bản họp ngày 16/11/2026, Long phải hoàn thành việc sửa lỗi này **trước ngày 20/11/2026**【04-bien-ban-hop.docx, chunk 2】.",
+   "mo_hinh": [
+    "openai/gpt-oss-120b"
+   ],
+   "loi": null,
+   "giay_ra_chu_dau": 0.4,
+   "giay_tong": 5.6,
+   "luot": 1
+  },
+  {
+   "id": "31",
+   "phien": 228,
+   "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 17), lỗi phiếu mượn bị trùng sau khi có mạng trở lại đã sửa xong chưa, khi nào?",
+   "tra_loi": "Có, lỗi phiếu mượn bị trùng sau khi có mạng đã được khắc phục. Theo biên bản họp ngày 16/11/2026, Long đã sửa lỗi và phải hoàn thành trước ngày 20/11/2026【documentName\":\"04-bien-ban-hop.docx\",\"chunkIndex\":2】. Trong báo cáo rủi ro, Long đã sửa lỗi vào ngày 19/11/2026 và Bảo kiểm tra lại vào ngày 20/11/2026, không còn phiếu trùng trong 500 giao dịch thử, xác nhận rủi ro đã được đóng【documentName\":\"10-so-theo-doi-rui-ro.pdf\",\"chunkIndex\":1】.",
+   "mo_hinh": [
+    "openai/gpt-oss-120b"
+   ],
+   "loi": null,
+   "giay_ra_chu_dau": 0.2,
+   "giay_tong": 2.7,
+   "luot": 2
+  },
+  {
+   "id": "31",
+   "phien": 229,
+   "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 17), lỗi phiếu mượn bị trùng sau khi có mạng trở lại đã sửa xong chưa, khi nào?",
+   "tra_loi": "Lỗi phiếu mượn bị trùng sau khi có mạng đã được khắc phục. Theo biên bản họp ngày 16/11/2026, Long nhận sửa và phải xong trước ngày 20/11/2026【documentName\":\"04-bien-ban-hop.docx\",\"chunkIndex\":2】. Trong báo cáo rủi ro, Long đã sửa lỗi vào ngày 19/11/2026 và Bảo kiểm tra lại vào ngày 20/11/2026, không còn phiếu trùng trong 500 giao dịch thử, rủi ro được đóng【documentName\":\"10-so-theo-doi-rui-ro.pdf\",\"chunkIndex\":1】.",
+   "mo_hinh": [
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-120b (next Groq key 2/8)"
+   ],
+   "loi": null,
+   "giay_ra_chu_dau": 0.2,
+   "giay_tong": 3.6,
+   "luot": 3
+  }
+ ]
+}

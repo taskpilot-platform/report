@@ -1,0 +1,10 @@
+flowchart TB
+    subgraph A["Giai đoạn nạp – một lần cho mỗi tài liệu"]
+        direction LR
+        D["Tài liệu<br/>PDF, Word,<br/>Markdown"]:::person --> T["Trích<br/>văn bản"]:::process --> C["Chia thành<br/>đoạn ngắn"]:::process --> E1["Mô hình<br/>embedding"]:::external --> V[("Các đoạn<br/>và vector")]:::data
+    end
+    subgraph B["Giai đoạn hỏi đáp – mỗi câu hỏi"]
+        direction LR
+        Q["Câu hỏi của<br/>người dùng"]:::person --> E2["Mô hình<br/>embedding"]:::external --> S["Tìm các đoạn<br/>gần nhất"]:::process --> P["Ghép đoạn<br/>vào lời nhắc"]:::process --> L["LLM trả lời<br/>kèm nguồn"]:::external
+    end
+    A -.->|"kho vector dùng để tìm kiếm"| B

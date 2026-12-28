@@ -1,0 +1,22 @@
+%%{init: {"flowchart": {"nodeSpacing": 25, "rankSpacing": 38, "padding": 9}}}%%
+flowchart TB
+    subgraph R1["1. Trong yêu cầu tải lên"]
+        direction LR
+        A["Kiểm tra quyền,<br/>định dạng, dung lượng"]:::app --> B[("Tệp gốc trên<br/>Supabase Storage")]:::data --> C["Ghi bảng documents,<br/>trạng thái QUEUED"]:::app
+    end
+    subgraph R2["2. Tiến trình nền, kiểm tra việc mới mỗi 3 giây"]
+        direction LR
+        D["Nhận việc,<br/>giữ chỗ 10 phút"]:::backend --> E["Tika trích<br/>văn bản"]:::backend --> F["Chia đoạn 700 ký tự,<br/>chồng lấn 100"]:::backend --> G[("Bảng tạm,<br/>chưa có vector")]:::data
+    end
+    subgraph R3["3. Tạo vector theo lô"]
+        direction LR
+        H["Lấy tối đa 20 đoạn<br/>chưa có vector"]:::backend --> I{"Còn<br/>hạn ngạch?"}:::warn
+        I -->|"còn"| J["Gọi Gemini Embedding,<br/>lưu vào bảng tạm"]:::external
+        I -->|"hết"| K["RETRY_WAIT, lần sau<br/>làm tiếp từ đoạn dở"]:::bad
+        J -->|"lô tiếp theo"| H
+    end
+    subgraph R4["4. Công bố"]
+        direction LR
+        L["Chép mọi đoạn sang document_chunks<br/>trong một giao dịch"]:::ok --> M["READY,<br/>bắt đầu tìm kiếm được"]:::ok
+    end
+    R1 --> R2 --> R3 --> R4

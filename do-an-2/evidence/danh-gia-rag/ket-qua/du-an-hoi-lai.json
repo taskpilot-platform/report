@@ -1,0 +1,15 @@
+[
+ {
+  "id": "1",
+  "phien": 5,
+  "cau_gui": "Trong tài liệu của dự án Thư viện Sao Mai (projectId 12), thẻ nghiên cứu được mượn tối đa bao nhiêu cuốn và trong bao lâu?",
+  "tra_loi": "Xin lỗi, hiện không thể truy xuất thông tin tài liệu vì hạn mức nhúng đã hết. Vui lòng thử lại sau.",
+  "mo_hinh": [
+   "openai/gpt-oss-120b"
+  ],
+  "loi": null,
+  "giay_ra_chu_dau": 0.3,
+  "giay_tong": 2.7,
+  "ly_do_hoi_lai": "hết hạn ngạch embedding do lần đo tầng tìm kiếm chạy ngay trước đó"
+ }
+]

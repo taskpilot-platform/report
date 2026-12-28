@@ -1,0 +1,22 @@
+﻿cach_viet_tai_lieu,cach_viet_cau_hoi,phan,so_cau,trong_1,trong_3,trong_6,trong_6_ung_dung_chon,MRR,cau_thieu,diem_thap_nhat_co_dap_an,diem_cao_nhat_khong_dap_an
+cũ (không tiền tố),cũ (không tiền tố),dieu-chinh,16,7,14,16,16,0.661,,0.613,0.699
+cũ (không tiền tố),cũ (không tiền tố),danh-gia,32,24,28,29,29,0.824,29 31 38,0.582,0.702
+cũ (không tiền tố),cũ (không tiền tố),ca hai,48,31,42,45,45,0.77,29 31 38,0.582,0.702
+cũ (không tiền tố),task: search result | query:,dieu-chinh,16,8,16,16,16,0.719,,0.551,0.683
+cũ (không tiền tố),task: search result | query:,danh-gia,32,24,28,28,29,0.819,29 31 38,0.565,0.644
+cũ (không tiền tố),task: search result | query:,ca hai,48,32,44,44,45,0.786,29 31 38,0.551,0.683
+title: <tên tệp> | text:,task: search result | query:,dieu-chinh,16,13,16,16,16,0.896,,0.643,0.772
+title: <tên tệp> | text:,task: search result | query:,danh-gia,32,26,27,30,32,0.854,,0.646,0.735
+title: <tên tệp> | text:,task: search result | query:,ca hai,48,39,43,46,48,0.868,,0.643,0.772
+title: none | text:,task: search result | query:,dieu-chinh,16,11,16,16,16,0.823,,0.635,0.759
+title: none | text:,task: search result | query:,danh-gia,32,25,27,28,29,0.834,29 31 38,0.648,0.741
+title: none | text:,task: search result | query:,ca hai,48,36,43,44,45,0.83,29 31 38,0.635,0.759
+cũ (không tiền tố),task: question answering | query:,dieu-chinh,16,9,15,16,16,0.745,,0.567,0.699
+cũ (không tiền tố),task: question answering | query:,danh-gia,32,23,28,28,29,0.803,29 31 38,0.576,0.663
+cũ (không tiền tố),task: question answering | query:,ca hai,48,32,43,44,45,0.784,29 31 38,0.567,0.699
+title: <tên tệp> | text:,task: question answering | query:,dieu-chinh,16,14,16,16,16,0.927,,0.64,0.768
+title: <tên tệp> | text:,task: question answering | query:,danh-gia,32,26,27,31,32,0.856,,0.646,0.739
+title: <tên tệp> | text:,task: question answering | query:,ca hai,48,40,43,47,48,0.88,,0.64,0.768
+title: none | text:,task: question answering | query:,dieu-chinh,16,11,16,16,16,0.823,,0.63,0.757
+title: none | text:,task: question answering | query:,danh-gia,32,25,27,28,29,0.833,29 31 38,0.647,0.747
+title: none | text:,task: question answering | query:,ca hai,48,36,43,44,45,0.83,29 31 38,0.63,0.757

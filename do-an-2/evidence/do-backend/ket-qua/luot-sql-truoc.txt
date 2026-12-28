@@ -1,0 +1,10 @@
+Danh sách dự án (/projects/my) -> 200: 8 lượt
+Phiên trò chuyện AI (/ai/sessions) -> 200: 7 lượt
+Thông tin người dùng (/users/me) -> 200: 8 lượt
+Số thông báo chưa đọc (/notifications/my/unread-count) -> 200: 7 lượt
+Bảng công việc (/projects/4/board) -> 200: 9 lượt
+Danh sách dự án (/projects/my) -> 200: 8 lượt
+Phiên trò chuyện AI (/ai/sessions) -> 200: 7 lượt
+Thông tin người dùng (/users/me) -> 200: 8 lượt
+Số thông báo chưa đọc (/notifications/my/unread-count) -> 200: 7 lượt
+Bảng công việc (/projects/5/board) -> 200: 8 lượt

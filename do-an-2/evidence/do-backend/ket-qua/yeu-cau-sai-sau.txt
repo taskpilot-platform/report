@@ -1,0 +1,18 @@
+san sang sau 0 giay
+DAT  403 (dung ra 403) | DEF-002 nguoi ngoai xin goi y | Chỉ Quản lý dự án (Project Manager) mới có quyền thực hiện thao tác này
+DAT  403 (dung ra 403) | DEF-002 thanh vien thuong xin goi y | Chỉ Quản lý dự án (Project Manager) mới có quyền thực hiện thao tác này
+DAT  200 (dung ra 200) | DEF-002 quan ly xin goi y (phai duoc) | Success
+DAT  400 (dung ra 400) | DEF-004 tai tep du an, thieu tep | Required part 'file' is not present.
+DAT  400 (dung ra 400) | DEF-004 tai tai lieu RAG, thieu tep | Required part 'file' is not present.
+DAT  400 (dung ra 400) | DEF-004 doi anh dai dien, thieu tep | Required part 'file' is not present.
+DAT  400 (dung ra 400) | DEF-007 trang thai khong ton tai | Yêu cầu không hợp lệ.
+DAT  400 (dung ra 400) | DEF-007 JSON bi hong | Yêu cầu không hợp lệ.
+DAT  404 (dung ra 404) | DEF-010 nguoi ngoai, POST, Accept nhu giao dien | Không tìm thấy phiên trò chuyện Copilot hoặc quyền bị từ chối
+DAT  404 (dung ra 404) | DEF-010 nguoi ngoai, GET | Không tìm thấy phiên trò chuyện Copilot hoặc quyền bị từ chối
+DAT  404 (dung ra 404) | DEF-010 nguoi ngoai, POST, Accept */* | Không tìm thấy phiên trò chuyện Copilot hoặc quyền bị từ chối
+DAT  400 (dung ra 400) | Cung goc: tin nhan rong, Accept nhu giao dien | Xác thực dữ liệu thất bại: message must not be blank
+DAT  403 (dung ra 403) | Cung goc: luong binh luan cua viec, nguoi ngoai | Access denied
+DAT  405 (dung ra 405) | Cung goc: sai phuong thuc HTTP | Method 'PATCH' is not supported.
+DAT  415 (dung ra 415) | Cung goc: sai Content-Type | Content-Type 'text/plain;charset=UTF-8' is not supported.
+DAT  404 (dung ra 404) | Cung goc: dia chi khong ton tai | No static resource api/v1/khong-co-api-nay.
+SAU-KHI-SUA: 16/16 dung

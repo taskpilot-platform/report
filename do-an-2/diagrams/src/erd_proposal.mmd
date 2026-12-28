@@ -1,0 +1,32 @@
+erDiagram
+    adaptive_batch_scopes ||--o{ adaptive_batch_proposals : "có"
+    adaptive_batch_proposals ||--o{ adaptive_batch_proposal_samples : "dùng"
+    adaptive_batch_scopes ||--o{ adaptive_batch_audit_events : "ghi vết"
+    adaptive_batch_scopes {
+        varchar scope_id PK
+        bigint project_id
+        bigint manager_id
+        varchar active_proposal_id FK
+    }
+    adaptive_batch_proposals {
+        varchar proposal_id PK
+        varchar scope_id FK
+        varchar status
+        double selected_alpha
+        int train_sample_count
+        int validation_sample_count
+    }
+    adaptive_batch_proposal_samples {
+        varchar sample_id PK
+        varchar proposal_id FK
+        varchar partition_type
+        varchar decision_id
+    }
+    adaptive_batch_audit_events {
+        varchar event_id PK
+        varchar scope_id FK
+        varchar event_type
+        bigint actor_user_id
+        text reason
+        timestamptz occurred_at
+    }

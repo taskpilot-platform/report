@@ -1,0 +1,47 @@
+erDiagram
+    direction LR
+    users ||--o{ user_identities : "liên kết"
+    users ||--o{ refresh_tokens : "phiên hiện tại"
+    users ||--o{ refresh_token_history : "token đã dùng"
+    users |o..o{ oauth2_authorization_requests : "liên kết thêm"
+    users {
+        bigint id PK
+        varchar email UK
+        varchar password_hash
+        varchar role
+        varchar account_state
+        boolean email_verified
+        int token_version
+    }
+    user_identities {
+        bigint id PK
+        bigint user_id FK
+        varchar provider
+        varchar provider_subject
+        varchar email
+        timestamptz last_login_at
+    }
+    refresh_tokens {
+        bigint id PK
+        bigint user_id FK
+        varchar session_id
+        varchar token_hash
+        timestamptz expiry_date
+        timestamptz revoked_at
+    }
+    refresh_token_history {
+        bigint id PK
+        bigint user_id FK
+        varchar session_id
+        varchar token_hash
+        timestamptz consumed_at
+    }
+    oauth2_authorization_requests {
+        varchar handle_hash PK
+        varchar state_hash UK
+        varchar nonce_hash
+        varchar provider
+        varchar purpose
+        timestamptz expires_at
+        timestamptz consumed_at
+    }
