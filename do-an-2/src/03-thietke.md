@@ -1,7 +1,5 @@
 # Phân tích và thiết kế hệ thống
 
-Chương này chuyển hóa các mục tiêu của Đồ án 2 thành bản thiết kế kỹ thuật cho TaskPilot. Nội dung đi từ phân tích tác nhân và yêu cầu, sang kiến trúc tổng thể, thiết kế chi tiết từng phân hệ (trợ lý AI, RAG, không gian cộng tác, đăng nhập, gợi ý thích ứng, phân tích tiến độ), lược đồ cơ sở dữ liệu và mô hình triển khai kết hợp giám sát.
-
 ## Phân tích yêu cầu
 
 ### Tác nhân

@@ -4,8 +4,6 @@ Trước hết, nhóm xin trân trọng cảm ơn quý thầy cô Khoa Công ngh
 
 Đặc biệt, nhóm xin bày tỏ lòng biết ơn sâu sắc đến ThS. Trần Thị Hồng Yến, giảng viên hướng dẫn đề tài. Các định hướng và nhận xét chi tiết của cô qua từng mốc báo cáo giúp nhóm xác định đúng phạm vi, nhìn nhận thẳng thắn hạn chế kỹ thuật và đánh giá hệ thống khách quan hơn.
 
-Nhóm cũng cảm ơn gia đình và bạn bè đã luôn động viên, góp ý trong suốt thời gian thực hiện đồ án.
-
 Mặc dù đã nỗ lực hoàn thiện sản phẩm và báo cáo, đồ án khó tránh khỏi thiếu sót. Nhóm rất mong tiếp tục nhận được nhận xét của quý thầy cô để hoàn thiện hệ thống tốt hơn.
 
 Nhóm chúng em xin chân thành cảm ơn!

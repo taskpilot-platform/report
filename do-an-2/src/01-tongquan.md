@@ -1,12 +1,10 @@
 # Tổng quan đề tài
 
-Đề tài tiếp tục phát triển nền tảng TaskPilot từ Đồ án 1 nhằm khắc phục các hạn chế nảy sinh khi mở rộng hệ thống. Chương này trình bày lý do chọn đề tài, mục tiêu cụ thể, phạm vi thực hiện và vị trí của TaskPilot so với các sản phẩm liên quan.
-
 ## Lý do chọn đề tài
 
 Trong Đồ án 1, nhóm đã xây dựng TaskPilot – ứng dụng web quản lý dự án phần mềm theo Scrum và Kanban [@da1]. Điểm nổi bật của hệ thống là trợ lý AI Copilot, cho phép người dùng ra lệnh bằng tiếng Việt để tạo công việc, chuyển trạng thái hoặc gợi ý phân công qua cơ chế gọi hàm. Tuy nhiên, khi tiếp tục mở rộng, kiến trúc ban đầu bộc lộ bốn nút thắt lớn.
 
-**Thứ nhất, mã nguồn module AI khó bảo trì.** Toàn bộ luồng hội thoại tập trung trong lớp `AiStreamingService` (3.527 dòng), còn các hàm công cụ dồn vào lớp `TaskPilotAiTools` (2.155 dòng). Do gắn kết quá chặt, mọi thay đổi nhỏ đều tác động trực tiếp đến hai lớp này. Điều đó gây xung đột khi làm việc song song và cản trở kiểm thử đơn vị.
+**Thứ nhất, mã nguồn phân hệ AI thiếu tính mô-đun và khó bảo trì.** Toàn bộ luồng xử lý hội thoại và tập hàm công cụ của Đồ án 1 dồn tập trung vào hai lớp quá lớn (trên 2.000 đến 3.500 dòng). Do mức độ gắn kết quá chặt, mọi thay đổi nhỏ đều dễ gây xung đột khi làm việc song song và cản trở kiểm thử đơn vị.
 
 **Thứ hai, trợ lý AI chưa khai thác được tài liệu dự án.** Copilot ở Đồ án 1 chỉ truy vấn dữ liệu có cấu trúc như công việc, sprint và bình luận. Trước câu hỏi về đặc tả hay biên bản họp, mô hình thiếu căn cứ thực tế. Điều này dễ dẫn đến câu trả lời thiếu chính xác (ảo giác – hallucination).
 

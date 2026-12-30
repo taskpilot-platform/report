@@ -1,7 +1,5 @@
 # Xây dựng hệ thống
 
-Chương này trình bày quá trình hiện thực hóa các thiết kế ở Chương 3. Phần đầu giới thiệu lựa chọn công nghệ, cách tổ chức mã nguồn và quy trình tích hợp liên tục. Các phần sau đi qua từng phân hệ kèm đoạn mã cốt lõi và giao diện hoàn thiện, trước khi phân tích chuyên sâu bốn sự cố kỹ thuật tiêu biểu.
-
 ## Công nghệ và tổ chức mã nguồn
 
 ### Công nghệ sử dụng

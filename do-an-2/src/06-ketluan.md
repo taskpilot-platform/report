@@ -1,7 +1,5 @@
 # Kết luận và hướng phát triển
 
-Chương cuối tổng kết kết quả đạt được đối chiếu với mục tiêu ban đầu, nhìn nhận thẳng thắn những hạn chế còn tồn tại và đề xuất các hướng phát triển ưu tiên cho giai đoạn tiếp theo.
-
 ## Kết quả đạt được
 
 Sau bốn tháng triển khai, nhóm đã hoàn thành sáu trong tám mục tiêu đề ra (MT1, MT2, MT3, MT6, MT7, MT8). Hai mục tiêu còn lại về họp trực tuyến (MT4) và gợi ý thích ứng (MT5) đã hoàn thiện về kỹ thuật nhưng mới đạt một phần do chưa được kiểm chứng trên đủ người dùng thật. TaskPilot không còn chỉ là công cụ theo dõi công việc đơn lẻ. Trong cùng một dự án, thành viên có thể trò chuyện, chia sẻ tệp, họp trực tuyến, xem lại bản ghi và hỏi trợ lý AI trực tiếp về tài liệu dự án.
