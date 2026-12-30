@@ -1,12 +1,10 @@
 # Kiểm thử và đánh giá
 
-Chương này giải đáp ba câu hỏi trọng tâm: hệ thống có hoạt động đúng theo thiết kế không, mức độ đạt được so với mục tiêu định lượng ra sao, và những khía cạnh nào chưa được kiểm chứng trên thực tế. Do phần lớn dữ liệu trên hệ thống do nhóm tạo ra trong quá trình phát triển và thử nghiệm, mỗi con số đều đi kèm điều kiện đo cụ thể. Toàn bộ tập lệnh đo và dữ liệu thô được lưu trong thư mục `do-an-2/evidence` của kho `report` để người đọc có thể chạy lại và kiểm chứng độc lập.
-
 ## Kiểm thử chức năng
 
 ### Các mức kiểm thử
 
-Mỗi tầng kiểm thử phát hiện một lớp khiếm khuyết riêng biệt, vì vậy nhóm kết hợp bốn mức bổ trợ lẫn nhau:
+Mỗi tầng kiểm thử phát hiện một lớp khiếm khuyết riêng biệt, vì vậy nhóm kết hợp bốn mức bổ trợ lẫn nhau (toàn bộ tập lệnh đo và dữ liệu thô của chương được lưu trong `do-an-2/evidence` của kho `report` để tái kiểm chứng):
 
 - **Kiểm thử đơn vị:** kiểm tra từng lớp xử lý hoặc thành phần giao diện ở trạng thái cô lập, thực thi nhanh và không cần kết nối mạng.
 - **Kiểm thử tích hợp:** vận hành cùng PostgreSQL thật khởi tạo trong container. Mức này là bắt buộc vì hàng đợi, khóa dòng, migration và tìm kiếm vector phụ thuộc trực tiếp vào hành vi cơ sở dữ liệu thật, không thể thay bằng đối tượng giả.

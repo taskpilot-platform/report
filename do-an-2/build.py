@@ -187,8 +187,8 @@ class Builder:
         # Word nhận ra các kiểu này theo tên có sẵn, viết thường.
         for name, left, bold in (("toc 1", 0, True), ("toc 2", 0.5, False), ("toc 3", 1.1, False),
                                  ("table of figures", 0, False)):
-            style = self._style(name, 13, bold=bold, align=A.LEFT, before=4 if bold else 0, after=1.5,
-                                line=1.1, left=left)
+            style = self._style(name, 13, bold=bold, align=A.LEFT, before=3 if bold else 0, after=1.0,
+                                line=1.05, left=left)
             style.element.attrib.pop(qn("w:customStyle"), None)
             style.paragraph_format.tab_stops.add_tab_stop(width, WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
 

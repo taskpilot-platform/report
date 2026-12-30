@@ -1,7 +1,5 @@
 # Cơ sở lý thuyết
 
-Chương này hệ thống hóa bảy nhóm kỹ thuật mới áp dụng trong Đồ án 2. Mỗi mục trình bày theo trình tự từ bài toán cần giải quyết, cơ chế cốt lõi đến lý do lựa chọn và đánh đổi khi đưa vào TaskPilot.
-
 ## Truy xuất tăng cường sinh văn bản
 
 Truy xuất tăng cường sinh văn bản (Retrieval-Augmented Generation – RAG) giúp mô hình ngôn ngữ khai thác tài liệu nội bộ mà không cần huấn luyện lại. {hinh:rag-concept} minh họa toàn bộ hai giai đoạn của kiến trúc này.
