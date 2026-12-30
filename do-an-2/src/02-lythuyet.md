@@ -1,56 +1,50 @@
 # Cơ sở lý thuyết
 
-Chương này trình bày các kỹ thuật mới được dùng trong Đồ án 2. Mỗi mục trả lời hai câu hỏi: kỹ thuật đó hoạt động ra sao, và vì sao nó phù hợp với TaskPilot. Cách áp dụng cụ thể nằm ở Chương 3 và Chương 4.
+Chương này hệ thống hóa bảy nhóm kỹ thuật mới áp dụng trong Đồ án 2. Mỗi mục trình bày theo trình tự từ bài toán cần giải quyết, cơ chế cốt lõi đến lý do lựa chọn và đánh đổi khi đưa vào TaskPilot.
 
 ## Truy xuất tăng cường sinh văn bản
 
-Truy xuất tăng cường sinh văn bản (Retrieval-Augmented Generation – RAG) giúp mô hình ngôn ngữ trả lời dựa trên tài liệu của chính dự án. {hinh:rag-concept} cho thấy toàn bộ quá trình, và các mục sau giải thích từng bước.
+Truy xuất tăng cường sinh văn bản (Retrieval-Augmented Generation – RAG) giúp mô hình ngôn ngữ khai thác tài liệu nội bộ mà không cần huấn luyện lại. {hinh:rag-concept} minh họa toàn bộ hai giai đoạn của kiến trúc này.
 
 !hinh rag-concept | diagrams/out/ch2_rag.png | Hai giai đoạn của một hệ thống RAG | 15.5
 
 ### Ý tưởng
 
-Mô hình ngôn ngữ lớn (Large Language Model – LLM) chỉ biết những gì có trong dữ liệu huấn luyện. Nó không biết nội dung bản đặc tả mà một nhóm dự án vừa viết tuần trước. Nếu được hỏi về bản đặc tả đó, mô hình có thể trả lời rất trôi chảy nhưng sai.
+Mô hình ngôn ngữ lớn (Large Language Model – LLM) chỉ biết tri thức có trong dữ liệu huấn luyện. Nó không nắm được nội dung bản đặc tả hay biên bản họp mới viết. Nếu trả lời trực tiếp câu hỏi về tài liệu nội bộ, mô hình dễ sinh câu trả lời trôi chảy nhưng sai sự thật.
 
-RAG giải quyết vấn đề này bằng cách tìm trước các đoạn tài liệu liên quan đến câu hỏi, rồi đặt chúng vào lời nhắc để mô hình trả lời dựa trên đó [@rag]. So với việc huấn luyện lại mô hình, cách này có hai ưu điểm. Tài liệu mới dùng được ngay sau khi nạp, và câu trả lời có thể chỉ ra nguồn để người đọc kiểm tra lại.
-
-Như {hinh:rag-concept} cho thấy, một hệ thống RAG gồm hai giai đoạn. Giai đoạn nạp chạy một lần cho mỗi tài liệu: trích văn bản, chia thành đoạn, biến mỗi đoạn thành vector và lưu lại. Giai đoạn hỏi đáp chạy cho mỗi câu hỏi: biến câu hỏi thành vector, tìm các đoạn gần nhất và đưa chúng cho mô hình.
+RAG giải quyết vấn đề bằng cách tìm trước các đoạn tài liệu liên quan, rồi đưa vào lời nhắc để ràng buộc mô hình trả lời theo bằng chứng [@rag]. So với tinh chỉnh mô hình, cách này có hai ưu điểm. Tài liệu mới dùng được ngay sau khi nạp, và câu trả lời có thể chỉ ra nguồn để người đọc kiểm chứng. Như {hinh:rag-concept} thể hiện, giai đoạn nạp chạy một lần cho mỗi tài liệu để lưu vector, còn giai đoạn hỏi đáp tìm các đoạn gần nhất rồi tổng hợp phản hồi.
 
 ### Trích xuất văn bản và chia đoạn
 
-Tài liệu của một dự án có nhiều định dạng khác nhau. Apache Tika là thư viện nhận diện định dạng và trích văn bản từ nhiều loại tệp qua cùng một giao diện lập trình [@tika], nên hệ thống không phải viết riêng phần đọc PDF, Word hay HTML.
+Tài liệu dự án gồm nhiều định dạng như PDF, Word hay Markdown. Apache Tika tự nhận diện định dạng và trích xuất văn bản qua một giao diện thống nhất [@tika]. Nhờ đó, hệ thống không phải tự viết bộ đọc riêng cho từng loại tệp.
 
-Sau khi có văn bản, hệ thống phải chia nhỏ vì hai lý do. Thứ nhất, mô hình tạo vector giới hạn độ dài đầu vào. Thứ hai, một đoạn quá dài thường chứa nhiều chủ đề, do đó vector của nó không đại diện rõ cho chủ đề nào. Ngược lại, đoạn quá ngắn thì thiếu ngữ cảnh. Các đoạn liền kề thường được cho chồng lấn một phần (overlap) để một ý nằm ở ranh giới không bị cắt đôi. Thư viện LangChain4j có sẵn bộ chia đệ quy: nó ưu tiên cắt theo đoạn văn, nếu vẫn quá dài thì mới cắt theo dòng, theo câu rồi theo từ [@lc4j].
+Văn bản thô sau đó cần chia nhỏ vì hai lý do. Thứ nhất, mô hình tạo vector giới hạn độ dài đầu vào. Thứ hai, đoạn quá dài pha trộn nhiều chủ đề làm mờ vector đại diện, còn đoạn quá ngắn lại thiếu ngữ cảnh. Các đoạn liền kề thường chồng lấn một phần (overlap) để tránh cắt đứt ý tại ranh giới. LangChain4j hỗ trợ bộ chia đệ quy ưu tiên ngắt theo đoạn văn, dòng, câu rồi mới tới từ [@lc4j].
 
 ### Embedding và độ tương đồng
 
-Embedding là phép biến một đoạn văn bản thành một vector số thực nhiều chiều, sao cho hai đoạn có nghĩa gần nhau thì hai vector cũng gần nhau. Nhờ vậy câu hỏi “hệ thống cho đăng nhập bằng cách nào” vẫn có thể tìm được đoạn “xác thực qua tài khoản Google”, dù hai câu gần như không có từ chung.
+Phép nhúng (embedding) biến một đoạn văn bản thành vector số thực nhiều chiều sao cho hai đoạn gần nghĩa nằm gần nhau. Nhờ vậy, câu hỏi “hệ thống cho đăng nhập bằng cách nào” vẫn tìm được đoạn “xác thực qua tài khoản Google” dù ít từ trùng lặp.
 
-Mức độ gần nhau thường được đo bằng độ tương đồng cosine:
+Mức độ gần nhau giữa hai vector *a* và *b* thường được đo bằng độ tương đồng cosine:
 
 !congthuc cosine
 
-Giá trị càng gần 1 thì hai vector càng cùng hướng, tức là hai đoạn văn bản càng gần nghĩa. TaskPilot dùng mô hình `gemini-embedding-2` của Google. Mô hình này cho phép chọn số chiều của vector, trong đó ba mức được khuyến nghị là 768, 1536 và 3072 [@gemini-emb]. Mức 768 chiều chiếm ít dung lượng và tính toán nhanh nhất, phù hợp với quy mô cơ sở dữ liệu của đề tài.
+Trong đó *a · b* là tích vô hướng, còn ‖*a*‖ và ‖*b*‖ là độ lớn Euclid của hai vector. Giá trị càng gần 1 thì hai đoạn càng tương đồng về nghĩa. TaskPilot dùng mô hình `gemini-embedding-2` của Google, hỗ trợ các số chiều khuyến nghị 768, 1536 và 3072 [@gemini-emb]. Mức 768 chiều được chọn để cân bằng chất lượng biểu diễn, dung lượng lưu trữ và tốc độ tính toán.
 
 ### Tìm kiếm gần đúng với HNSW
 
-Cách chính xác nhất để tìm đoạn gần câu hỏi là so sánh câu hỏi với mọi vector đã lưu. Cách này luôn đúng nhưng chậm dần khi số đoạn tăng. HNSW (Hierarchical Navigable Small World) đổi một phần độ chính xác lấy tốc độ. Nó nối các vector thành một đồ thị nhiều tầng: tầng trên thưa để đi nhanh tới vùng gần đúng, tầng dưới dày để tìm kỹ hơn [@hnsw].
+So sánh tuần tự với mọi vector đã lưu luôn chính xác nhưng chậm dần khi số đoạn lớn. Thuật toán HNSW (Hierarchical Navigable Small World) đổi một phần độ chính xác lấy tốc độ bằng cách dựng đồ thị nhiều tầng [@hnsw]. Tầng trên thưa giúp tiến nhanh đến vùng ứng viên, còn tầng đáy dày tìm kỹ lân cận gần nhất.
 
-Phần mở rộng pgvector đưa kiểu dữ liệu vector và chỉ mục HNSW vào PostgreSQL [@pgvector]. Hai tham số chính khi tạo chỉ mục là `m`, số liên kết tối đa của mỗi nút, và `ef_construction`, số ứng viên được xét khi chèn một nút. Tăng hai giá trị này giúp kết quả chính xác hơn, đổi lại chỉ mục lớn hơn và tạo chậm hơn.
-
-Nhóm chọn pgvector thay vì một cơ sở dữ liệu vector riêng, vì các đoạn tài liệu nằm cùng chỗ với dữ liệu dự án. Nhờ đó, câu lệnh tìm kiếm lọc được theo dự án ngay trong một truy vấn, và hệ thống không phải đồng bộ dữ liệu giữa hai nơi.
+Phần mở rộng pgvector bổ sung kiểu dữ liệu vector và chỉ mục HNSW ngay trong PostgreSQL [@pgvector]. Hai tham số chính là `m` (số liên kết tối đa mỗi nút) và `ef_construction` (số ứng viên xét khi chèn nút). Tăng hai giá trị này nâng độ chính xác nhưng làm chỉ mục lớn và dựng chậm hơn. Nhóm chọn pgvector thay cho cơ sở dữ liệu vector riêng để lọc theo dự án ngay trong một truy vấn, tránh phải đồng bộ giữa hai hệ quản trị.
 
 ## Truyền thông thời gian thực trên trình duyệt
 
 ### WebSocket và STOMP
 
-Với HTTP thông thường, trình duyệt hỏi thì máy chủ mới trả lời. Muốn nhận tin nhắn mới, trình duyệt phải hỏi lại liên tục. WebSocket khắc phục điều này: sau một yêu cầu HTTP để nâng cấp kết nối, hai bên giữ một kết nối TCP và gửi dữ liệu cho nhau bất cứ lúc nào [@rfc6455].
+Với HTTP thông thường, trình duyệt phải thăm dò liên tục nếu muốn cập nhật tin nhắn mới. WebSocket khắc phục điều này bằng cách nâng cấp yêu cầu HTTP thành kết nối TCP hai chiều duy trì liên tục [@rfc6455].
 
-WebSocket chỉ truyền dữ liệu, không quy định tin nhắn thuộc về kênh nào. STOMP bổ sung phần này bằng các khung lệnh dạng văn bản: `CONNECT` để mở phiên, `SUBSCRIBE` để đăng ký một kênh, `SEND` để gửi và `MESSAGE` để nhận [@stomp]. Ví dụ, khi An mở khung chat của dự án số 12, trình duyệt của An đăng ký kênh `/topic/projects/12/chat`. Khi Bình gửi tin vào dự án này, máy chủ phát tin tới mọi người đang đăng ký kênh đó.
+Vì WebSocket không quy định định tuyến kênh, giao thức STOMP bổ sung các khung lệnh văn bản gồm `CONNECT` (mở phiên), `SUBSCRIBE` (đăng ký kênh), `SEND` (gửi) và `MESSAGE` (nhận) [@stomp]. Ví dụ, khi thành viên A đăng ký kênh `/topic/projects/12/chat`, tin nhắn do thành viên B gửi sẽ được máy chủ chuyển ngay tới mọi người đang theo dõi kênh đó.
 
-Spring Framework hỗ trợ STOMP với hai lựa chọn: bộ phân phối đơn giản (simple broker) nằm trong bộ nhớ của ứng dụng, hoặc chuyển tiếp sang một broker bên ngoài như RabbitMQ [@spring-stomp]. Lựa chọn thứ nhất không cần thêm máy chủ, nhưng chỉ hoạt động đúng khi ứng dụng chạy một bản duy nhất, vì mỗi bản chỉ biết các kết nối của chính nó.
-
-TaskPilot còn dùng Server-Sent Events (SSE) cho trợ lý AI. {bang:sse-ws} cho biết vì sao hai kênh cùng tồn tại.
+Spring Framework cung cấp hai lựa chọn: bộ phân phối nội bộ trong bộ nhớ (simple broker) hoặc broker ngoài như RabbitMQ [@spring-stomp]. Cách đầu gọn nhẹ nhưng chỉ chạy đúng với một bản backend duy nhất. TaskPilot còn dùng Server-Sent Events (SSE) cho luồng phản hồi AI. {bang:sse-ws} phân biệt phạm vi sử dụng của hai kênh.
 
 !bang sse-ws | Vai trò của SSE và WebSocket trong TaskPilot | 2.8 6.2 6.5
 Tiêu chí | Server-Sent Events | WebSocket và STOMP
@@ -59,108 +53,105 @@ Vòng đời | Theo từng câu hỏi, đóng lại khi trả lời xong | Giữ
 Dùng cho | Hiển thị dần câu trả lời của trợ lý AI | Tin nhắn dự án và tin nhắn nhóm
 !het
 
+Việc tách bạch hai kênh giữ thiết kế đơn giản: phản hồi AI chỉ cần truyền một chiều theo vòng đời ngắn, còn trò chuyện cần kết nối hai chiều bền vững.
+
 ### WebRTC
 
-WebRTC là bộ giao diện lập trình giúp trình duyệt truyền âm thanh, hình ảnh và dữ liệu theo thời gian thực mà không cần cài thêm phần mềm [@webrtc]. Phần khó nhất là tìm đường đi giữa hai máy, vì hầu hết người dùng nằm sau bộ định tuyến NAT và không có địa chỉ công khai.
+WebRTC cho phép trình duyệt truyền âm thanh, hình ảnh và dữ liệu thời gian thực mà không cần cài thêm phần mềm [@webrtc]. Khó khăn chính nằm ở việc kết nối các máy nằm sau bộ định tuyến NAT không có địa chỉ công khai.
 
-Quy trình ICE thu thập mọi địa chỉ có thể dùng, rồi thử từng cặp để chọn đường đi được [@rfc8445]. STUN giúp một máy biết địa chỉ công khai của mình [@rfc8489]. Khi không có đường trực tiếp, TURN chuyển tiếp dữ liệu qua một máy chủ trung gian [@rfc8656]. WebRTC không quy định cách hai bên trao đổi thông tin để mở cuộc gọi, nên ứng dụng phải tự xây phần này hoặc dùng một nền tảng có sẵn.
+Quy trình ICE thu thập mọi địa chỉ ứng viên và thử từng cặp để chọn đường truyền tối ưu [@rfc8445]. Trong đó, STUN giúp máy trạm biết địa chỉ công khai [@rfc8489], còn TURN chuyển tiếp lưu lượng qua máy chủ trung gian khi kết nối trực tiếp bị chặn [@rfc8656]. Vì WebRTC không quy định cơ chế báo hiệu (signaling), ứng dụng phải tự xây phần này hoặc dùng nền tảng có sẵn.
 
 ### Ba mô hình họp nhiều người
 
-Khi có nhiều hơn hai người, luồng video có thể đi theo ba mô hình trong {hinh:sfu}:
+Khi phòng họp có nhiều hơn hai người, luồng video thường đi theo một trong ba mô hình ở {hinh:sfu}:
 
-- **Mesh:** mỗi người gửi video trực tiếp tới tất cả những người còn lại. Với 6 người, mỗi máy phải gửi 5 luồng và nhận 5 luồng, nên đường truyền gửi lên nhanh chóng quá tải.
-- **MCU (Multipoint Control Unit):** máy chủ giải mã rồi trộn mọi luồng thành một hình duy nhất. Máy người dùng rất nhẹ, nhưng máy chủ tốn nhiều tài nguyên tính toán.
-- **SFU (Selective Forwarding Unit):** mỗi người gửi một luồng lên máy chủ, máy chủ chuyển tiếp cho những người khác mà không mã hóa lại.
+- **Mesh:** mỗi máy gửi trực tiếp tới tất cả máy còn lại. Với 6 người, mỗi thiết bị phải gửi 5 và nhận 5 luồng nên đường truyền tải lên nhanh chóng quá tải.
+- **MCU (Multipoint Control Unit):** máy chủ giải mã rồi trộn mọi luồng thành một hình duy nhất. Máy người dùng nhẹ nhưng máy chủ chịu chi phí tính toán rất lớn.
+- **SFU (Selective Forwarding Unit):** mỗi người chỉ gửi một luồng lên máy chủ, và máy chủ chuyển tiếp chọn lọc mà không mã hóa lại.
 
 !hinh sfu | diagrams/out/ch2_sfu.png | Ba mô hình truyền video trong cuộc họp nhiều người | 15.5
 
-TaskPilot chọn SFU của LiveKit, vì mô hình này giảm tải cho đường truyền của người dùng mà không bắt máy chủ phải xử lý lại video [@lk-sfu]. LiveKit còn có dịch vụ Egress để ghi lại toàn bộ bố cục cuộc họp ngay trên máy chủ và xuất ra tệp MP4 [@lk-egress]. Nhờ vậy, bản ghi không phụ thuộc vào máy của người chủ trì.
-
-LiveKit báo các sự kiện như bắt đầu hay kết thúc cuộc họp về hệ thống qua webhook, nhưng không bảo đảm mọi webhook đều đến nơi [@lk-hook]. Vì vậy, hệ thống cần thêm một bước đối soát định kỳ, được trình bày ở Chương 3.
+TaskPilot chọn SFU của LiveKit vì cân bằng tốt giữa băng thông đầu cuối và tài nguyên máy chủ [@lk-sfu]. LiveKit còn có dịch vụ Egress ghi hình trực tiếp phía máy chủ ra tệp MP4 [@lk-egress], không phụ thuộc vào máy người chủ trì. Tuy nhiên, webhook của LiveKit không bảo đảm phân phối tuyệt đối mọi sự kiện [@lk-hook]. Vì vậy, hệ thống phải bổ sung bước đối soát định kỳ ở Chương 3.
 
 ## Đăng nhập bằng tài khoản bên thứ ba
 
 ### OAuth 2.0 và PKCE
 
-OAuth 2.0 là chuẩn cho phép một ứng dụng truy cập tài nguyên của người dùng ở dịch vụ khác mà không cần biết mật khẩu [@rfc6749]. Với ứng dụng web, luồng thường dùng là Authorization Code, gồm bốn bước:
+OAuth 2.0 cho phép ứng dụng truy cập tài nguyên ở dịch vụ khác mà không biết mật khẩu người dùng [@rfc6749]. Với ứng dụng web, luồng Authorization Code gồm bốn bước. Đầu tiên, ứng dụng chuyển trình duyệt sang trang đăng nhập của nhà cung cấp. Sau khi người dùng đồng ý, nhà cung cấp trả về mã ủy quyền dùng một lần. Cuối cùng, máy chủ đổi mã này cùng khóa bí mật để lấy token và thông tin tài khoản.
 
-1. TaskPilot chuyển trình duyệt của người dùng sang trang đăng nhập của Google.
-2. Người dùng đăng nhập và đồng ý ngay trên trang của Google.
-3. Google chuyển trình duyệt trở lại TaskPilot kèm một mã dùng một lần (authorization code).
-4. Máy chủ TaskPilot dùng mã này cùng khóa bí mật của ứng dụng để đổi lấy token, rồi lấy thông tin người dùng.
-
-Có hai cơ chế bảo vệ luồng này. Tham số `state` giúp máy chủ nhận ra phản hồi không xuất phát từ yêu cầu của chính trình duyệt đó, nhờ vậy chống được tấn công giả mạo yêu cầu. PKCE yêu cầu ứng dụng gửi trước giá trị băm của một chuỗi bí mật, rồi gửi chính chuỗi đó khi đổi mã. Kẻ đánh cắp được mã cũng không đổi được token vì không có chuỗi bí mật [@rfc7636]. Tài liệu thực hành tốt nhất RFC 9700 khuyến nghị dùng PKCE cho cả ứng dụng có máy chủ riêng [@rfc9700].
+Hai cơ chế bảo vệ luồng chuyển hướng là `state` và PKCE. Tham số `state` đối chiếu phản hồi với đúng yêu cầu của trình duyệt để chống giả mạo. PKCE buộc ứng dụng gửi trước giá trị băm của một chuỗi bí mật và chỉ gửi chuỗi gốc khi đổi mã, ngăn kẻ đánh chặn mã sử dụng lại [@rfc7636]. Tài liệu RFC 9700 khuyến nghị bật PKCE cho cả ứng dụng có máy chủ riêng [@rfc9700].
 
 ### OpenID Connect
 
-OAuth 2.0 chỉ nói về quyền truy cập, không cho biết người dùng là ai. OpenID Connect bổ sung một token định danh có chữ ký, chứa mã người dùng và các thông tin như địa chỉ email [@oidc]. Google hỗ trợ OpenID Connect. Với GitHub, hệ thống dùng OAuth 2.0 và gọi thêm API của GitHub để lấy hồ sơ cùng danh sách email đã xác minh.
+OAuth 2.0 chỉ xử lý quyền truy cập, không chuẩn hóa thông tin định danh. OpenID Connect bổ sung token định danh có chữ ký chứa mã người dùng và email [@oidc]. Google hỗ trợ trực tiếp OpenID Connect. Với GitHub, hệ thống dùng OAuth 2.0 rồi gọi thêm API lấy hồ sơ và danh sách email đã xác minh.
 
 ### JWT và xoay vòng refresh token
 
-JSON Web Token (JWT) là chuỗi có chữ ký, chứa thông tin như mã người dùng và thời điểm hết hạn [@rfc7519]. Máy chủ chỉ cần kiểm tra chữ ký là biết token do mình phát ra. Nhược điểm là token đã phát thì khó thu hồi, nên access token thường có thời hạn ngắn.
+JSON Web Token (JWT) chứa thông tin xác thực như mã người dùng và hạn dùng kèm chữ ký số [@rfc7519]. Máy chủ chỉ cần kiểm tra chữ ký thay vì luôn tra cứu kho phiên. Vì token khó thu hồi ngay, access token luôn có thời hạn ngắn.
 
-Khi access token hết hạn, trình duyệt dùng refresh token để xin cặp token mới. Với kỹ thuật xoay vòng (rotation), mỗi refresh token chỉ dùng được một lần. Nếu một token đã dùng lại xuất hiện, có khả năng nó đã bị đánh cắp, nên hệ thống phải xử lý như một dấu hiệu tấn công [@rfc9700].
+Khi access token hết hạn, trình duyệt dùng refresh token xin cặp mới. Với kỹ thuật xoay vòng (rotation), mỗi refresh token chỉ dùng một lần. Nếu token cũ xuất hiện lại, hệ thống xem đó là dấu hiệu rò rỉ để xử lý an ninh [@rfc9700].
 
 ## Học trọng số từ lựa chọn của con người
 
 ### Bài toán
 
-Khi gợi ý người nhận việc, TaskPilot chấm điểm mỗi ứng viên theo ba tiêu chí đã đưa về khoảng từ 0 đến 1: mức phù hợp kỹ năng (*fit*), khối lượng công việc đang có (*load*) và kết quả công việc trước đây (*perf*). Điểm càng cao thì ứng viên càng được xếp trên:
+TaskPilot chấm điểm mỗi ứng viên theo ba tiêu chí chuẩn hóa trên đoạn [0, 1]: phù hợp kỹ năng (*fit*), khối lượng công việc (*load*) và kết quả trước đây (*perf*). Điểm tổng hợp càng cao thì thứ hạng càng ưu tiên:
 
 !congthuc score
 
-Ở Đồ án 1, ba trọng số *w* là hằng số, được chọn theo phương pháp phân tích thứ bậc AHP [@saaty, @da1]. Trong Đồ án 2, nhóm muốn trọng số thay đổi theo người quản lý. Dữ liệu có được là các lần chọn: khi Lan chọn An từ danh sách năm ứng viên, Lan cho biết với công việc này An tốt hơn bốn người còn lại. Nếu An không đứng đầu danh sách, trọng số hiện tại chưa phản ánh đúng ưu tiên của Lan. Học trọng số từ những so sánh như vậy là một dạng đơn giản của bài toán học xếp hạng (learning to rank) theo từng cặp [@ltr].
+Trong đó *S* là điểm tổng hợp, còn *w*₍fit₎, *w*₍load₎ và *w*₍perf₎ là ba trọng số không âm có tổng bằng 1. Dấu trừ trước *load* cho biết người càng bận càng bị giảm điểm ưu tiên.
+
+Ở Đồ án 1, bộ trọng số *w* được chọn tĩnh bằng phương pháp AHP [@saaty, @da1]. Sang Đồ án 2, trọng số cần thích ứng với từng quản lý dự án. Mỗi lần quản lý chọn một ứng viên từ danh sách gợi ý là một phản hồi so sánh theo cặp. Nếu người được chọn không đứng đầu, trọng số hiện tại chưa phản ánh đúng ưu tiên. Cách học này là dạng đơn giản của bài toán học xếp hạng (learning to rank) theo cặp [@ltr].
 
 ### Online Gradient Descent
 
-Online Gradient Descent (OGD) cập nhật tham số ngay sau mỗi mẫu dữ liệu [@ogd]. Gọi *x*⁺ là ba điểm thành phần của người được quản lý chọn và *x*⁻ là của người mà hệ thống xếp cao hơn. Mỗi lần có sai lệch, trọng số được dịch một bước về phía làm tăng điểm của người được chọn:
+Online Gradient Descent (OGD) cập nhật tham số ngay sau từng mẫu dữ liệu [@ogd]. Gọi *x*⁺ và *x*⁻ là vector điểm của người được chọn và người xếp cao hơn. Khi dự đoán sai, trọng số được cập nhật như sau:
 
 !congthuc ogd
 
-Trong {ct:ogd}, *η* là độ dài bước (tốc độ học), còn *Π* là phép đưa trọng số về miền hợp lệ, tức là không âm và có tổng bằng 1. Ưu điểm của OGD là phản ứng ngay sau từng quyết định và không cần giữ dữ liệu cũ. Nhược điểm là kết quả phụ thuộc vào tốc độ học và thứ tự của mẫu, nên một vài quyết định bất thường có thể kéo trọng số đi xa.
+Trong {ct:ogd}, *w*ₜ là trọng số tại bước *t*, *η*ₜ là tốc độ học, còn *Π* là phép chiếu giữ trọng số không âm và có tổng bằng 1. OGD phản ứng tức thời và không cần lưu dữ liệu cũ. Tuy nhiên, kết quả phụ thuộc mạnh vào tốc độ học lẫn thứ tự mẫu, khiến quyết định ngoại lệ dễ kéo lệch trọng số.
 
 ### Tìm kiếm lưới
 
-Tìm kiếm lưới (grid search) liệt kê trước các giá trị của tham số, tính kết quả của từng giá trị trên cùng một tập dữ liệu, rồi chọn giá trị tốt nhất. Cách này dễ hiểu, và với cùng dữ liệu thì luôn cho cùng kết quả. Nhược điểm là số tổ hợp tăng theo cấp số nhân khi có nhiều tham số [@bergstra], do đó nó chỉ phù hợp khi số tham số rất ít. Bài toán của TaskPilot được đưa về đúng một tham số, nên nhóm chỉ cần thử 22 giá trị. Chi tiết nằm ở Chương 3, còn kết quả so sánh với OGD nằm ở Chương 5.
+Tìm kiếm lưới (grid search) tính điểm trước cho các giá trị ứng viên rời rạc rồi chọn cấu hình tốt nhất trên tập dữ liệu. Cách này trực quan và luôn cho kết quả lặp lại giống nhau. Nhược điểm là số tổ hợp tăng theo cấp số nhân khi nhiều tham số [@bergstra]. Do bài toán của TaskPilot quy về một tham số duy nhất, hệ thống chỉ cần thử 22 giá trị. Thiết kế chi tiết nằm ở Chương 3 và so sánh với OGD nằm ở Chương 5.
 
 ### Đo chất lượng gợi ý
 
-Nhóm dùng hai chỉ số. **Top-1** là tỉ lệ số lần người mà hệ thống xếp đầu trùng với người được quản lý chọn. **Mean Reciprocal Rank (MRR)** là trung bình của nghịch đảo thứ hạng *r* mà hệ thống dành cho người được chọn [@mrr]:
+Nhóm đánh giá gợi ý bằng hai chỉ số. **Top-1** đo tỉ lệ người đứng đầu bảng trùng với lựa chọn thực tế. **Mean Reciprocal Rank (MRR)** là trung bình nghịch đảo thứ hạng *rᵢ* của người được chọn trên *N* quyết định [@mrr]:
 
 !congthuc mrr
 
-Ví dụ, với ba công việc, người được Lan chọn lần lượt đứng thứ 1, thứ 2 và thứ 4 trong danh sách. Khi đó Top-1 bằng 1/3, khoảng 0,33. MRR bằng (1 + 1/2 + 1/4) / 3, khoảng 0,58. Như vậy MRR vẫn ghi nhận trường hợp người được chọn đứng gần đầu, còn Top-1 thì không.
+Ví dụ, với *N* = 3 công việc mà người được chọn đứng hạng 1, 2 và 4, Top-1 đạt 1/3 (khoảng 0,33). Trong khi đó, MRR đạt (1 + 1/2 + 1/4)/3 (khoảng 0,58), vẫn ghi nhận được trường hợp ứng viên nằm sát đầu.
 
-Nếu đo trên chính dữ liệu đã dùng để học thì kết quả thường quá lạc quan. Vì vậy, dữ liệu được chia theo thời gian: các quyết định cũ dùng để học, các quyết định mới hơn dùng để kiểm định (temporal holdout). Cách chia này giống tình huống sử dụng thật, vì hệ thống luôn học từ quá khứ để gợi ý cho tương lai.
+Nhằm tránh đánh giá quá lạc quan trên tập huấn luyện, dữ liệu được chia theo thời gian (temporal holdout). Các quyết định cũ dùng để học, còn quyết định mới hơn dùng để kiểm định, phản ánh đúng bối cảnh thực tế.
 
 ## Khả năng quan sát hệ thống
 
-Khi ứng dụng chạy trên máy chủ từ xa, nhóm không thể gỡ lỗi trực tiếp như trên máy cá nhân. Khả năng quan sát (observability) là khả năng hiểu trạng thái bên trong của hệ thống từ dữ liệu mà nó phát ra [@otel]. Có ba loại dữ liệu chính:
+Khi ứng dụng chạy trên máy chủ từ xa, nhóm không thể gỡ lỗi trực tiếp như ở máy cục bộ. Khả năng quan sát (observability) giúp hiểu trạng thái bên trong qua ba loại dữ liệu phát ra lúc chạy [@otel]:
 
-- **Metric** là số liệu tổng hợp theo thời gian, ví dụ số yêu cầu mỗi phút. Metric chiếm ít dung lượng nên phù hợp để vẽ biểu đồ và cảnh báo.
-- **Log** là bản ghi của từng sự kiện, dùng để tìm nguyên nhân cụ thể.
-- **Trace** là đường đi của một yêu cầu qua các bước xử lý, cho biết bước nào chậm.
+- **Metric (chỉ số):** số liệu tổng hợp theo thời gian như số yêu cầu mỗi phút, dung lượng nhỏ nên phù hợp vẽ biểu đồ và cảnh báo.
+- **Log (nhật ký):** bản ghi từng sự kiện cụ thể, dùng truy vết nguyên nhân lỗi.
+- **Trace (vết thực thi):** đường đi của một yêu cầu qua các bước xử lý để định vị khâu chậm.
 
-Prometheus thường thu metric bằng cách gọi đến ứng dụng theo chu kỳ rồi lưu tại chỗ. Ở chế độ Agent, nó chỉ thu rồi chuyển tiếp ngay tới một máy chủ từ xa nên tốn ít tài nguyên hơn [@prom-agent]. TaskPilot chạy trong một container nhỏ, vì vậy chế độ này phù hợp.
+Thông thường, Prometheus gọi đến ứng dụng theo chu kỳ và lưu chỉ số tại chỗ. Ở chế độ Agent, Prometheus chỉ thu thập rồi đẩy tiếp sang kho từ xa, tiết kiệm bộ nhớ đáng kể [@prom-agent]. Cách này phù hợp với container nhỏ của TaskPilot.
 
 ## Chỉ số theo dõi tiến độ dự án
 
-TaskPilot dùng ba chỉ số quen thuộc trong Scrum:
+TaskPilot cung cấp ba chỉ số tiến độ quen thuộc trong Scrum:
 
-- **Burndown** cho biết khối lượng công việc còn lại theo từng ngày của sprint. Scrum Guide xem đây là một cách dự báo tiến độ, nhưng lưu ý rằng biểu đồ không thay thế được việc kiểm chứng thực tế [@scrum].
-- **Velocity** là khối lượng công việc nhóm hoàn thành trong mỗi sprint, dùng để ước lượng cho sprint sau.
-- **Workload** là số công việc đang mở và quá hạn của từng thành viên, giúp phát hiện người đang quá tải.
+- **Burndown:** lượng công việc còn lại qua từng ngày trong sprint. Scrum Guide xem đây là công cụ hỗ trợ dự báo, nhưng lưu ý nó không thay thế việc kiểm chứng thực tế [@scrum].
+- **Velocity:** số công việc hoàn thành ở mỗi sprint đã đóng, hỗ trợ ước lượng cho sprint kế tiếp.
+- **Workload:** số công việc đang mở và quá hạn theo từng thành viên, giúp nhận diện sớm người quá tải.
 
-Điểm dễ sai khi hiện thực là dựng lại quá khứ từ trạng thái hiện tại. Ví dụ, một công việc hoàn thành ngày 10 và bị mở lại ngày 12. Nếu chỉ nhìn trạng thái hôm nay, hệ thống không biết rằng ngày 10 công việc đã từng được tính là xong. Vì vậy, muốn vẽ đúng thì phải lưu lịch sử thay đổi của từng công việc.
+Sai sót thường gặp là dựng lại quá khứ từ trạng thái hiện tại. Chẳng hạn, một công việc xong ngày 10 rồi mở lại ngày 12 sẽ mất dấu hoàn thành ở ngày 10 nếu chỉ xem trạng thái mới nhất. Do đó, Burndown và Velocity phải dựa trên bảng lịch sử thay đổi bất biến.
 
 ## Mẫu thiết kế dùng khi tái cấu trúc
 
-Bốn mẫu thiết kế sau liên quan trực tiếp đến việc tái cấu trúc module AI:
+Quá trình tách module AI áp dụng bốn mẫu thiết kế quen thuộc:
 
-- **Facade** cung cấp một giao diện đơn giản che đi nhiều lớp phía sau [@gof]. Nhờ đó, nơi gọi không phải sửa khi phần bên trong được tách nhỏ.
-- **Ports and Adapters** tách nghiệp vụ khỏi công nghệ bên ngoài: nghiệp vụ chỉ biết một giao diện (port), còn lớp gọi thư viện cụ thể (adapter) nằm ở rìa hệ thống [@cockburn].
-- **Command** đóng gói một yêu cầu thành đối tượng, nên yêu cầu có thể được lưu lại, chờ xác nhận, thực thi hoặc hủy sau đó [@gof].
-- **Chain of Responsibility** chuyển một yêu cầu qua chuỗi các bên xử lý cho đến khi có bên xử lý được [@gof].
+- **Facade:** cung cấp giao diện đơn giản che nhiều lớp con phía sau [@gof], tránh làm thay đổi nơi gọi.
+- **Ports and Adapters:** tách nghiệp vụ khỏi công nghệ bên ngoài qua giao diện trừu tượng (port) và lớp hiện thực ở rìa hệ thống (adapter) [@cockburn].
+- **Command:** đóng gói yêu cầu thành đối tượng để lưu tạm, chờ xác nhận, thực thi hoặc hủy bỏ [@gof].
+- **Chain of Responsibility:** chuyển yêu cầu qua chuỗi xử lý cho tới khi có thành phần đáp ứng được [@gof].
 
-Chương 3 cho biết từng mẫu được áp dụng ở đâu và đến mức nào.
+Mức độ áp dụng thực tế của từng mẫu được trình bày cụ thể trong Mục 3.2.1.

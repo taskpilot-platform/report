@@ -1,21 +1,21 @@
 # Kiểm thử và đánh giá
 
-Chương này trả lời ba câu hỏi: hệ thống có chạy đúng không, kết quả đạt đến đâu so với mục tiêu, và nội dung nào chưa được kiểm chứng. Mỗi con số đều kèm điều kiện đo, vì phần lớn dữ liệu trên hệ thống hiện nay do nhóm tạo ra trong lúc phát triển và thử nghiệm. Chương trình đo và dữ liệu thô nằm trong thư mục `do-an-2/evidence` của kho `report`, để người khác chạy lại và kiểm tra được.
+Chương này giải đáp ba câu hỏi trọng tâm: hệ thống có hoạt động đúng theo thiết kế không, mức độ đạt được so với mục tiêu định lượng ra sao, và những khía cạnh nào chưa được kiểm chứng trên thực tế. Do phần lớn dữ liệu trên hệ thống do nhóm tạo ra trong quá trình phát triển và thử nghiệm, mỗi con số đều đi kèm điều kiện đo cụ thể. Toàn bộ tập lệnh đo và dữ liệu thô được lưu trong thư mục `do-an-2/evidence` của kho `report` để người đọc có thể chạy lại và kiểm chứng độc lập.
 
 ## Kiểm thử chức năng
 
 ### Các mức kiểm thử
 
-Mỗi mức kiểm thử phát hiện một loại lỗi khác nhau, nên nhóm kết hợp bốn mức:
+Mỗi tầng kiểm thử phát hiện một lớp khiếm khuyết riêng biệt, vì vậy nhóm kết hợp bốn mức bổ trợ lẫn nhau:
 
-- **Kiểm thử đơn vị** kiểm tra từng lớp hoặc từng thành phần giao diện riêng lẻ. Mức này chạy nhanh và không cần mạng.
-- **Kiểm thử tích hợp** chạy với PostgreSQL thật trong container. Mức này cần thiết vì hàng đợi, khóa dòng và tìm kiếm vector phụ thuộc vào cách cơ sở dữ liệu hoạt động, không thể thay bằng đối tượng giả.
-- **Kiểm thử trên trình duyệt** dùng Playwright để điều khiển Chromium như một người dùng. API được giả lập để kết quả ổn định.
-- **Kiểm thử với backend thật** gọi API của hệ thống đang chạy, nhằm tìm những lỗi mà API giả lập che mất.
+- **Kiểm thử đơn vị:** kiểm tra từng lớp xử lý hoặc thành phần giao diện ở trạng thái cô lập, thực thi nhanh và không cần kết nối mạng.
+- **Kiểm thử tích hợp:** vận hành cùng PostgreSQL thật khởi tạo trong container. Mức này là bắt buộc vì hàng đợi, khóa dòng, migration và tìm kiếm vector phụ thuộc trực tiếp vào hành vi cơ sở dữ liệu thật, không thể thay bằng đối tượng giả.
+- **Kiểm thử trên trình duyệt:** dùng Playwright điều khiển Chromium mô phỏng thao tác người dùng với lớp API giả lập để bảo đảm tính ổn định.
+- **Kiểm thử với backend thật:** gọi trực tiếp API của hệ thống đang vận hành nhằm phát hiện những lỗi tích hợp mà dữ liệu giả lập che khuất.
 
 ### Kết quả
 
-{bang:test} tổng hợp lần chạy gần nhất của từng bộ kiểm thử, theo nhật ký kiểm thử của nhóm.
+{bang:test} tổng hợp kết quả từ lần chạy gần nhất của từng bộ kiểm thử theo nhật ký kiểm thử của nhóm.
 
 !bang test | Kết quả các bộ kiểm thử | 2.6 6.0 1.4 2.8 2.7
 Bộ kiểm thử | Phạm vi | Số ca | Kết quả | Ngày
@@ -26,23 +26,15 @@ Trình duyệt | Thao tác trên Chromium với API giả lập, mỗi ca chạy
 Backend thật | Bảy nhóm chức năng và sáu hành trình nối nhiều chức năng | 212 | Tìm được 10 lỗi | 04/11/2026
 !het
 
-Trong 915 ca backend, module `ai` có 334 ca, `app` 182, `projects` 164, `infrastructure` 130, `users` 56 và `contracts` 49. Module `ai` có nhiều ca nhất vì đây là phần được tái cấu trúc, đồng thời là phần có hành vi khó đoán nhất. GitHub Actions chạy lại toàn bộ kiểm thử backend cho mỗi pull request.
+Trong 915 ca kiểm thử backend, module `ai` chiếm tỉ trọng lớn nhất với 334 ca, tiếp theo là `app` (182), `projects` (164), `infrastructure` (130), `users` (56) và `contracts` (49). Module `ai` cần bao phủ dày đặc vì đây vừa là phần được tái cấu trúc sâu nhất vừa là nơi có hành vi khó đoán nhất. GitHub Actions tự động chạy lại toàn bộ bộ kiểm thử backend cho từng pull request.
 
 ### Lỗi tìm được khi kiểm thử với backend thật
 
-Bộ kiểm thử này được viết vào đầu tháng 11/2026, khi các chức năng chính đã hoàn thành. Ngoài 212 kịch bản ở trên, bộ này còn 12 ca đối chiếu trực tiếp cơ sở dữ liệu. Các ca đó tự bỏ qua khi máy chạy không kết nối được tới cơ sở dữ liệu, nên báo cáo không tính vào kết quả.
+Bộ kiểm thử đối chiếu trên backend thật được xây dựng đầu tháng 11/2026 khi các chức năng cốt lõi đã hoàn tất. Ngoài 212 kịch bản API trong bảng trên, bộ này còn gồm 12 ca đối chiếu thẳng vào cơ sở dữ liệu. Do các ca này tự động bỏ qua khi máy chạy không kết nối được tới cơ sở dữ liệu, báo cáo không cộng gộp vào tổng kết quả.
 
-Lỗi DEF-005 là ví dụ cho loại lỗi mà các mức kiểm thử trước đã bỏ sót.
+Lỗi DEF-005 minh họa rõ giá trị của tầng kiểm thử này. Khi đã tồn tại tài khoản đăng ký bằng địa chỉ `an@example.com`, một yêu cầu đăng ký mới sử dụng `An@Example.com` lẽ ra phải bị từ chối vì hầu hết nhà cung cấp email xem hai địa chỉ đó cùng thuộc một hộp thư. Thế nhưng phép so sánh ở phiên bản cũ lại phân biệt chữ hoa và chữ thường nên vẫn tạo thêm tài khoản thứ hai. Nhóm đã xử lý theo hai lớp bảo vệ: đưa email về chữ thường trước mọi khâu xử lý và tạo chỉ mục duy nhất trên email đã chuẩn hóa trong cơ sở dữ liệu. Nhờ vậy, ngay cả khi mã nguồn bỏ sót một đường xử lý nào đó, PostgreSQL vẫn chặn đứng trùng lặp.
 
-**Kịch bản.** An đã có tài khoản với email `an@example.com`. Sau đó có người đăng ký bằng `An@Example.com`.
-
-**Đúng ra.** Với hầu hết nhà cung cấp, hai địa chỉ này thuộc cùng một hộp thư, nên lần đăng ký sau phải bị từ chối.
-
-**Thực tế.** Hệ thống so sánh có phân biệt chữ hoa và chữ thường nên tạo thêm tài khoản thứ hai. Nhóm sửa bằng cách đưa email về chữ thường trước khi xử lý, đồng thời thêm chỉ mục duy nhất trên email đã chuẩn hóa. Nhờ chỉ mục này, cơ sở dữ liệu vẫn chặn được khi mã nguồn bỏ sót một đường xử lý nào đó.
-
-**Đã kiểm chứng.** Mã nguồn hiện tại có đủ hai lớp bảo vệ trên.
-
-{bang:loi} liệt kê mười lỗi và tình trạng của chúng ngày 28/12/2026. Bản sửa đầu tiên được gộp ngày 09/11 nhưng phải hoàn tác ngay trong ngày, vì nó chứa một migration xung đột với lịch sử của cơ sở dữ liệu chung. Sáu lỗi được sửa lại trong đợt rà soát sau đó. Bốn lỗi còn lại bị bỏ sót cho đến khi nhóm đối chiếu với mã nguồn, và được sửa trong ngày 28/12.
+{bang:loi} liệt kê toàn bộ mười lỗi phát hiện được và tình trạng xử lý tính đến ngày 28/12/2026. Bản sửa đầu tiên được hợp nhất ngày 09/11 nhưng phải hoàn tác ngay trong ngày vì chứa một migration xung đột với lịch sử cơ sở dữ liệu dùng chung. Sáu lỗi được sửa lại trong đợt rà soát kế tiếp. Bốn lỗi còn lại bị bỏ sót cho đến khi nhóm đối chiếu trực tiếp với mã nguồn và hoàn tất sửa ngày 28/12.
 
 !bang loi | Mười lỗi tìm được khi kiểm thử với backend thật | 2.0 5.9 3.2 4.4
 Mã | Tình huống | Trước khi sửa | Ngày 28/12/2026
@@ -58,13 +50,11 @@ DEF-009 | Tài khoản đã bị khóa đăng nhập lại | Không báo đúng 
 DEF-010 | Mở phiên trò chuyện AI của người khác | Lỗi 500 | Đã sửa, trả 404
 !het
 
-Bốn lỗi bị bỏ sót là DEF-002, DEF-004, DEF-007 và DEF-010. Ba lỗi sau có cùng một dạng: yêu cầu không hợp lệ vẫn bị từ chối và không làm lộ dữ liệu, nhưng máy chủ trả mã 500 như thể có sự cố nội bộ. Người dùng ít gặp chúng vì giao diện không gửi những yêu cầu như vậy. Tuy nhiên, nhật ký bị lẫn nhiều báo động giả nên khó nhận ra sự cố thật. Riêng DEF-002 trước đó mới được sửa một nửa. Người ngoài dự án đã bị từ chối, nhưng thành viên thường vẫn xem được bảng gợi ý, dù thiết kế chỉ dành chức năng này cho người quản lý.
-
-Để kiểm chứng, nhóm gửi cùng 16 yêu cầu tới phiên bản trước và phiên bản sau khi sửa. Các yêu cầu này gồm bốn lỗi trên và những yêu cầu sai có cùng dạng. Phiên bản trước trả đúng mã ở 3 yêu cầu, còn phiên bản sau trả đúng cả 16.
+Bốn lỗi sót lại gồm DEF-002, DEF-004, DEF-007 và DEF-010. Ba trường hợp sau có chung một dạng: yêu cầu không hợp lệ vẫn bị từ chối và không làm lộ dữ liệu, nhưng máy chủ trả mã 500 như thể có sự cố nội bộ. Người dùng khó gặp chúng qua giao diện chuẩn, song các báo động giả này làm nhiễu nhật ký vận hành và che khuất lỗi thật. Riêng DEF-002 trước đó mới sửa được một nửa: người ngoài dự án đã bị chặn nhưng thành viên thông thường vẫn xem được bảng gợi ý vốn chỉ dành cho quản lý dự án. Khi gửi cùng 16 yêu cầu kiểm chứng (gồm bốn lỗi này và các yêu cầu sai tương tự), phiên bản trước trả đúng mã ở 3/16 trường hợp, còn phiên bản sau đạt cả 16/16.
 
 ## Kết quả tái cấu trúc module AI
 
-Mục này kiểm tra mục tiêu MT1 bằng cách so sánh mã nguồn trước và sau khi tách. Mốc trước là phiên bản ngày 28/07/2026, khi nhóm chưa bắt đầu Đồ án 2.
+Để kiểm tra mục tiêu MT1, {bang:tach} đối chiếu cấu trúc mã nguồn giữa mốc trước Đồ án 2 (28/07/2026) và phiên bản sau tái cấu trúc (22/12/2026).
 
 !bang tach | Mã nguồn trước và sau khi tái cấu trúc | 6.3 4.0 5.2
 Nội dung | Ngày 28/07/2026 | Ngày 22/12/2026
@@ -76,34 +66,30 @@ Trang trò chuyện AI trên frontend | 3.352 dòng | 489 dòng, tách thành 16
 Số tệp kiểm thử backend | 3 | 180
 !het
 
-Tổng số dòng không giảm, vì phần xử lý được chuyển sang nơi khác chứ không bị xóa. Lợi ích thật nằm ở chỗ từng phần nhỏ kiểm thử được riêng. Trước đây, muốn kiểm tra cách chọn mô hình dự phòng thì phải dựng cả luồng hội thoại. Hiện nay, ca kiểm thử chỉ cần gọi `CandidateChainBuilder`. Cũng nhờ vậy, lỗi tin nhắn trống ở Chương 4 được tái hiện bằng kiểm thử tự động trước khi sửa.
-
-Việc tách chưa hoàn tất. Lớp `SmartRoutingService` còn 942 dòng, và ở frontend, thành phần phòng họp `LiveMeetingRoom.tsx` dài 2.254 dòng. Đây là hai nơi cần được tách tiếp.
+Tổng số dòng mã không giảm do phần xử lý được phân bổ lại thay vì cắt bỏ. Giá trị thực chất nằm ở chỗ từng thành phần nhỏ nay có thể kiểm thử độc lập. Trước đây, muốn kiểm tra cách chọn mô hình dự phòng thì phải dựng cả luồng hội thoại phức tạp. Hiện tại, ca kiểm thử chỉ cần gọi trực tiếp `CandidateChainBuilder`. Cũng nhờ tính mô-đun này, nhóm tái hiện được lỗi tin nhắn trống ở Chương 4 bằng kiểm thử tự động trước khi sửa. Dù vậy, việc tách lớp vẫn còn dư địa: `SmartRoutingService` dài 942 dòng và thành phần phòng họp `LiveMeetingRoom.tsx` phía frontend dài 2.254 dòng cần được tách tiếp ở giai đoạn sau.
 
 ## Đánh giá phân hệ RAG
 
-Đề cương đặt mục tiêu trợ lý trả lời đúng ít nhất 80% câu hỏi về tài liệu của dự án. Mục này cho biết tài liệu được nạp nhanh đến đâu, trợ lý trả lời đúng bao nhiêu phần trăm, và vì sao có câu trả lời sai.
+Theo đề cương và mục tiêu MT2, trợ lý AI phải đạt độ chính xác tối thiểu 80% khi trả lời câu hỏi về tài liệu dự án. Mục này báo cáo thời gian nạp tài liệu, độ chính xác qua ba lần đo, nguyên nhân các câu trả lời sai và phép kiểm tra chéo trên dữ liệu độc lập.
 
 ### Thời gian nạp tài liệu
 
-Nhóm lấy số liệu từ hệ thống đang triển khai, tính từ lúc tải tệp lên đến lúc tài liệu sẵn sàng. Trong tháng 12/2026, ba tài liệu có 18, 19 và 31 đoạn cần từ 9,0 đến 9,9 giây. Tài liệu lớn nhất là một tệp Word hơn 11 MB, được chia thành 543 đoạn. Tài liệu này cần khoảng 19,5 giờ và phải nhận xử lý lại 19 lần. Nhiều khả năng nguyên nhân là hạn ngạch ngày của gói miễn phí đã hết, vì nhóm thử nghiệm nhiều tài liệu trong cùng ngày. Nhờ các đoạn đã có vector được giữ lại giữa các lần, tài liệu cuối cùng vẫn hoàn tất.
+Số liệu lấy từ hệ thống triển khai tháng 12/2026, tính từ lúc tải tệp lên tới lúc sẵn sàng truy vấn. Ba tài liệu nhỏ gồm 18, 19 và 31 đoạn cần từ 9,0 đến 9,9 giây để hoàn tất. Tài liệu lớn nhất là một tệp Word hơn 11 MB, chia thành 543 đoạn, cần khoảng 19,5 giờ và phải nhận xử lý lại 19 lần. Nguyên nhân khả dĩ nhất là hạn ngạch ngày của gói miễn phí bị cạn khi nhóm thử nghiệm nhiều tài liệu trong cùng ngày. Nhờ các vector đã sinh được bảo toàn trong bảng tạm giữa các lượt, tài liệu cuối cùng vẫn hoàn tất nguyên vẹn.
 
 ### Cách đo độ chính xác
 
-Muốn biết một câu trả lời đúng hay sai thì phải biết trước đáp án. Vì vậy, phép đo dùng mười tài liệu giả định về dự án phần mềm “Thư viện Sao Mai”, gồm đặc tả, thiết kế, quy trình làm việc, biên bản họp, kế hoạch kiểm thử, sổ rủi ro và một số tài liệu khác. Các tài liệu có đủ ba định dạng Word, PDF và Markdown. Nội dung hoàn toàn mới nên mô hình không thể nhớ sẵn đáp án, và không có tài liệu thật nào bị gửi cho nhà cung cấp AI.
+Muốn đánh giá khách quan cần có bộ đáp án chuẩn nhưng không được gửi tài liệu nội bộ ra dịch vụ bên ngoài. Vì vậy, nhóm sử dụng mười tài liệu giả định về dự án phần mềm “Thư viện Sao Mai” gồm đặc tả, thiết kế, quy trình làm việc, biên bản họp, kế hoạch kiểm thử và sổ rủi ro. Các tệp có đủ ba định dạng Word, PDF và Markdown. Vì toàn bộ nội dung đều được xây dựng mới, mô hình ngôn ngữ không thể nhớ sẵn đáp án từ dữ liệu huấn luyện.
 
-Bộ câu hỏi có 60 câu, mỗi câu ghi sẵn đáp án và tài liệu nguồn:
+Bộ câu hỏi gồm 60 câu có sẵn đáp án chuẩn và dẫn nguồn tài liệu:
 
-- **48 câu có đáp án trong tài liệu.** Có câu chỉ hỏi một ý, có câu dùng cách nói khác hẳn tài liệu, có câu phải ghép thông tin từ nhiều đoạn, và có câu hỏi về một quy định đã thay đổi theo thời gian.
-- **12 câu không có đáp án trong tài liệu.** Nhóm câu này kiểm tra xem trợ lý có nói rõ là không tìm thấy, hay tự bịa ra câu trả lời.
+- **48 câu có đáp án trong tài liệu:** trải rộng từ hỏi đơn ý, câu diễn đạt hoàn toàn khác văn bản gốc, câu phải tổng hợp nhiều đoạn đến câu hỏi về quy định đã cập nhật theo thời gian.
+- **12 câu không có đáp án trong tài liệu:** đánh giá xem trợ lý có nêu rõ thiếu căn cứ hay tự tạo thông tin không có thật (ảo giác – hallucination).
 
-Trong đó, 20 câu được dùng để điều chỉnh hệ thống, còn 40 câu chỉ dùng để đánh giá. Tài liệu và câu hỏi được chốt trước lần đo đầu tiên. Mã băm của chúng được lưu lại, nhờ vậy ai cũng kiểm tra được rằng không câu nào bị sửa sau khi có kết quả.
-
-Backend chạy trên máy cá nhân và gọi mô hình thật của Groq và Google. Mỗi câu được hỏi trong một phiên trò chuyện mới, qua đúng API mà giao diện dùng. Mọi câu trả lời đều được đọc và so với đáp án. Câu trả lời chỉ được tính là đúng khi đủ ý và không kèm chi tiết sai.
+Trong đó, 20 câu được dùng để điều chỉnh hệ thống, còn 40 câu chỉ dành riêng cho đánh giá. Toàn bộ tài liệu và câu hỏi được chốt cùng mã băm trước lần đo đầu tiên nhằm ngăn việc sửa dữ liệu sau khi biết kết quả. Khi đo, backend chạy cục bộ và gọi mô hình thật của Groq và Google. Mỗi câu hỏi mở một phiên trò chuyện mới qua đúng API giao diện sử dụng. Một câu trả lời chỉ được tính đúng khi đủ ý và không kèm chi tiết sai lệch.
 
 ### Độ chính xác đo được
 
-Phép đo được thực hiện ba lần. Lần 1 dùng phiên bản đang triển khai vào ngày 28/12/2026. Lần 1 cho thấy hai lỗi của hệ thống, nên nhóm sửa từng lỗi rồi đo lại: lần 2 sau khi sửa lỗi về khóa Groq, lần 3 sau khi sửa thêm lỗi về cách tạo vector. Phần tiếp theo giải thích hai lỗi này.
+Phép đo tiến hành qua ba lần liên tiếp. Lần 1 chạy trên phiên bản triển khai ngày 28/12/2026. Kết quả lần 1 làm lộ hai lỗi hệ thống nên nhóm sửa dần rồi đo lại: lần 2 sau khi sửa lỗi thời gian tạm loại khóa Groq, và lần 3 sau khi sửa thêm cách tạo vector ({bang:rag-kq}).
 
 !bang rag-kq | Số câu trả lời đúng của trợ lý trong ba lần đo | 4.7 1.7 3.0 3.0 3.1
 Nhóm câu hỏi | Số câu | Lần 1 | Lần 2 | Lần 3
@@ -113,19 +99,13 @@ Tất cả | 60 | 55 (91,7%) | 54 (90,0%) | 57 (95,0%)
 Riêng phần đánh giá | 40 | 36 (90,0%) | 35 (87,5%) | 37 (92,5%)
 !het
 
-Cả ba lần đo trong {bang:rag-kq} đều vượt mức 80%. Con số quan trọng nhất là của lần 1, vì khi đó chưa có gì được điều chỉnh theo bộ câu hỏi. Do chỉ có 60 câu, tỉ lệ thật có thể lệch so với tỉ lệ đo được. Với độ tin cậy 95%, tỉ lệ của lần 1 nằm trong khoảng từ 81,9% đến 96,4%. Cận dưới vẫn cao hơn 80%, nên nhóm kết luận mục tiêu đã đạt trên bộ câu hỏi này.
+Cả ba lần đo trong {bang:rag-kq} đều vượt mốc 80%. Con số quan trọng nhất là lần 1 (91,7%), vì tại thời điểm đó chưa có bất kỳ chỉnh sửa nào dựa theo bộ câu hỏi. Do cỡ mẫu chỉ gồm 60 câu, tỉ lệ thực tế có thể dao động. Với độ tin cậy 95%, tỉ lệ của lần 1 nằm trong khoảng 81,9% đến 96,4%. Cận dưới vẫn cao hơn 80%, nên mục tiêu MT2 được kết luận đạt trên bộ câu hỏi này.
 
 ### Vì sao trợ lý trả lời sai
 
-Ba trong năm câu sai ở lần 1 có chung một nguyên nhân: đoạn văn bản chứa đáp án không nằm trong các đoạn được đưa cho mô hình. Câu hỏi sau đây là một ví dụ.
+Ba trong năm câu sai ở lần 1 có chung nguyên nhân: đoạn chứa đáp án không lọt vào tập ngữ cảnh đưa cho mô hình. Trường hợp điển hình là câu hỏi về số sách tối đa mà thẻ phổ thông được mượn. Đặc tả ban đầu ghi 5 cuốn, song biên bản họp ngày 19/10 đã quyết định tăng lên 7 cuốn. Ở cả lần 1 và lần 2, trợ lý đều trả lời 5 cuốn vì đoạn trích từ biên bản họp chỉ đứng hạng 11 khi tìm kiếm nên mô hình không đọc được nó. Nguyên nhân gốc nằm ở cách tạo vector: Google khuyến nghị mã hóa thông tin loại nhiệm vụ ngay trong văn bản gửi tới `gemini-embedding-2` (tiêu đề trước đoạn tài liệu và mô tả nhiệm vụ trước câu hỏi) [@gemini-emb]. Do TaskPilot chỉ gửi văn bản thô, vector không phản ánh được ngữ cảnh rằng đoạn này thuộc biên bản họp.
 
-**Kịch bản.** An hỏi: “Hiện tại thẻ phổ thông được mượn tối đa mấy cuốn?”. Đặc tả ban đầu ghi 5 cuốn, nhưng cuộc họp ngày 19/10 đã quyết định tăng lên 7 cuốn.
-
-**Đúng ra.** Trợ lý phải trả lời 7 cuốn, vì biên bản họp ghi rõ quyết định này thay cho con số trong đặc tả.
-
-**Thực tế.** Ở lần 1 và lần 2, trợ lý trả lời 5 cuốn. Khi tìm kiếm, đoạn trong biên bản họp chỉ đứng thứ 11, nên mô hình không hề đọc được nó. Nguyên nhân là cách tạo vector. Google khuyến nghị viết nhiệm vụ ngay trong văn bản khi dùng `gemini-embedding-2`: đoạn tài liệu cần có tiêu đề ở trước, còn câu hỏi cần có phần mô tả nhiệm vụ ở trước [@gemini-emb]. TaskPilot chỉ gửi văn bản thô, nên vector của đoạn này không mang thông tin nó thuộc biên bản họp.
-
-**Cách sửa.** Nhóm thử nhiều cách viết trên phần câu hỏi điều chỉnh, chọn cách tốt nhất, rồi kiểm tra lại trên phần đánh giá. {bang:rag-tim} so sánh kết quả khi tìm bằng nguyên văn câu hỏi. Sau khi sửa, câu nào có đáp án cũng tìm được đoạn chứa đáp án.
+Nhóm thử nghiệm các cách viết tiền tố trên phần điều chỉnh, chọn định dạng tốt nhất rồi kiểm chứng lại trên phần đánh giá. {bang:rag-tim} cho thấy hiệu quả cải thiện rõ rệt khi tìm bằng nguyên văn câu hỏi: toàn bộ 48 câu có đáp án đều truy xuất được đoạn chứa đáp án.
 
 !bang rag-tim | Vị trí của đoạn chứa đáp án khi tìm kiếm, tính trên 48 câu | 7.5 3.6 4.4
 Tài liệu được nạp bằng | Đứng đầu | Nằm trong sáu đoạn được chọn
@@ -134,29 +114,21 @@ Một nửa cách cũ, một nửa cách mới | 29 câu | 45 câu
 Cách mới, có tiêu đề và nhiệm vụ | 40 câu | 48 câu
 !het
 
-Dòng giữa của bảng là lưu ý khi triển khai. Nếu một dự án có cả tài liệu cũ lẫn tài liệu mới, việc tìm kiếm không tốt lên. Vì vậy, người quản lý cần cho hệ thống tạo lại vector của các tài liệu đã nạp từ trước.
+Dòng giữa của bảng nêu lên một lưu ý quan trọng khi triển khai: nếu dự án trộn lẫn cả tài liệu nhúng theo cách cũ lẫn cách mới, chất lượng tìm kiếm không cải thiện (thậm chí giảm từ 31 xuống 29 câu đứng đầu). Vì vậy, quản lý dự án cần chạy tạo lại vector cho toàn bộ tài liệu đã tải lên trước đó. Ở lần 3, đoạn biên bản họp đã được tìm thấy và trợ lý trả lời đúng là 7 cuốn. Tuy nhiên, khi câu hỏi gộp cả ba loại thẻ, trợ lý có nhắc tới quyết định tăng lên 7 cuốn nhưng vẫn kết luận 5 cuốn do bản đặc tả gốc chưa cập nhật. Như vậy, bản sửa giải quyết tốt khâu truy hồi, còn việc phân xử giữa hai nguồn mâu thuẫn vẫn phụ thuộc vào khả năng suy luận của mô hình.
 
-**Đã kiểm chứng.** Ở lần 3, đoạn trong biên bản họp được tìm thấy và trợ lý trả lời đúng là 7 cuốn. Tuy nhiên, khi An hỏi gộp cả ba loại thẻ, trợ lý có nhắc tới quyết định tăng lên 7 cuốn nhưng vẫn kết luận là 5, vì đặc tả chưa được sửa theo. Như vậy, cách sửa này giúp tìm đúng đoạn, còn việc chọn giữa hai con số mâu thuẫn vẫn phụ thuộc vào mô hình.
-
-Lần 3 còn làm lộ một lỗi khác, qua câu hỏi sau.
-
-**Kịch bản.** An hỏi: “Lỗi phiếu mượn bị trùng sau khi có mạng trở lại đã sửa xong chưa, khi nào?”. Sổ rủi ro ghi rằng Long đã sửa ngày 19/11 và Bảo kiểm tra lại ngày 20/11.
-
-**Đúng ra.** Trợ lý phải nhận được đoạn này, vì nó đứng thứ sáu khi tìm kiếm và hệ thống được thiết kế để đưa sáu đoạn cho mô hình.
-
-**Thực tế.** Trợ lý chỉ xin năm đoạn, nên trả lời rằng lỗi mới được giao cho Long. Nguyên nhân là phần mô tả của hàm tìm kiếm ghi số mặc định là 5, còn mã nguồn dùng 6. Mô hình chỉ đọc được phần mô tả, và làm theo con số đó ở cả 60 câu của lần 3.
-
-**Đã kiểm chứng.** Nhóm cho hai nơi dùng chung một hằng số, rồi hỏi lại câu này ba lần. Cả ba lần trợ lý đều xin sáu đoạn, nhưng chỉ trả lời đúng hai lần. Ở lần còn lại, trợ lý tự viết truy vấn khác đi vài chữ, và đoạn cần tìm lại rơi khỏi nhóm sáu đoạn. Như vậy, kết quả vẫn phụ thuộc vào cách mô hình đặt truy vấn. Nhóm không đo lại cả 60 câu sau lần sửa này.
+Lần 3 tiếp tục làm lộ một lỗi cấu hình khác qua câu hỏi về tình trạng sửa lỗi trùng phiếu mượn sau khi có mạng trở lại. Sổ rủi ro ghi nhận Long đã sửa ngày 19/11 và Bảo kiểm tra lại ngày 20/11. Dù đoạn văn này đứng đúng thứ sáu khi tìm kiếm (khớp thiết kế đưa sáu đoạn cho mô hình), trợ lý lại trả lời rằng lỗi mới được giao cho Long. Kiểm tra nhật ký cho thấy phần mô tả hàm tìm kiếm gửi tới mô hình ghi giá trị mặc định là 5 thay vì 6 trong mã nguồn. Mô hình tuân theo con số 5 ở toàn bộ 60 câu của lần 3. Sau khi đồng bộ hai nơi về chung một hằng số và hỏi lại câu này ba lần, trợ lý đều xin đúng sáu đoạn nhưng chỉ trả lời đúng hai lần. Ở lần sai duy nhất, mô hình tự diễn đạt lại câu truy vấn khác đi vài chữ khiến đoạn cần tìm rơi khỏi top 6. Nhóm chưa đo lại toàn bộ 60 câu sau bản sửa này.
 
 ### Hai điều khác mà phép đo cho thấy
 
-**Khóa Groq bị loại lâu hơn cần thiết.** Ở lần 1, từ câu 10 đến câu 38, trợ lý phải chuyển từ Groq sang Gemini. Groq giới hạn số token mỗi phút, và mỗi khi từ chối đều cho biết cần chờ bao lâu, thường chỉ vài giây. Backend bỏ qua thông tin này và cho khóa nghỉ 10 phút, nên cả tám khóa lần lượt bị loại. Nhóm sửa để backend chờ đúng thời gian mà Groq yêu cầu. Nhờ vậy, ở lần 2, mô hình `gpt-oss-120b` trả lời được cả 60 câu, và một nửa số câu xong trong 2,1 giây.
+Bên cạnh các lỗi truy hồi trực tiếp, dữ liệu đo còn cho thấy hai hiện tượng vận hành quan trọng:
 
-**Ngưỡng 0,40 không lọc được đoạn lạc đề.** Trong mọi lần tìm kiếm, đoạn kém liên quan nhất vẫn có độ tương đồng từ 0,47 trở lên. Với 12 câu không có đáp án, đoạn đứng đầu đạt từ 0,59 đến 0,70, chồng lên khoảng 0,58 đến 0,83 của các câu có đáp án. Sau khi sửa cách tạo vector, hai khoảng này vẫn chồng lên nhau. Do đó, không có ngưỡng nào tách được hai nhóm, và việc từ chối đúng lúc phụ thuộc vào mô hình ngôn ngữ. Mô hình làm đúng 11 trong 12 câu ở lần 1. Câu sai hỏi về cuộc khảo sát lần hai: tài liệu ghi rằng khảo sát này chưa được thực hiện, nhưng trợ lý lại lấy số liệu của lần thứ nhất để trả lời.
+**Khóa Groq bị tạm loại quá lâu.** Ở lần 1 (từ câu 10 đến câu 38), hệ thống phải chuyển dự phòng từ Groq sang Gemini. Khi chạm giới hạn token mỗi phút, Groq luôn trả kèm thời gian cần chờ (thường chỉ vài giây). Backend cũ bỏ qua thông tin này và tạm loại khóa khỏi danh sách khả dụng trong 10 phút, khiến cả tám khóa lần lượt bị vô hiệu. Sau khi sửa để chờ đúng thời gian yêu cầu ở lần 2, mô hình chính `gpt-oss-120b` trả lời trọn vẹn cả 60 câu với trung vị thời gian phản hồi là 2,1 giây.
+
+**Ngưỡng tương đồng 0,40 không lọc được đoạn lạc đề.** Trong mọi lượt truy xuất, đoạn kém liên quan nhất vẫn có điểm tương đồng từ 0,47 trở lên. Ở 12 câu không có đáp án, đoạn đứng đầu nằm trong khoảng 0,59 đến 0,70, chồng lấn lên dải 0,58 đến 0,83 của nhóm câu có đáp án. Sau khi sửa cách tạo vector, hai khoảng điểm vẫn chồng lên nhau. Vì vậy, không tồn tại ngưỡng cố định nào tách được hai nhóm, và việc từ chối đúng lúc phụ thuộc hoàn toàn vào mô hình ngôn ngữ. Mô hình xử lý đúng 11/12 câu ở lần 1; câu sai hỏi về cuộc khảo sát lần hai (tài liệu ghi chưa thực hiện) nhưng trợ lý lại lấy số liệu của lần thứ nhất.
 
 ### Kiểm tra thêm bằng câu hỏi do người khác viết
 
-Bộ 60 câu do Claude soạn, nên có thể vô tình dễ với trợ lý. Để kiểm tra điều này, nhóm dùng thêm 40 câu từ UIT-ViQuAD 2.0, một bộ dữ liệu đọc hiểu tiếng Việt do con người viết [@viquad]. Các câu được rút ngẫu nhiên từ 11 bài Wikipedia và đặt cho phiên bản của lần 3. Trong đó có 10 câu mà người viết cố ý đổi một chi tiết, khiến bài viết không còn đáp án.
+Vì bộ 60 câu do Claude soạn nên có thể vô tình thuận lợi cho trợ lý, nhóm kiểm chứng thêm bằng 40 câu rút ngẫu nhiên từ 11 bài Wikipedia trong UIT-ViQuAD 2.0 – bộ dữ liệu đọc hiểu tiếng Việt do con người viết [@viquad]. Phép thử chạy trên phiên bản lần 3, gồm 30 câu có đáp án và 10 câu bị cố ý đổi một chi tiết để bài viết không còn lời giải ({bang:viquad}).
 
 !bang viquad | Kết quả trên 40 câu của UIT-ViQuAD 2.0 | 8.7 2.6 4.2
 Nhóm câu hỏi | Số câu | Trả lời đúng
@@ -165,47 +137,39 @@ Bị đổi chi tiết nên không có đáp án | 10 | 4 (40,0%)
 Tất cả | 40 | 29 (72,5%)
 !het
 
-Theo {bang:viquad}, trợ lý đúng 83,3% ở nhóm câu có đáp án, trong khi cùng phiên bản này đạt 93,8% trên bộ tự soạn. Điểm yếu rõ nhất nằm ở nhóm thứ hai. Chẳng hạn, có câu hỏi người tị nạn ở Uganda tham gia đông đảo vào ngành kinh tế nào. Bài viết chỉ nói nông nghiệp thu hút 80% lao động của cả nước, không nhắc tới việc làm của người tị nạn, nhưng trợ lý vẫn trả lời là nông nghiệp. Trong sáu câu sai của nhóm này, ba câu là do trợ lý suy diễn như vậy. Ở ba câu còn lại, trợ lý nêu thông tin đúng trong bài nhưng không báo rằng câu hỏi đã sai.
-
-Như vậy, trợ lý tìm thông tin khá tốt nhưng dễ tin vào giả định sai trong câu hỏi. Khi câu trả lời quan trọng, người dùng nên mở tài liệu được trích dẫn để kiểm tra lại. Phép thử này nhỏ, và mô hình có thể đã biết sẵn một phần nội dung Wikipedia, nên các con số chỉ có giá trị tham khảo.
+Theo {bang:viquad}, trợ lý đạt 83,3% trên nhóm có đáp án (so với 93,8% của cùng phiên bản trên bộ tự soạn). Điểm yếu rõ nhất nằm ở nhóm mang giả định sai khi chỉ đúng 4/10 câu (40,0%). Ví dụ, có câu hỏi người tị nạn ở Uganda tham gia đông đảo vào ngành kinh tế nào, trong khi bài viết chỉ nêu nông nghiệp chiếm 80% lao động cả nước chứ không đề cập việc làm của người tị nạn. Dù vậy, trợ lý vẫn suy diễn là nông nghiệp. Trong sáu câu sai của nhóm này, ba câu xuất phát từ suy diễn tương tự và ba câu nêu dữ kiện đúng nhưng không bác bỏ giả định sai. Điều đó cho thấy trợ lý tìm thông tin khá tốt song dễ tin vào giả định sai; với các câu trả lời quan trọng, người dùng nên mở tài liệu gốc kiểm tra lại. Do cỡ mẫu nhỏ và mô hình có thể biết sẵn một phần nội dung Wikipedia, các con số trên chỉ mang tính tham khảo.
 
 ### Giới hạn của phép đo
 
-Bộ tài liệu chỉ có 38 đoạn và được viết gọn gàng. Một dự án lâu năm có thể có hàng nghìn đoạn lặp lại hoặc mâu thuẫn nhau, nên tỉ lệ đúng có thể thấp hơn. Ngoài ra, tài liệu, câu hỏi và đáp án của bộ 60 câu đều do Claude soạn theo yêu cầu của nhóm, và Claude cũng là bên chấm câu trả lời của cả hai bộ theo tiêu chí ở trên. Toàn bộ câu trả lời và lý do chấm được lưu lại, nhưng nhóm chưa chấm lại một cách độc lập.
+Bộ tài liệu thử nghiệm chỉ gồm 38 đoạn ngắn gọn và sạch sẽ. Một dự án vận hành lâu năm có thể chứa hàng nghìn đoạn lặp lại hoặc mâu thuẫn nhau nên tỉ lệ đúng thực tế có thể thấp hơn. Ngoài ra, tài liệu giả định, câu hỏi, đáp án của bộ 60 câu lẫn nhãn chấm cả hai bộ đều do Claude thực hiện theo Phụ lục D. Toàn bộ câu trả lời và lý do chấm được lưu trữ công khai nhưng nhóm chưa chấm lại một cách độc lập.
 
 ## Đánh giá gợi ý thích ứng
 
-Mục này đánh giá phần học trọng số bằng hai cách. Cách thứ nhất là minh họa trên giao diện thật để kiểm tra quy trình. Cách thứ hai là mô phỏng nhiều người quản lý để biết thuật toán hoạt động ra sao khi quyết định của con người không hoàn hảo.
+Mục này đánh giá phân hệ học trọng số theo hai hướng bổ sung: minh họa quy trình đầu cuối trên giao diện thật để xác minh luồng kỹ thuật, và mô phỏng số lượng lớn người quản lý giả lập nhằm kiểm tra hành vi thống kê khi dữ liệu có nhiễu.
 
 ### Minh họa trên dữ liệu dựng sẵn
 
-Nhóm dùng công cụ tạo dữ liệu để dựng 25 công việc Java. Ở cả 25 công việc, người quản lý đều chọn người giỏi hơn nhưng bận hơn, giống ví dụ về Lan ở Chương 3. Hệ thống học từ 20 công việc đầu và kiểm định trên 5 công việc sau.
-
-{hinh:recommend} là bảng gợi ý cho cùng một công việc, trước và sau khi kích hoạt trọng số mới. Tên trong ảnh do công cụ đặt: “Minh Specialist” đóng vai người giỏi Java nhưng đang có 3 công việc, còn “An Generalist” đóng vai người biết ít Java hơn nhưng đang rảnh. Trước khi học, người đang rảnh đứng đầu. Thậm chí một thành viên không có kỹ năng Java cũng đứng thứ hai, vì trọng số gốc dành 65% cho tải công việc. Sau khi học, người giỏi Java lên đứng đầu, đúng với cách chọn của người quản lý.
+Nhóm dùng công cụ tạo dữ liệu để dựng 25 công việc Java mà người quản lý nhất quán chọn người giỏi hơn nhưng bận hơn (20 mẫu học đầu và 5 mẫu kiểm định sau). {hinh:recommend} đối chiếu bảng gợi ý cho cùng một công việc trước và sau khi kích hoạt trọng số mới. Ban đầu, do trọng số gốc dành 65% cho tải công việc, ứng viên rảnh “An Generalist” đứng đầu, thậm chí một thành viên không có kỹ năng Java cũng xếp thứ hai. Sau khi học và kích hoạt, “Minh Specialist” (thành thạo Java nhưng đang có 3 công việc) lên dẫn đầu đúng theo khuynh hướng của người quản lý.
 
 !hinh recommend | img/ch5_recommend.png | Bảng gợi ý trước và sau khi kích hoạt trọng số mới | 15.5
 
-Trọng số của kỹ năng, tải công việc và kết quả trước đây đổi từ 23/65/12% thành 57,2/30,8/12%, tức là *α* tăng từ 0,261 lên 0,650. Số lần đoán đúng người đứng đầu tăng từ 0/20 lên 20/20 trên mẫu học, và từ 0/5 lên 5/5 trên mẫu kiểm định.
-
-Kết quả này chỉ chứng minh quy trình chạy đúng từ đầu đến cuối. Cả 25 quyết định đều theo cùng một kiểu, nên tỉ lệ 100% là điều dễ hiểu. Chính hệ thống cũng gắn nhãn “mẫu nhỏ, chỉ để tham khảo” cho đề xuất này.
+Bộ trọng số (kỹ năng / tải công việc / kết quả trước đây) chuyển từ 23/65/12% sang 57,2/30,8/12%, tương ứng *α* tăng từ 0,261 lên 0,650. Số lần đoán đúng người đứng đầu tăng từ 0/20 lên 20/20 trên tập học và từ 0/5 lên 5/5 trên tập kiểm định. Kết quả tuyệt đối này chỉ chứng minh quy trình chạy thông suốt từ đầu đến cuối vì cả 25 quyết định đều đồng nhất không nhiễu; bản thân hệ thống cũng tự gắn nhãn “mẫu nhỏ, chỉ để tham khảo”.
 
 ### Cách mô phỏng
 
-Chương trình mô phỏng tạo ra nhiều người quản lý giả lập. Mỗi người có một bộ trọng số thật mà thuật toán không biết. Với mỗi công việc, chương trình sinh ngẫu nhiên năm ứng viên và để người quản lý chọn theo trọng số thật của mình. Riêng 20% số lần, họ chọn ngẫu nhiên, vì ngoài đời người quản lý có lúc quyết định theo lý do mà hệ thống không thấy. Phần chấm điểm, tìm kiếm và kiểm định gọi thẳng các lớp của TaskPilot, nên kết quả phản ánh đúng mã đang dùng.
+Chương trình mô phỏng sinh ngẫu nhiên nhiều người quản lý giả lập, mỗi người có một bộ trọng số thật mà thuật toán không biết trước. Với mỗi công việc gồm năm ứng viên ngẫu nhiên, người quản lý chọn theo trọng số thật ở 80% số lần và chọn ngẫu nhiên ở 20% còn lại để phản ánh những yếu tố ngoài hệ thống. Quá trình chấm điểm, tìm kiếm và kiểm định gọi trực tiếp các lớp mã nguồn của TaskPilot nên phản ánh chính xác hành vi sản phẩm. Bốn nhóm người quản lý được thiết lập gồm:
 
-Có bốn nhóm người quản lý:
-
-- **Giống trọng số gốc:** đang hài lòng với gợi ý hiện tại, nên không cần đổi trọng số.
-- **Hơi khác:** coi trọng kỹ năng hơn một chút, *α* thật nằm trong khoảng 0,35 đến 0,50.
-- **Rất khác:** coi trọng kỹ năng hơn hẳn, *α* thật nằm trong khoảng 0,55 đến 0,80.
-- **Coi trọng kết quả trước đây:** trọng số thật là 30/20/50%. Nhóm này được thêm vào để thử giới hạn của thiết kế, vì hệ thống đang giữ cố định trọng số thứ ba ở 12%.
+- **Giống trọng số gốc:** hài lòng với cấu hình hiện tại nên không cần thay đổi.
+- **Lệch nhẹ sang kỹ năng:** coi trọng kỹ năng hơn một chút (*α* thật ∈ [0,35; 0,50]).
+- **Ưu tiên mạnh kỹ năng:** đặt trọng tâm rõ rệt vào chuyên môn (*α* thật ∈ [0,55; 0,80]).
+- **Coi trọng kết quả trước đây:** trọng số thật là 30/20/50%, được đưa vào nhằm thử thách giới hạn của thiết kế hiện hành vốn giữ cố định trọng số thứ ba ở mức 12%.
 
 ### Bước kiểm định có đáng tin không?
 
-{bang:gate} cho biết tỉ lệ người quản lý nhận được một đề xuất đạt kiểm định. Mỗi ô tính trên 2.000 người quản lý, sai số không quá 2,2 điểm phần trăm ở độ tin cậy 95%.
+{bang:gate} báo cáo tỉ lệ người quản lý nhận được đề xuất vượt qua bước kiểm định trên mỗi nhóm kịch bản. Mỗi ô tính trên 2.000 người quản lý giả lập với sai số không quá 2,2 điểm phần trăm ở độ tin cậy 95%.
 
 !bang gate | Tỉ lệ có đề xuất đạt kiểm định trong mô phỏng | 5.0 3.8 3.3 3.4
-Mẫu học + mẫu kiểm định | Giống trọng số gốc | Hơi khác | Rất khác
+Mẫu học + mẫu kiểm định | Giống trọng số gốc | Lệch nhẹ sang kỹ năng | Ưu tiên mạnh kỹ năng
 20 + 5 (mức tối thiểu đang dùng) | 0,4% | 47,3% | 81,9%
 20 + 20 | 0,5% | 82,1% | 99,2%
 40 + 5 | 0,2% | 51,6% | 84,7%
@@ -213,69 +177,61 @@ Mẫu học + mẫu kiểm định | Giống trọng số gốc | Hơi khác | R
 100 + 20 | 0,1% | 91,5% | 99,5%
 !het
 
-Cột “Giống trọng số gốc” là trường hợp không nên thay đổi. Chưa đến 1% số người trong nhóm này nhận được đề xuất, nên bước kiểm định ngăn thay đổi sai rất tốt. Ở hai nhóm còn lại, gần như mọi đề xuất đã qua kiểm định đều giúp gợi ý chính xác hơn.
-
-Đổi lại, hệ thống khá thận trọng. Với mức tối thiểu 20 + 5, hơn một nửa số người “hơi khác” không được đổi trọng số dù đáng được đổi. Nguyên nhân chính là 5 mẫu kiểm định quá ít. Tăng mẫu kiểm định từ 5 lên 20 nâng tỉ lệ này từ 47,3% lên 82,1%, trong khi tăng gấp đôi mẫu học chỉ nâng lên 51,6%. Do đó, khi có thêm dữ liệu, hệ thống nên ưu tiên tăng phần kiểm định.
+Ở cột “Giống trọng số gốc” (trường hợp không nên thay đổi), chưa tới 1% người quản lý nhận đề xuất sai, chứng tỏ bước kiểm định chặn rất tốt thay đổi nhầm. Ở hai nhóm còn lại, gần như mọi đề xuất qua kiểm định đều nâng cao độ chính xác. Đổi lại, ngưỡng tối thiểu 20 + 5 khá thận trọng khi hơn một nửa nhóm lệch nhẹ sang kỹ năng chưa được cập nhật. Nguyên nhân chính là 5 mẫu kiểm định còn quá ít: tăng mẫu kiểm định từ 5 lên 20 đẩy tỉ lệ này từ 47,3% lên 82,1%, trong khi nhân đôi mẫu học chỉ nâng lên 51,6%. Vì vậy, khi có thêm dữ liệu, hệ thống nên ưu tiên mở rộng phần kiểm định.
 
 ### Tìm kiếm lưới so với Online Gradient Descent
 
-Đề cương dự kiến dùng OGD, còn sản phẩm dùng tìm kiếm lưới. Để kiểm tra lựa chọn này, nhóm so sánh tìm kiếm lưới với hai phiên bản OGD. Phiên bản thứ nhất học cả ba trọng số theo {ct:ogd}. Phiên bản thứ hai chỉ học *α* giống tìm kiếm lưới, với hàm mất mát softmax trên cả năm ứng viên. Mỗi phiên bản được thử với sáu tốc độ học từ 0,003 đến 1.
-
-{bang:so-sanh} ghi tỉ lệ đoán đúng người đứng đầu trên 400 công việc mới, tính trung bình trên 1.000 người quản lý. Cột OGD lấy phiên bản và tốc độ học tốt nhất cho từng hàng. Cách chọn này ưu ái OGD, vì trong thực tế không ai biết trước tốc độ nào tốt nhất. Cột cuối là một hướng mở rộng chưa có trong sản phẩm.
+Do sản phẩm sử dụng tìm kiếm lưới thay cho OGD như đề cương dự kiến, nhóm đối chiếu trực tiếp tìm kiếm lưới với hai phiên bản OGD: phiên bản thứ nhất học cả ba trọng số theo {ct:ogd}, phiên bản thứ hai chỉ học *α* với hàm mất mát softmax trên năm ứng viên. Mỗi phiên bản khảo sát sáu tốc độ học từ 0,003 đến 1. {bang:so-sanh} thống kê tỉ lệ đoán đúng người đứng đầu trên 400 công việc mới, lấy trung bình trên 1.000 người quản lý. Cột OGD chọn sẵn biến thể và tốc độ học tốt nhất ở từng hàng (cách chọn ưu ái OGD vì thực tế không biết trước tốc độ tối ưu). Cột cuối đánh giá phương án mở rộng lưới hai tham số chưa đưa vào sản phẩm.
 
 !bang so-sanh | Tỉ lệ đoán đúng người đứng đầu trên công việc mới trong mô phỏng | 4.7 1.7 2.1 2.2 2.4 2.4
 Nhóm người quản lý | Số mẫu học | Trọng số gốc | OGD tốt nhất | Lưới một tham số | Lưới hai tham số
 Giống trọng số gốc | 20 | 100% | 99,9% | 98,0% | 96,0%
-Hơi khác | 20 | 79,9% | 91,5% | 95,0% | 92,8%
-Rất khác | 20 | 55,8% | 89,9% | 95,1% | 92,4%
+Lệch nhẹ sang kỹ năng | 20 | 79,9% | 91,5% | 95,0% | 92,8%
+Ưu tiên mạnh kỹ năng | 20 | 55,8% | 89,9% | 95,1% | 92,4%
 Coi trọng kết quả trước đây | 20 | 55,6% | 83,4% | 70,4% | 92,6%
 Giống trọng số gốc | 100 | 100% | 99,9% | 99,8% | 99,3%
-Hơi khác | 100 | 80,0% | 95,4% | 98,0% | 97,6%
-Rất khác | 100 | 55,8% | 93,7% | 98,4% | 97,7%
+Lệch nhẹ sang kỹ năng | 100 | 80,0% | 95,4% | 98,0% | 97,6%
+Ưu tiên mạnh kỹ năng | 100 | 55,8% | 93,7% | 98,4% | 97,7%
 Coi trọng kết quả trước đây | 100 | 55,5% | 88,8% | 72,4% | 99,8%
 !het
 
-Từ bảng này và {hinh:ogd}, có ba lý do để dùng tìm kiếm lưới ở giai đoạn hiện tại:
+Từ {bang:so-sanh} và đồ thị tại {hinh:ogd}, có ba lý do rõ ràng để chọn tìm kiếm lưới trong giai đoạn hiện tại:
 
-1. **Chính xác hơn khi ít dữ liệu.** Với hai nhóm “hơi khác” và “rất khác”, 20 quyết định đủ để tìm kiếm lưới đoán đúng khoảng 95%, trong khi OGD đạt 91,5% và 89,9% dù đã được chọn sẵn tốc độ học tốt nhất.
-2. **Không phải chọn tốc độ học.** Tốc độ tốt nhất của OGD khác nhau giữa các nhóm, trải từ 0,003 đến 1. Chọn sai có thể làm kết quả giảm hơn 20 điểm phần trăm. Hệ thống không biết trước một người quản lý thuộc nhóm nào, nên không có căn cứ để chọn.
-3. **Lặp lại được.** Khi xáo trộn thứ tự của cùng 20 quyết định 30 lần, *α* mà OGD học được chênh nhau trung bình 0,08 giữa lần cao nhất và lần thấp nhất. Tìm kiếm lưới luôn cho đúng một kết quả, nên quản trị viên có thể chạy lại để kiểm tra một đề xuất cũ.
+1. **Chính xác hơn khi ít dữ liệu.** Với hai nhóm lệch nhẹ và ưu tiên mạnh kỹ năng ở mốc 20 quyết định, tìm kiếm lưới đạt xấp xỉ 95%, cao hơn OGD (91,5% và 89,9%) dù OGD đã được chọn sẵn tốc độ học tối ưu.
+2. **Không phải chọn tốc độ học.** Tốc độ tối ưu của OGD trải rộng từ 0,003 đến 1 tùy nhóm người quản lý. Chọn sai có thể làm độ chính xác sụt hơn 20 điểm phần trăm, trong khi thực tế không có căn cứ biết trước phong cách của từng người.
+3. **Lặp lại được kết quả.** Khi xáo trộn thứ tự của cùng 20 quyết định qua 30 lần thử, giá trị *α* do OGD học được lệch nhau trung bình 0,08 giữa cực đại và cực tiểu. Ngược lại, tìm kiếm lưới luôn cho cùng một đáp án để quản trị viên tái kiểm tra.
 
-Mô phỏng cũng chỉ ra điểm yếu của thiết kế hiện tại. Với người coi trọng kết quả trước đây, tìm kiếm lưới chỉ đạt khoảng 70%, thấp hơn OGD học ba trọng số. Nguyên nhân là trọng số thứ ba đang bị giữ cố định, nên tìm kiếm lưới không thể học được sở thích này dù có bao nhiêu dữ liệu.
+Mô phỏng cũng làm rõ điểm yếu của thiết kế một tham số: ở nhóm coi trọng kết quả trước đây, tìm kiếm lưới chỉ đạt khoảng 70%, kém hơn OGD học ba trọng số do trọng số thứ ba đang cố định ở 12%.
 
 !hinh ogd | diagrams/out/ch5_ogd.png | Tỉ lệ đoán đúng theo tốc độ học, mô phỏng với 20 quyết định | 15.5
 
-Nếu mở rộng thành lưới hai tham số với 232 bộ trọng số, kết quả của nhóm này tăng lên 92,6%. Đổi lại, ba nhóm kia giảm từ 2 đến 3 điểm khi chỉ có 20 quyết định. Nhóm chưa đưa lưới hai tham số vào sản phẩm, vì hiện nay phần lớn thành viên chưa có đủ công việc được nghiệm thu để thành phần thứ ba có ý nghĩa. Đây là bước mở rộng hợp lý khi hệ thống có thêm dữ liệu.
+Nếu mở rộng thành lưới hai tham số (232 bộ trọng số), kết quả nhóm này tăng lên 92,6% ở mốc 20 mẫu (và 99,8% ở mốc 100 mẫu), song ba nhóm còn lại giảm từ 2 đến 3 điểm khi mới có 20 quyết định. Vì phần lớn thành viên hiện chưa đủ lịch sử nghiệm thu để tiêu chí thứ ba phát huy tác dụng, nhóm giữ mô hình một tham số và coi lưới hai tham số là bước nâng cấp hợp lý khi dữ liệu dồi dào hơn.
 
 ### Kết luận rút ra được
 
-Mô phỏng cho thấy thuật toán tìm lại được sở thích của người quản lý khi sở thích đó có thể biểu diễn bằng công thức của hệ thống, và bước kiểm định ngăn được phần lớn thay đổi sai. Mô phỏng không chứng minh gợi ý sẽ tốt hơn trong dự án thật, vì người thật không quyết định theo một công thức cố định. Tính đến ngày 28/12/2026, hệ thống chưa có mẫu học hợp lệ nào từ người dùng thật.
-
-Ngoài ra, thuật toán học cách *đoán đúng lựa chọn của người quản lý*, chứ không học cách chọn người làm tốt nhất. Nếu Lan có thói quen thiên vị một thành viên, hệ thống có thể học theo thói quen đó. Đây là một lý do nữa để giữ bước phê duyệt của con người.
+Mô phỏng khẳng định thuật toán tìm lại được sở thích nằm trong phạm vi biểu diễn của công thức, và bước kiểm định chặn được phần lớn thay đổi sai. Tuy nhiên, mô phỏng không chứng minh gợi ý sẽ tốt hơn ngoài thực tế vì con người không quyết định theo một công thức cố định; đến ngày 28/12/2026, hệ thống chưa có mẫu học hợp lệ nào từ người dùng thật. Hơn nữa, thuật toán học cách *đoán đúng lựa chọn của quản lý* chứ không tối ưu năng suất làm việc. Nếu tồn tại thiên vị cá nhân, mô hình có nguy cơ học theo thiên vị đó – thêm một lý do bắt buộc giữ khâu phê duyệt của con người.
 
 ## Số liệu vận hành
 
-Mục này cho biết hệ thống chạy ra sao trên môi trường thật và đang chậm ở đâu. Số liệu được đọc từ cơ sở dữ liệu và Grafana Cloud vào ngày 28/12/2026. Phần lớn dữ liệu do nhóm tạo ra khi phát triển và kiểm thử, nên không phản ánh lượng người dùng thật.
+Phần này đánh giá hiệu năng thực tế và xác định điểm nghẽn hạ tầng dựa trên dữ liệu đọc từ cơ sở dữ liệu và Grafana Cloud ngày 28/12/2026. Phần lớn dữ liệu phát sinh trong quá trình phát triển nên chưa phản ánh lưu lượng thương mại thực tế.
 
 ### Mức sử dụng
 
-Hệ thống có 201 dự án, 186 công việc, 6.496 tin nhắn trong 593 phiên trò chuyện với AI, 118 cuộc họp, 42 tệp dự án với tổng dung lượng khoảng 145 MB, và 14 tài liệu được chia thành 786 đoạn có vector. Số người có mặt cùng lúc nhiều nhất trong một cuộc họp là hai người.
-
-Luồng ghi hình trên máy chủ đã chạy với dịch vụ thật. Năm bản ghi trong hai ngày 03 và 04/12/2026 dài từ 19 đến 71 giây, dung lượng từ 6,6 đến 26,1 MB.
+Hệ thống đang lưu 201 dự án, 186 công việc, 6.496 tin nhắn trong 593 phiên hội thoại với AI, 118 cuộc họp, 42 tệp dự án (khoảng 145 MB) và 14 tài liệu đã chia thành 786 đoạn có vector. Cuộc họp đông nhất từng ghi nhận có hai người tham gia. Luồng ghi hình phía máy chủ đã vận hành với dịch vụ thật: năm bản ghi trong hai ngày 03 và 04/12/2026 dài từ 19 đến 71 giây với dung lượng từ 6,6 đến 26,1 MB.
 
 ### Bảng theo dõi trên Grafana
 
-Nhóm dùng bảng theo dõi trong {hinh:grafana} từ ngày 23/11/2026. Bảng có 38 ô số liệu và biểu đồ về tình trạng dịch vụ, API, công việc nền, cơ sở dữ liệu, WebSocket, bộ nhớ, các lượt gọi AI, log và trace. Trong hình, độ trễ thấp ở phần lớn thời gian vì chỉ có các lượt kiểm tra tự động. Khi có người dùng thật, lúc khoảng 08 giờ 20 phút theo giờ UTC, độ trễ tăng lên khoảng 5 giây.
+{hinh:grafana} được vận hành từ ngày 23/11/2026 với 38 ô số liệu và biểu đồ theo dõi tình trạng dịch vụ, API, công việc nền, cơ sở dữ liệu, WebSocket, bộ nhớ, cuộc gọi AI, log và trace. Trên biểu đồ, độ trễ thấp phần lớn thời gian khi chỉ có các lượt kiểm tra tự động; vào lúc khoảng 08 giờ 20 phút UTC khi có người dùng thật, độ trễ tăng lên quanh mức 5 giây.
 
 ### Thời gian phản hồi của API
 
-Từ ngày 15 đến 28/12/2026, Grafana ghi lại 174 lượt gọi API, không tính các kết nối giữ lâu để nhận câu trả lời của AI hoặc thông báo. Trung bình mỗi lượt mất 2,3 giây, và chỉ có 3 lượt xong trong chưa đầy một giây. Riêng việc tải danh sách dự án mất khoảng 4 giây. Người dùng sẽ cảm nhận rõ sự chậm trễ này.
+Từ ngày 15 đến 28/12/2026, Grafana ghi nhận 174 lượt gọi API thông thường (loại trừ các kết nối giữ lâu nhận câu trả lời AI hoặc thông báo). Thời gian phản hồi trung bình là 2,3 giây và chỉ có 3 lượt xong dưới một giây; riêng API tải danh sách dự án mất khoảng 4 giây, gây độ trễ cảm nhận rõ rệt.
 
 !hinh grafana | img/ch5_grafana.png | Bảng theo dõi TaskPilot trên Grafana Cloud, chụp ngày 28/12/2026 | 14.6
 
-Để tìm nguyên nhân, nhóm so sánh cùng một truy vấn ở hai phía. Truy vấn tìm công việc nền đến hạn chỉ chạy 0,08 mili giây bên trong PostgreSQL, nhưng backend phải đợi trung bình 226 mili giây mới nhận được kết quả. Như vậy, gần như toàn bộ thời gian là đường truyền mạng. Theo tài liệu của Hugging Face, Space không thuộc gói Team hoặc Enterprise được đặt ở Mỹ [@hf-region], trong khi cơ sở dữ liệu Supabase của nhóm đặt ở Singapore.
+Để tìm nguyên nhân gốc, nhóm so sánh cùng một truy vấn tìm công việc nền ở hai phía. Bên trong PostgreSQL câu lệnh chỉ chạy 0,08 mili giây, nhưng phía backend phải đợi trung bình 226 mili giây mới nhận kết quả. Như vậy, gần như toàn bộ thời gian nằm ở đường truyền mạng xuyên châu lục: theo tài liệu của Hugging Face, Space miễn phí đặt ở Mỹ [@hf-region], còn cơ sở dữ liệu Supabase của nhóm đặt ở Singapore.
 
-Một yêu cầu API cần nhiều lượt đi về như vậy, nên độ trễ cộng dồn. Để kiểm tra kết luận này, nhóm chạy cùng một bản backend trên máy cá nhân với dữ liệu mẫu, trong hai trường hợp. Ở trường hợp đầu, cơ sở dữ liệu nằm ngay trên máy đó. Ở trường hợp sau, mỗi lượt đi về được làm chậm thêm 226 mili giây, đúng bằng độ trễ đo được trên bản triển khai. {bang:do-tre} cho thấy chỉ riêng khoảng cách này đã biến các API vài chục mili giây thành khoảng hai giây. Thời gian khởi động cũng tăng từ 25 lên 81 giây.
+Mỗi yêu cầu API thực hiện nhiều lượt khứ hồi nên độ trễ cộng dồn nhanh chóng. Thí nghiệm cục bộ so sánh cùng một bản backend trong hai điều kiện: cơ sở dữ liệu trên cùng máy và cơ sở dữ liệu chèn thêm 226 mili giây mỗi lượt. {bang:do-tre} xác nhận chỉ riêng khoảng cách mạng đã biến các API vài chục mili giây thành xấp xỉ 2 giây, đồng thời kéo thời gian khởi động ứng dụng từ 25 lên 81 giây.
 
 !bang do-tre | Thời gian phản hồi của bốn API theo độ trễ đến cơ sở dữ liệu | 6.6 4.3 4.6
 API | CSDL trên cùng máy | Thêm 226 ms mỗi lượt
@@ -285,7 +241,7 @@ Thông tin người dùng | 26 ms | 1.846 ms
 Số thông báo chưa đọc | 26 ms | 1.650 ms
 !het
 
-Phần lớn các lượt đi về đến từ bước kiểm tra tài khoản và phiên đăng nhập. Trong một yêu cầu kéo dài 2,32 giây trên bản triển khai, riêng bước này mất 1,45 giây. Backend đọc cơ sở dữ liệu ở mỗi yêu cầu để tài khoản bị khóa mất quyền ngay lập tức, nên không thể bỏ hẳn bước này. Tuy nhiên, tài khoản và phiên đăng nhập trước đây được đọc trong hai giao dịch riêng, mỗi giao dịch tốn hai lượt. Ngày 28/12/2026, nhóm gộp chúng thành một truy vấn, nhờ vậy mỗi yêu cầu bớt được ba lượt. {bang:do-tre-sau} so sánh hai phiên bản trong cùng điều kiện, đều thêm 226 mili giây mỗi lượt.
+Phân rã một yêu cầu dài 2,32 giây trên bản triển khai cho thấy riêng bước kiểm tra tài khoản và phiên đăng nhập đã mất 1,45 giây. Do phải khóa quyền ngay khi tài khoản bị khóa, nhóm không thể bỏ khâu kiểm tra này mà tối ưu số lượt hỏi đáp. Trước đây tài khoản và phiên đọc trong hai giao dịch riêng (mỗi giao dịch hai lượt); ngày 28/12/2026, nhóm gộp chúng thành một truy vấn duy nhất để cắt giảm ba lượt mỗi yêu cầu. {bang:do-tre-sau} so sánh hai phiên bản dưới cùng điều kiện trễ mạng 226 mili giây.
 
 !bang do-tre-sau | Bốn API trước và sau khi gộp bước kiểm tra đăng nhập | 5.5 2.3 2.3 2.7 2.7
 API | Số lượt, bản trước | Số lượt, bản sau | Thời gian, bản trước | Thời gian, bản sau
@@ -295,11 +251,11 @@ Thông tin người dùng | 8 | 5 | 2.003 ms | 1.191 ms
 Số thông báo chưa đọc | 7 | 4 | 1.957 ms | 1.114 ms
 !het
 
-Thời gian của bản trước không trùng với {bang:do-tre} vì hai lần đo dùng hai tài khoản có lượng dữ liệu khác nhau. Nhóm chưa đo lại trên bản triển khai, nơi có nhiều dữ liệu hơn và CPU yếu hơn máy thử. Phần chậm còn lại đến từ chính khoảng cách địa lý, nên cách khắc phục triệt để vẫn là đặt backend và cơ sở dữ liệu trong cùng một vùng.
+Số liệu bản trước không trùng khớp với {bang:do-tre} do hai lượt đo dùng hai tài khoản có lượng dữ liệu khác nhau, và nhóm chưa đo lại trên bản triển khai vốn có CPU yếu hơn. Phần độ trễ còn lại đến từ chính khoảng cách địa lý, do đó cách khắc phục triệt để vẫn là đặt backend và cơ sở dữ liệu trong cùng một vùng.
 
 ### Khả năng chịu tải của trò chuyện
 
-Mục này kiểm tra xem tin nhắn có đến đủ và đến nhanh khi nhiều người cùng ở trong một phòng trò chuyện. Nhóm viết một chương trình đóng vai 10, 50 và 100 thành viên của cùng một dự án, mỗi người giữ một kết nối WebSocket riêng. Một người gửi 20 tin, mỗi giây một tin. Chương trình ghi lại thời gian từ lúc gửi đến lúc từng người nhận được. Backend, cơ sở dữ liệu và chương trình thử cùng chạy trên một máy cá nhân.
+Phép thử tải WebSocket kiểm tra độ ổn định và độ trễ khi nhiều người ở cùng một phòng trò chuyện. Chương trình mô phỏng 10, 50 và 100 thành viên trong một dự án trên cùng máy cá nhân, mỗi người giữ một kết nối riêng; một người gửi 20 tin nhắn với tốc độ một tin mỗi giây ({bang:tai-ws}).
 
 !bang tai-ws | Thời gian nhận tin theo số người trong phòng trò chuyện | 2.6 4.2 2.9 2.9 2.9
 Số người | Số tin nhận được | Trung vị | 95% số tin | Lâu nhất
@@ -308,25 +264,21 @@ Số người | Số tin nhận được | Trung vị | 95% số tin | Lâu nh�
 100 | 2.000/2.000 | 412 ms | 888 ms | 1.310 ms
 !het
 
-{bang:tai-ws} cho thấy không có tin nào bị mất, và không kết nối nào bị ngắt. Tuy nhiên, thời gian nhận tăng gần như tỉ lệ với số người. Nguyên nhân nằm ở một lựa chọn bảo mật: trước khi chuyển tin đến mỗi người, backend kiểm tra lại quyền của người đó trong cơ sở dữ liệu, lần lượt từng người một. Nhờ bước này, một thành viên vừa bị xóa khỏi dự án sẽ không nhận thêm tin nhắn. Đổi lại, mỗi người nhận tốn thêm năm lượt đi về đến cơ sở dữ liệu.
-
-Khi cơ sở dữ liệu ở xa, chi phí này lộ rõ. Nhóm lặp lại phép thử với độ trễ 226 mili giây mỗi lượt giống bản triển khai, và gửi lần lượt ba tin. Người nhận cuối cùng thấy tin sau trung bình 5,4 giây nếu phòng có 2 người, 9,0 giây nếu có 5 người và 14,6 giây nếu có 10 người. Mỗi người thêm vào làm tin đến chậm thêm khoảng 1,2 giây.
-
-Nhóm giữ nguyên bước kiểm tra vì đây là lớp bảo vệ dữ liệu. Có hai cách khắc phục mà không giảm an toàn: đặt backend cùng vùng với cơ sở dữ liệu, hoặc kiểm tra quyền của tất cả người nhận bằng một truy vấn duy nhất.
+Toàn bộ tin nhắn đều tới đủ và không có kết nối nào bị ngắt. Tuy nhiên, thời gian nhận tăng gần như tuyến tính với số người do lựa chọn bảo mật: backend lần lượt tái xác thực quyền từng người nhận trong cơ sở dữ liệu (mỗi người năm lượt khứ hồi) trước khi chuyển tin. Khi lặp lại thí nghiệm với độ trễ 226 mili giây như bản triển khai (gửi ba tin liên tiếp), người nhận cuối thấy tin sau trung bình 5,4 giây ở phòng 2 người, 9,0 giây ở phòng 5 người và 14,6 giây ở phòng 10 người – chậm thêm khoảng 1,2 giây cho mỗi người gia nhập. Nhóm giữ nguyên bước kiểm tra để bảo vệ dữ liệu; hướng khắc phục đúng là gom phép kiểm tra quyền của toàn bộ người nhận vào một truy vấn duy nhất và đặt cơ sở dữ liệu cùng vùng với backend.
 
 ### Thời gian trả lời của trợ lý AI
 
-Từ ngày 01/11 đến 28/12/2026 có 38 lượt hỏi đáp ghi lại được thời gian hoàn tất. Một nửa số lượt xong trong 11,6 giây, và ba phần tư xong trong 22,5 giây. Tuy nhiên, 5 lượt chạm giới hạn 60 giây. Thời gian khá dài vì một câu hỏi có thể cần mô hình chạy tối đa bốn vòng, xen kẽ với các lần gọi hàm.
+Trong giai đoạn từ ngày 01/11 đến 28/12/2026, hệ thống ghi lại thời gian hoàn tất của 38 lượt hỏi đáp với Copilot. Một nửa số lượt xong trong 11,6 giây, ba phần tư xong trong 22,5 giây và có 5 lượt chạm ngưỡng giới hạn 60 giây. Thời gian phản hồi kéo dài vì một câu hỏi phức tạp có thể cần mô hình suy luận tới bốn vòng xen kẽ các lời gọi hàm công cụ.
 
 ### Tính sẵn sàng
 
-Trong 13 ngày gần nhất, Grafana nhận được tín hiệu của backend trong khoảng 64% thời gian. Hai lần ngừng lâu nhất kéo dài khoảng 60 và 44 giờ. Nguyên nhân nhiều khả năng là Hugging Face cho Space miễn phí ngủ sau 48 giờ không có người truy cập [@hf-sleep]. Khi có người truy cập trở lại, backend cần từ 92 đến 103 giây để khởi động. Do đó, nhóm cần mở hệ thống trước vài phút khi trình diễn, và cần một máy chủ không ngủ nếu muốn dùng lâu dài.
+Trong 13 ngày gần nhất, Grafana nhận tín hiệu của backend trong khoảng 64% thời gian, với hai đợt gián đoạn dài nhất khoảng 60 và 44 giờ. Nguyên nhân khả dĩ nhất là Hugging Face tự đưa Space miễn phí vào trạng thái ngủ sau 48 giờ không có người truy cập [@hf-sleep]. Khi có người dùng quay lại, backend cần 92 đến 103 giây để khởi động. Vì vậy, cần mở hệ thống trước vài phút khi trình diễn và chuyển sang máy chủ duy trì thường trực nếu vận hành lâu dài.
 
 ## Đối chiếu với mục tiêu và đề cương
 
 ### Mức độ hoàn thành mục tiêu
 
-{bang:ket-qua} đối chiếu kết quả với tám mục tiêu ở Chương 1. Mức “Đạt một phần” nghĩa là chức năng đã chạy nhưng còn một phần của mục tiêu chưa được chứng minh.
+{bang:ket-qua} đối chiếu kết quả thực tế với tám mục tiêu ở Chương 1. Mức “Đạt một phần” cho biết chức năng đã chạy đầy đủ về mặt kỹ thuật nhưng một phần yêu cầu chưa được kiểm chứng trên quy mô người dùng thực tế.
 
 !bang ket-qua | Mức độ hoàn thành các mục tiêu | 1.3 11.6 2.6
 Mã | Kết quả chính | Mức độ
@@ -340,11 +292,11 @@ MT7 | Có biểu đồ Burndown, Velocity và Workload. Burndown và Velocity đ
 MT8 | Chỉ số, log và trace của ứng dụng được gửi lên Grafana Cloud, có bảng theo dõi với 38 ô số liệu và biểu đồ | Đạt
 !het
 
-Nhóm cũng hoàn thành bốn chức năng mà đề cương xếp vào hướng phát triển: phụ đề trực tiếp, tóm tắt cuộc họp bằng AI, chia sẻ màn hình và lịch họp.
+Bên cạnh tám mục tiêu trên, nhóm đã hoàn thành bốn chức năng vốn được xếp vào hướng phát triển trong đề cương: phụ đề trực tiếp, tóm tắt cuộc họp bằng AI, chia sẻ màn hình và lịch họp tổng hợp.
 
 ### Thay đổi so với đề cương
 
-Trong quá trình thực hiện, nhóm thay đổi một số công nghệ so với dự kiến. {bang:thay-doi} ghi lại các thay đổi và lý do.
+Trong quá trình thực hiện, một số lựa chọn công nghệ được điều chỉnh so với dự kiến ban đầu nhằm thích ứng với ràng buộc hạ tầng và đơn giản hóa bảo trì ({bang:thay-doi}).
 
 !bang thay-doi | Những thay đổi so với đề cương | 4.3 4.6 6.6
 Đề cương | Sản phẩm | Lý do
@@ -360,10 +312,10 @@ Prometheus và Grafana trên một Space riêng | Prometheus Agent trong cùng c
 
 ## Giới hạn của việc đánh giá
 
-Người đọc cần lưu ý năm giới hạn sau khi sử dụng các kết quả trong chương này:
+Người đọc cần cân nhắc năm giới hạn sau khi sử dụng các kết quả trong chương này:
 
-- **Độ chính xác của RAG mới được đo trên một bộ tài liệu nhỏ.** Bộ này có 38 đoạn và do Claude soạn theo yêu cầu của nhóm. Với 40 câu hỏi do người khác viết, tỉ lệ đúng chỉ là 72,5%, vì trợ lý dễ tin vào giả định sai trong câu hỏi. Kết quả cần được kiểm tra lại trên tài liệu của một dự án thật.
-- **Tải mới được thử trên máy cá nhân.** Phép thử trò chuyện với 100 người chỉ kéo dài 20 giây và chưa chạy trên bản triển khai. Nhóm cũng chưa họp với 4 đến 6 người, và chưa cho nhiều người cùng xem lại một bản ghi. Vì vậy, báo cáo không đưa ra con số nào về độ trễ video.
-- **Trọng số thích ứng chưa có dữ liệu thật.** Kết quả hiện có đến từ dữ liệu dựng sẵn và mô phỏng.
-- **Kiểm thử tự động dùng mô hình AI giả lập.** Hành vi với mô hình thật mới được thử thủ công một số lần, nên câu trả lời thật có thể khác khi nhà cung cấp thay đổi mô hình.
-- **Kiểm thử trên trình duyệt chỉ chạy với Chromium.** Nhóm chưa kiểm tra tự động trên Firefox và Safari.
+- **Độ chính xác RAG mới đo trên bộ tài liệu nhỏ.** Bộ dữ liệu chỉ gồm 38 đoạn và do Claude soạn theo yêu cầu của nhóm. Trên 40 câu hỏi do con người viết (UIT-ViQuAD 2.0), tỉ lệ đúng chỉ đạt 72,5% do điểm yếu trước giả định sai, nên cần kiểm chứng lại trên tài liệu của một dự án thật.
+- **Thử tải mới chạy trên máy cá nhân.** Phép thử trò chuyện 100 người chỉ kéo dài 20 giây và chưa chạy trên bản triển khai. Nhóm cũng chưa thử họp 4 đến 6 người thật hay cho nhiều người cùng xem lại một bản ghi, nên báo cáo không nêu số liệu độ trễ video.
+- **Trọng số thích ứng chưa có dữ liệu thật.** Mọi kết quả hiện tại đến từ kịch bản dựng sẵn và mô phỏng.
+- **Kiểm thử tự động sử dụng mô hình AI giả lập.** Hành vi với mô hình thật mới qua một số lượt thử thủ công nên kết quả có thể thay đổi khi nhà cung cấp cập nhật mô hình.
+- **Kiểm thử trình duyệt chỉ chạy trên Chromium.** Nhóm chưa kiểm tra tự động trên Firefox và Safari.
