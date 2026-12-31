@@ -9,7 +9,7 @@ stateDiagram-v2
     [*] --> Q: tải lên
     Q --> P: nhận việc
     P --> R: công bố mọi đoạn
-    P --> W: hết hạn ngạch,<br/>lỗi tạm thời
+    P --> W: hết quota,<br/>lỗi tạm thời
     W --> P: đến giờ hẹn
     P --> F: lỗi vĩnh viễn,<br/>thử lại quá 5 lần
     F --> Q: quản lý bấm thử lại

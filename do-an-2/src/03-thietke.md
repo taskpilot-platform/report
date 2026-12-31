@@ -109,7 +109,7 @@ Bảo mật | Người dùng chỉ thấy dữ liệu của dự án mình tham 
 Toàn vẹn dữ liệu | Không có kết quả dở dang khi một bước bị lỗi giữa chừng | Công bố kết quả trong một giao dịch, có khóa phiên bản và cơ chế bù trừ khi lưu tệp
 Chịu lỗi | Một dịch vụ bên ngoài ngừng hoạt động không làm dừng cả hệ thống | Chuỗi mô hình dự phòng, hàng đợi có thử lại, ghi hình dự phòng trên trình duyệt
 Dễ bảo trì | Hai thành viên làm việc song song mà ít xung đột | Các module chỉ giao tiếp qua interface dùng chung, mỗi lớp có một trách nhiệm
-Chi phí | Chạy được trong gói miễn phí của các nhà cung cấp | Một bản ứng dụng duy nhất, giới hạn hạn ngạch ngay trong ứng dụng
+Chi phí | Chạy được trong gói miễn phí của các nhà cung cấp | Một bản ứng dụng duy nhất, giới hạn quota ngay trong ứng dụng
 !het
 
 ## Kiến trúc tổng thể
@@ -168,19 +168,19 @@ Mô hình ngôn ngữ vẫn có thể diễn giải sai ý định người dùn
 
 !hinh confirm | diagrams/out/ch3_confirm.png | Trình tự xác nhận một thao tác ghi do AI đề xuất | 15.4
 
-Khi mô hình đề xuất thao tác ghi (chẳng hạn xóa một công việc), hệ thống đóng băng toàn bộ tham số và tính mã băm SHA-256 trên tên hàm, tham số, người dùng, phiên và phiên bản dữ liệu. Thẻ xác nhận trên giao diện mang theo mã băm này. Khi người dùng bấm Xác nhận, trình duyệt gửi yêu cầu HTTP độc lập mà không đi qua mô hình. Backend chỉ thực thi khi thỏa đủ bốn điều kiện: đúng người yêu cầu, chưa quá 10 phút, nội dung băm khớp bản đã xem trước, và quyền cùng phiên bản dữ liệu vẫn nguyên vẹn. Nếu chính mô hình tự gọi hàm xác nhận, hệ thống lập tức từ chối với mã 403. Kho thao tác chờ nằm trong bộ nhớ ứng dụng nên sẽ mất nếu backend khởi động lại. Nhóm chấp nhận sự đánh đổi này vì hậu quả chỉ là người dùng phải yêu cầu lại, còn dữ liệu nghiệp vụ không bị ảnh hưởng.
+Khi mô hình đề xuất thao tác ghi (chẳng hạn xóa một công việc), hệ thống đóng băng toàn bộ tham số và tính mã băm SHA-256 trên tên hàm, tham số, người dùng, phiên và phiên bản dữ liệu. Thẻ xác nhận lưu ngầm mã băm này (không hiển thị cho người dùng). Khi người dùng bấm Xác nhận, trình duyệt gửi yêu cầu HTTP độc lập mà không đi qua mô hình. Backend chỉ thực thi khi thỏa đủ bốn điều kiện: đúng người yêu cầu, chưa quá 10 phút, nội dung băm khớp bản đã xem trước, và quyền cùng phiên bản dữ liệu vẫn nguyên vẹn. Nếu chính mô hình tự gọi hàm xác nhận, hệ thống lập tức từ chối với mã 403. Kho thao tác chờ nằm trong bộ nhớ ứng dụng nên sẽ mất nếu backend khởi động lại. Nhóm chấp nhận sự đánh đổi này vì hậu quả chỉ là người dùng phải yêu cầu lại, còn dữ liệu nghiệp vụ không bị ảnh hưởng.
 
 ### Chuyển sang mô hình dự phòng
 
-Khi vận hành trên gói miễn phí của nhiều nhà cung cấp, tình huống chạm hạn ngạch diễn ra thường xuyên. Hệ thống giải quyết bằng một chuỗi mô hình theo thứ tự ưu tiên: đầu tiên là `gpt-oss-120b` trên Groq, kế tiếp là các mô hình Gemini của Google và cuối cùng là mô hình dự phòng trên OpenRouter. Quản trị viên có thể đổi lại thứ tự này ngay trên trang cấu hình.
+Khi vận hành trên gói miễn phí của nhiều nhà cung cấp, tình huống chạm quota diễn ra thường xuyên. Hệ thống giải quyết bằng một chuỗi mô hình theo thứ tự ưu tiên: đầu tiên là `gpt-oss-120b` trên Groq, kế tiếp là các mô hình Gemini của Google và cuối cùng là mô hình dự phòng trên OpenRouter. Quản trị viên có thể đổi lại thứ tự này ngay trên trang cấu hình.
 
-Mỗi lỗi trả về được phân loại nguyên nhân trước khi quyết định bước tiếp theo. Với lỗi tạm thời hoặc sau 20 giây chưa nhận phản hồi đầu tiên, hệ thống thử lại chính mô hình đó bằng một khóa API khác. Khi hết hạn ngạch hoặc bị từ chối yêu cầu, luồng xử lý chuyển sang mô hình kế tiếp. Trường hợp nhiều mô hình dùng chung hạn ngạch từ cùng nhà cung cấp, cả nhóm đó được bỏ qua đồng loạt để tránh chờ vô ích. Khi cạn 60 giây, hết mô hình khả dụng hoặc người dùng đóng trang, lượt hỏi dừng ngay để tiết kiệm hạn ngạch.
+Mỗi lỗi trả về được phân loại nguyên nhân trước khi quyết định bước tiếp theo. Với lỗi tạm thời hoặc sau 20 giây chưa nhận phản hồi đầu tiên, hệ thống thử lại chính mô hình đó bằng một khóa API khác. Khi hết quota hoặc bị từ chối yêu cầu, luồng xử lý chuyển sang mô hình kế tiếp. Trường hợp nhiều mô hình dùng chung quota từ cùng nhà cung cấp, cả nhóm đó được bỏ qua đồng loạt để tránh chờ vô ích. Khi cạn 60 giây, hết mô hình khả dụng hoặc người dùng đóng trang, lượt hỏi dừng ngay để tiết kiệm quota.
 
 ## Thiết kế phân hệ RAG
 
 ### Nạp tài liệu
 
-Yêu cầu khắt khe nhất của khâu nạp tài liệu là không được mất công sức đã thực hiện nếu hạn ngạch chạm trần giữa chừng. Một tệp đặc tả dài có thể sinh hàng nghìn đoạn, trong khi hạn mức tạo vector bị giới hạn chặt theo từng phút. {hinh:rag-ingest} tách quá trình xử lý thành luồng bất đồng bộ qua bảng tạm.
+Yêu cầu khắt khe nhất của khâu nạp tài liệu là không được mất công sức đã thực hiện nếu quota chạm trần giữa chừng. Một tệp đặc tả dài có thể sinh hàng nghìn đoạn, trong khi hạn mức tạo vector bị giới hạn chặt theo từng phút. {hinh:rag-ingest} tách quá trình xử lý thành luồng bất đồng bộ qua bảng tạm.
 
 Khi quản lý tải tài liệu lên, hệ thống lưu tệp gốc, ghi một dòng trạng thái `QUEUED` rồi trả lời ngay để người dùng không phải chờ. Tiến trình nền định kỳ 3 giây nhận một tài liệu, trích xuất văn bản bằng Apache Tika và chia thành các đoạn 700 ký tự, chồng lấn 100 ký tự. Toàn bộ đoạn được ghi vào bảng tạm `document_chunk_staging` với vector rỗng, sau đó tiến trình sinh vector dần theo lô tối đa 20 đoạn.
 
@@ -188,7 +188,7 @@ Trước lúc gửi đi tạo vector, hệ thống ghép tên tài liệu gốc 
 
 !hinh rag-ingest | diagrams/out/ch3_rag_ingest.png | Luồng nạp tài liệu vào phân hệ RAG | 13
 
-Nếu ứng dụng khởi động lại hoặc hết hạn ngạch, lần chạy sau chỉ xử lý phần đoạn còn trống vector. Khi toàn bộ đoạn đã có vector, hệ thống mới chuyển dữ liệu sang bảng chính trong một giao dịch duy nhất. Nhờ vậy, trợ lý AI không bao giờ truy xuất phải tài liệu đang nạp dở dang.
+Nếu ứng dụng khởi động lại hoặc hết quota, lần chạy sau chỉ xử lý phần đoạn còn trống vector. Khi toàn bộ đoạn đã có vector, hệ thống mới chuyển dữ liệu sang bảng chính trong một giao dịch duy nhất. Nhờ vậy, trợ lý AI không bao giờ truy xuất phải tài liệu đang nạp dở dang.
 
 ### Hàng đợi trên PostgreSQL
 
@@ -198,7 +198,7 @@ Nhằm đơn giản hóa hạ tầng mà không cần triển khai thêm message
 
 Hai cơ chế bảo đảm an toàn khi xử lý đồng thời. Thứ nhất, mệnh đề `FOR UPDATE SKIP LOCKED` cho phép tiến trình bỏ qua các dòng đang bị khóa bởi luồng khác mà không phải chờ [@pg-lock]. Thứ hai, mỗi lượt nhận việc có thời hạn giữ chỗ (lease) 10 phút và làm tăng giá trị `processing_version`. Khi ứng dụng dừng đột ngột, tài liệu sẽ được thu hồi sau 10 phút. Nếu tiến trình cũ phục hồi muộn, số phiên bản lạc hậu sẽ chặn nó ghi đè kết quả mới.
 
-Ngoài ra, tình huống hết hạn ngạch được tách biệt khỏi lỗi xử lý thật. Hệ thống chỉ hẹn thời điểm thử lại và giữ nguyên bộ đếm thất bại. Nếu không phân biệt hai trường hợp này, một tài liệu dài sẽ bị đánh dấu hỏng chỉ vì phải chờ nhiều lượt; sự cố thực tế tương ứng được kể lại tại Chương 4.
+Ngoài ra, tình huống hết quota được tách biệt khỏi lỗi xử lý thật. Hệ thống chỉ hẹn thời điểm thử lại và giữ nguyên bộ đếm thất bại. Nếu không phân biệt hai trường hợp này, một tài liệu dài sẽ bị đánh dấu hỏng chỉ vì phải chờ nhiều lượt; sự cố thực tế tương ứng được kể lại tại Chương 4.
 
 ### Truy xuất
 
@@ -206,7 +206,7 @@ Khi người dùng hỏi về nội dung tài liệu, hệ thống áp dụng qu
 
 !hinh rag-query | diagrams/out/ch3_rag_query.png | Trình tự truy xuất tài liệu khi trợ lý AI trả lời | 15.4
 
-Quyền thành viên được kiểm tra trước bước tạo vector để ngăn người ngoài dự án làm hao hụt hạn ngạch. Bản thân câu hỏi được gắn thêm mô tả nhiệm vụ theo khuyến nghị của Google đối với mô hình `gemini-embedding-2` [@gemini-emb]. Câu truy vấn chỉ tìm trong phạm vi `project_id` tương ứng, lấy 20 đoạn gần nhất và loại bỏ các đoạn có độ tương đồng dưới 0,40. Để tránh câu trả lời chỉ bám vào một tài liệu đơn lẻ, bộ chọn lọc giữ tối đa 2 đoạn mỗi tài liệu rồi mới lấy bù cho đủ 6 đoạn. Lưu lượng tạo vector cho câu hỏi cũng được ưu tiên tách riêng khỏi luồng nạp tài liệu nhằm duy trì trải nghiệm phản hồi nhanh.
+Quyền thành viên được kiểm tra trước bước tạo vector để ngăn người ngoài dự án làm hao hụt quota. Bản thân câu hỏi được gắn thêm mô tả nhiệm vụ theo khuyến nghị của Google đối với mô hình `gemini-embedding-2` [@gemini-emb]. Câu truy vấn chỉ tìm trong phạm vi `project_id` tương ứng, lấy 20 đoạn gần nhất và loại bỏ các đoạn có độ tương đồng dưới 0,40. Để tránh câu trả lời chỉ bám vào một tài liệu đơn lẻ, bộ chọn lọc giữ tối đa 2 đoạn mỗi tài liệu rồi mới lấy bù cho đủ 6 đoạn. Lưu lượng tạo vector cho câu hỏi cũng được ưu tiên tách riêng khỏi luồng nạp tài liệu nhằm duy trì trải nghiệm phản hồi nhanh.
 
 ## Thiết kế không gian cộng tác
 
