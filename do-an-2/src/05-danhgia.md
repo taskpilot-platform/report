@@ -72,7 +72,7 @@ Theo đề cương và mục tiêu MT2, trợ lý AI phải đạt độ chính 
 
 ### Thời gian nạp tài liệu
 
-Số liệu lấy từ hệ thống triển khai tháng 12/2026, tính từ lúc tải tệp lên tới lúc sẵn sàng truy vấn. Ba tài liệu nhỏ gồm 18, 19 và 31 đoạn cần từ 9,0 đến 9,9 giây để hoàn tất. Tài liệu lớn nhất là một tệp Word hơn 11 MB, chia thành 543 đoạn, cần khoảng 19,5 giờ và phải nhận xử lý lại 19 lần. Nguyên nhân khả dĩ nhất là hạn ngạch ngày của gói miễn phí bị cạn khi nhóm thử nghiệm nhiều tài liệu trong cùng ngày. Nhờ các vector đã sinh được bảo toàn trong bảng tạm giữa các lượt, tài liệu cuối cùng vẫn hoàn tất nguyên vẹn.
+Số liệu lấy từ hệ thống triển khai tháng 12/2026, tính từ lúc tải tệp lên tới lúc sẵn sàng truy vấn. Ba tài liệu nhỏ gồm 18, 19 và 31 đoạn cần từ 9,0 đến 9,9 giây để hoàn tất. Tài liệu lớn nhất là một tệp Word hơn 11 MB, chia thành 543 đoạn, cần khoảng 19,5 giờ và phải nhận xử lý lại 19 lần. Nguyên nhân khả dĩ nhất là quota ngày của gói miễn phí bị cạn khi nhóm thử nghiệm nhiều tài liệu trong cùng ngày. Nhờ các vector đã sinh được bảo toàn trong bảng tạm giữa các lượt, tài liệu cuối cùng vẫn hoàn tất nguyên vẹn.
 
 ### Cách đo độ chính xác
 
@@ -299,7 +299,7 @@ Trong quá trình thực hiện, một số lựa chọn công nghệ được �
 !bang thay-doi | Những thay đổi so với đề cương | 4.3 4.6 6.6
 Đề cương | Sản phẩm | Lý do
 Online Gradient Descent, dùng Apache Commons Math | Tìm kiếm lưới một tham số, học theo đợt | Dữ liệu ít, cần kết quả lặp lại được và có người duyệt. Chỉ còn một tham số nên không cần thư viện ma trận
-Gemini là mô hình ngôn ngữ chính | Groq là lựa chọn đầu, Gemini và OpenRouter dự phòng | Hạn ngạch miễn phí của một nhà cung cấp dễ hết. Gemini vẫn được dùng để tạo vector
+Gemini là mô hình ngôn ngữ chính | Groq là lựa chọn đầu, Gemini và OpenRouter dự phòng | Quota miễn phí của một nhà cung cấp dễ hết. Gemini vẫn được dùng để tạo vector
 Tự chạy máy chủ LiveKit bằng Docker | Dùng LiveKit Cloud | Máy chủ LiveKit cần mở thêm cổng TCP và UDP [@lk-ports], trong khi Hugging Face Space chỉ mở một cổng ra bên ngoài
 Thư viện `@livekit/components-react` | Tự viết giao diện trên `livekit-client` | Phòng họp có nhiều phần riêng như phụ đề, trò chuyện được lưu lại và làm mờ nền
 Ghi hình lưu ở Supabase | Lưu ở Backblaze B2, sau đó chuyển sang Google Drive | Tệp ghi hình lớn, cần tách khỏi kho tài liệu

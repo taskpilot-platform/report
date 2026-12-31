@@ -10,7 +10,7 @@ flowchart TB
     end
     subgraph R3["3. Tạo vector theo lô"]
         direction LR
-        H["Lấy tối đa 20 đoạn<br/>chưa có vector"]:::backend --> I{"Còn<br/>hạn ngạch?"}:::warn
+        H["Lấy tối đa 20 đoạn<br/>chưa có vector"]:::backend --> I{"Còn<br/>quota?"}:::warn
         I -->|"còn"| J["Gọi Gemini Embedding,<br/>lưu vào bảng tạm"]:::external
         I -->|"hết"| K["RETRY_WAIT, lần sau<br/>làm tiếp từ đoạn dở"]:::bad
         J -->|"lô tiếp theo"| H
