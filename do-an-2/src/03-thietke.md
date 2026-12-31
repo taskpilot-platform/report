@@ -108,7 +108,7 @@ Nhóm | Yêu cầu | Hướng giải quyết
 Bảo mật | Người dùng chỉ thấy dữ liệu của dự án mình tham gia, kể cả khi đi qua trợ lý AI | Kiểm tra quyền ở máy chủ cho từng yêu cầu, từng lần AI gọi hàm và từng tin nhắn gửi ra
 Toàn vẹn dữ liệu | Không có kết quả dở dang khi một bước bị lỗi giữa chừng | Công bố kết quả trong một giao dịch, có khóa phiên bản và cơ chế bù trừ khi lưu tệp
 Chịu lỗi | Một dịch vụ bên ngoài ngừng hoạt động không làm dừng cả hệ thống | Chuỗi mô hình dự phòng, hàng đợi có thử lại, ghi hình dự phòng trên trình duyệt
-Dễ bảo trì | Hai thành viên làm việc song song mà ít xung đột | Các module chỉ giao tiếp qua giao diện chung, mỗi lớp có một trách nhiệm
+Dễ bảo trì | Hai thành viên làm việc song song mà ít xung đột | Các module chỉ giao tiếp qua interface dùng chung, mỗi lớp có một trách nhiệm
 Chi phí | Chạy được trong gói miễn phí của các nhà cung cấp | Một bản ứng dụng duy nhất, giới hạn hạn ngạch ngay trong ứng dụng
 !het
 
@@ -128,7 +128,7 @@ Với nhóm phát triển hai người và hạ tầng một máy chủ nhỏ, c
 
 !hinh modules | diagrams/out/ch3_modules.png | Sáu module của backend và chiều phụ thuộc | 13.6
 
-Ba module nghiệp vụ `users`, `projects` và `ai` không phụ thuộc trực tiếp vào nhau. Khi cần trao đổi dữ liệu, chúng gọi qua các giao diện trừu tượng (port) đặt tại module `contracts`, hiện gồm 35 giao diện. Ví dụ, để chấm điểm ứng viên, module `ai` gọi `TaskPerformanceReadPort`, còn lớp hiện thực nằm trong `projects` là nơi quản lý bảng công việc. Nhờ ranh giới này, việc sửa cấu trúc bảng công việc không làm ảnh hưởng mã nguồn của `ai`.
+Ba module nghiệp vụ `users`, `projects` và `ai` không phụ thuộc trực tiếp vào nhau. Khi cần trao đổi dữ liệu, chúng gọi qua các interface (port) đặt tại module `contracts`, hiện gồm 35 interface. Ví dụ, để chấm điểm ứng viên, module `ai` gọi `TaskPerformanceReadPort`, còn lớp hiện thực nằm trong `projects` là nơi quản lý bảng công việc. Nhờ ranh giới này, việc sửa cấu trúc bảng công việc không làm ảnh hưởng mã nguồn của `ai`.
 
 Đối với tác vụ không đòi hỏi phản hồi tức thì, các module liên lạc qua sự kiện bất đồng bộ. Chẳng hạn, khi quản lý xóa một thành viên khỏi dự án, `projects` phát sự kiện thu hồi quyền truy cập để tầng WebSocket nhận biết và đóng ngay mọi kênh đang mở của tài khoản đó.
 
@@ -147,8 +147,8 @@ Trước khi tách, `AiStreamingService` tự đảm nhiệm mọi công đoạn
 !bang mau | Các mẫu thiết kế trong module AI và mức độ áp dụng | 3.4 7.6 4.5
 Mẫu | Áp dụng ở đâu | Mức độ
 Facade | `AiStreamingService` che luồng xử lý hội thoại; `TaskPilotAiTools` che 12 lớp hàm theo miền | Đầy đủ
-Ports and Adapters | Module `ai` truy cập dữ liệu dự án và người dùng qua giao diện trong `contracts` | Đầy đủ
-Command | `PendingAiActionService` lưu thao tác chờ xác nhận gồm tham số, hàm thực thi, hàm hủy và trạng thái | Theo ý tưởng, không có giao diện `Command` riêng
+Ports and Adapters | Module `ai` truy cập dữ liệu dự án và người dùng qua các interface trong `contracts` | Đầy đủ
+Command | `PendingAiActionService` lưu thao tác chờ xác nhận gồm tham số, hàm thực thi, hàm hủy và trạng thái | Theo ý tưởng, không có interface `Command` riêng
 Chain of Responsibility | `CandidateChainBuilder` tạo danh sách mô hình, bộ xử lý thử lần lượt đến khi có mô hình trả lời | Theo ý tưởng, là vòng lặp trên danh sách
 !het
 
@@ -240,7 +240,7 @@ Do webhook không bảo đảm đến nơi tuyệt đối, tác vụ nền chủ
 
 ## Thiết kế đăng nhập và quản lý phiên
 
-{hinh:oauth} trình bày luồng đăng nhập bằng Google. Quy trình đối với GitHub hoàn toàn tương tự, chỉ khác ở giao diện API truy xuất hồ sơ và danh sách email đã xác minh.
+{hinh:oauth} trình bày luồng đăng nhập bằng Google. Quy trình đối với GitHub hoàn toàn tương tự, chỉ khác ở API truy xuất hồ sơ và danh sách email đã xác minh.
 
 !hinh oauth | diagrams/out/ch3_oauth_seq.png | Trình tự đăng nhập bằng tài khoản Google | 12.4
 

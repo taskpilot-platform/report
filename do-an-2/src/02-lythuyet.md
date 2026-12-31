@@ -14,7 +14,7 @@ RAG giải quyết vấn đề bằng cách tìm trước các đoạn tài li�
 
 ### Trích xuất văn bản và chia đoạn
 
-Tài liệu dự án gồm nhiều định dạng như PDF, Word hay Markdown. Apache Tika tự nhận diện định dạng và trích xuất văn bản qua một giao diện thống nhất [@tika]. Nhờ đó, hệ thống không phải tự viết bộ đọc riêng cho từng loại tệp.
+Tài liệu dự án gồm nhiều định dạng như PDF, Word hay Markdown. Apache Tika tự nhận diện định dạng và trích xuất văn bản qua một interface thống nhất [@tika]. Nhờ đó, hệ thống không phải tự viết bộ đọc riêng cho từng loại tệp.
 
 Văn bản thô sau đó cần chia nhỏ vì hai lý do. Thứ nhất, mô hình tạo vector giới hạn độ dài đầu vào. Thứ hai, đoạn quá dài pha trộn nhiều chủ đề làm mờ vector đại diện, còn đoạn quá ngắn lại thiếu ngữ cảnh. Các đoạn liền kề thường chồng lấn một phần (overlap) để tránh cắt đứt ý tại ranh giới. LangChain4j hỗ trợ bộ chia đệ quy ưu tiên ngắt theo đoạn văn, dòng, câu rồi mới tới từ [@lc4j].
 
@@ -147,8 +147,8 @@ Sai sót thường gặp là dựng lại quá khứ từ trạng thái hiện t
 
 Quá trình tách module AI áp dụng bốn mẫu thiết kế quen thuộc:
 
-- **Facade:** cung cấp giao diện đơn giản che nhiều lớp con phía sau [@gof], tránh làm thay đổi nơi gọi.
-- **Ports and Adapters:** tách nghiệp vụ khỏi công nghệ bên ngoài qua giao diện trừu tượng (port) và lớp hiện thực ở rìa hệ thống (adapter) [@cockburn].
+- **Facade:** cung cấp một interface đơn giản che nhiều lớp con phía sau [@gof], tránh làm thay đổi nơi gọi.
+- **Ports and Adapters:** tách nghiệp vụ khỏi công nghệ bên ngoài qua các interface trừu tượng (port) và lớp hiện thực ở rìa hệ thống (adapter) [@cockburn].
 - **Command:** đóng gói yêu cầu thành đối tượng để lưu tạm, chờ xác nhận, thực thi hoặc hủy bỏ [@gof].
 - **Chain of Responsibility:** chuyển yêu cầu qua chuỗi xử lý cho tới khi có thành phần đáp ứng được [@gof].
 
