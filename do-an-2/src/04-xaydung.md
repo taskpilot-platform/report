@@ -30,7 +30,7 @@ Module | Số tệp | Số dòng | Nội dung
 `projects` | 230 | 24.754 | Dự án, công việc, trò chuyện, tệp, họp, phân tích
 `users` | 105 | 7.750 | Tài khoản, phiên, kỹ năng, OAuth2
 `infrastructure` | 64 | 7.266 | Bảo mật, kho tệp, email, giám sát
-`contracts` | 128 | 2.490 | Giao diện, DTO và sự kiện dùng chung
+`contracts` | 128 | 2.490 | Interface, DTO và sự kiện dùng chung
 `app` | 9 | 924 | Khởi động, cấu hình và các tệp migration
 !het
 
