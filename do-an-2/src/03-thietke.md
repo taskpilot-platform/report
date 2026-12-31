@@ -230,7 +230,7 @@ Về phân bổ hạ tầng, tệp thông thường được lưu tại Supabase
 
 {hinh:meeting} mô tả toàn bộ quy trình tham gia phòng họp, ghi hình phía máy chủ và xem lại bản ghi.
 
-Khi người dùng bấm bắt đầu ghi hình, backend khóa độc quyền trạng thái ghi trong một giao dịch ngắn trước khi gọi LiveKit. Cách làm này tránh tạo trùng hai phiên ghi nếu nhiều người có quyền bấm cùng lúc. LiveKit kết xuất toàn bộ bố cục phòng họp thành tệp MP4 1080p lưu tại Backblaze B2, rồi thông báo qua webhook có chữ ký số. Backend xác minh cả chữ ký lẫn mã băm nội dung trước khi tin cậy dữ liệu.
+Khi người dùng bấm bắt đầu ghi hình, backend khóa độc quyền (exclusive lock) trạng thái ghi trong một giao dịch ngắn trước khi gọi LiveKit. Cách làm này tránh tạo trùng hai phiên ghi nếu nhiều người có quyền bấm cùng lúc. LiveKit kết xuất toàn bộ bố cục phòng họp thành tệp MP4 1080p lưu tại Backblaze B2, rồi thông báo qua webhook có chữ ký số. Backend xác minh cả chữ ký lẫn mã băm nội dung trước khi tin cậy dữ liệu.
 
 Do webhook không bảo đảm đến nơi tuyệt đối, tác vụ nền chủ động hỏi lại LiveKit về các bản ghi đang chờ ngay khi khởi động và lặp lại mỗi 120 giây. {hinh:storage} trình bày vòng đời lưu trữ: bản ghi mới đặt trên Backblaze B2, sau 3 ngày được chuyển sang Google Drive riêng của hệ thống để tiết kiệm dung lượng. Bản gốc chỉ bị xóa sau khi xác nhận dung lượng và mã kiểm tra MD5 hoàn toàn trùng khớp.
 

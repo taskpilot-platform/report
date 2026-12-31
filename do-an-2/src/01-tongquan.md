@@ -101,7 +101,7 @@ Từ khảo sát trên, nhóm chọn ba trụ cột tạo sự khác biệt cho 
 
 Đồ án 2 mang lại năm đóng góp kỹ thuật chính có thể kiểm chứng:
 
-1. **Phân hệ RAG bền vững trên PostgreSQL.** Hàng đợi nạp tài liệu có thể tiếp tục sau khi chạm quota và chỉ công bố kết quả trong một giao dịch khi hoàn tất.
+1. **Phân hệ RAG bền vững trên PostgreSQL.** Hàng đợi nạp tài liệu có thể tiếp tục sau khi chạm quota và chỉ công bố kết quả trong một giao dịch (transaction) khi hoàn tất.
 2. **Kiểm soát thao tác ghi cho AI Agent.** Mô hình ngôn ngữ chỉ được đề xuất, còn việc thực thi luôn cần người dùng xác nhận kèm tái kiểm tra quyền và phiên bản dữ liệu.
 3. **Quy trình học trọng số có kiểm soát.** Chu trình khép kín gồm lưu vết bảng điểm, tạo đề xuất, kiểm định theo thời gian, phê duyệt, kích hoạt và hoàn tác.
 4. **Không gian cộng tác hợp nhất.** Trò chuyện, tệp, họp và ghi hình cùng chịu một biên bảo mật, trong đó quyền truy cập được kiểm tra lại cả khi phát tin nhắn.
