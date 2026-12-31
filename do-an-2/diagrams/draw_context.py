@@ -4,7 +4,8 @@
     python draw_context.py
 
 Dùng bộ SVG cục bộ trong diagrams/icons/ (không cần Internet khi render),
-chạy Microsoft Edge headless ở scale 3x rồi cắt viền trắng gọn bằng Pillow.
+chạy Microsoft Edge headless ở scale 3x, cắt viền trắng gọn và xuất PNG 300 DPI
+đúng bề rộng 15,5 cm (~1831 px) để chữ và logo sắc nét cả trong Word lẫn PDF.
 """
 from __future__ import annotations
 
@@ -18,6 +19,8 @@ from PIL import Image, ImageChops
 HERE = Path(__file__).resolve().parent
 ICONS_DIR = HERE / "icons"
 OUT_PATH = HERE / "out" / "ch3_context.png"
+TARGET_WIDTH_CM = 15.5
+TARGET_DPI = 300
 
 BROWSERS = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -29,14 +32,11 @@ BROWSERS = [
 def load_inline_svg(slug: str, css_class: str = "brand-svg") -> str:
     """Đọc file SVG và đặt tiền tố namespace cho mọi id để tránh xung đột khi inline."""
     raw = (ICONS_DIR / f"{slug}.svg").read_text(encoding="utf-8").strip()
-    # Bỏ khai báo XML / comment nếu có
     raw = re.sub(r"<\?xml[^>]*\?>", "", raw).strip()
     raw = re.sub(r"<!--.*?-->", "", raw, flags=re.S).strip()
 
-    # Thu thập mọi id nội bộ trong SVG
     ids = set(re.findall(r'\bid="([^"]+)"', raw))
     ids.update(re.findall(r"\bid='([^']+)'", raw))
-    # Sắp xếp dài trước để tránh thay thế tiền tố con
     for old_id in sorted(ids, key=len, reverse=True):
         new_id = f"{slug}_{old_id}"
         raw = raw.replace(f'id="{old_id}"', f'id="{new_id}"')
@@ -47,12 +47,10 @@ def load_inline_svg(slug: str, css_class: str = "brand-svg") -> str:
         raw = raw.replace(f'xlink:href="#{old_id}"', f'xlink:href="#{new_id}"')
         raw = raw.replace(f"xlink:href='#{old_id}'", f"xlink:href='#{new_id}'")
 
-    # Chuẩn hóa kích thước thẻ <svg> ngoài cùng để vừa gọn khung icon
     match = re.match(r"<svg\b([^>]*)>", raw)
     if not match:
         raise ValueError(f"Không tìm thấy thẻ <svg> hợp lệ trong {slug}.svg")
     attrs = match.group(1)
-    # Gỡ width/height/class cố định ở thẻ gốc để CSS kiểm soát đồng đều
     attrs = re.sub(r'\s(?:width|height|class)="[^"]*"', "", attrs)
     attrs = re.sub(r"\s(?:width|height|class)='[^']*'", "", attrs)
     if "preserveAspectRatio=" not in attrs:
@@ -101,7 +99,7 @@ def build_html() -> str:
 
     user_svg = (
         '<svg class="actor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-        'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
         '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>'
         '<circle cx="9" cy="7" r="4"/>'
         '<path d="M22 21v-2a4 4 0 0 0-3-3.87"/>'
@@ -177,8 +175,8 @@ def build_html() -> str:
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 96px;
-    padding: 34px 38px;
+    gap: 64px;
+    padding: 18px 20px;
     background: #ffffff;
   }}
   #connectors {{
@@ -196,12 +194,12 @@ def build_html() -> str:
 
   /* --- Cột trái: Người dùng --- */
   .actor-card {{
-    width: 218px;
-    padding: 22px 18px 20px;
+    width: 186px;
+    padding: 20px 14px 18px;
     background: #fffbf5;
-    border: 1.8px solid #f97316;
+    border: 2px solid #f97316;
     border-radius: 16px;
-    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.08);
+    box-shadow: 0 3px 10px rgba(249, 115, 22, 0.08);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -209,52 +207,52 @@ def build_html() -> str:
     gap: 10px;
   }}
   .actor-badge {{
-    width: 58px;
-    height: 58px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     background: #ffedd5;
-    border: 1.5px solid #fdba74;
+    border: 1.8px solid #fb923c;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ea580c;
+    color: #c2410c;
   }}
   .actor-svg {{
     width: 30px;
     height: 30px;
   }}
   .actor-title {{
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 700;
     color: #7c2d12;
     letter-spacing: -0.01em;
   }}
   .actor-roles {{
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     gap: 6px;
-    margin-top: 2px;
+    width: 100%;
   }}
   .role-pill {{
-    font-size: 12.2px;
-    font-weight: 500;
-    color: #9a3412;
+    font-size: 13px;
+    font-weight: 600;
+    color: #7c2d12;
     background: #ffffff;
-    border: 1px solid #fed7aa;
+    border: 1.3px solid #fdba74;
     border-radius: 999px;
-    padding: 3px 9px;
-    line-height: 1.3;
+    padding: 3.5px 12px;
+    line-height: 1.25;
   }}
 
   /* --- Cột giữa: Hệ thống TaskPilot --- */
   .system-box {{
-    width: 304px;
-    padding: 18px 18px 20px;
+    width: 274px;
+    padding: 16px 16px 18px;
     background: #f8faff;
-    border: 2px solid #3b82f6;
+    border: 2.2px solid #2563eb;
     border-radius: 18px;
-    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -263,18 +261,18 @@ def build_html() -> str:
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding-bottom: 14px;
-    margin-bottom: 14px;
-    border-bottom: 1px dashed #bfdbfe;
+    gap: 9px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1.5px dashed #93c5fd;
   }}
   .tp-logo {{
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     flex-shrink: 0;
   }}
   .system-title {{
-    font-size: 16.5px;
+    font-size: 17.5px;
     font-weight: 700;
     color: #1e3a8a;
     letter-spacing: -0.01em;
@@ -282,28 +280,28 @@ def build_html() -> str:
 
   .layer-card {{
     border-radius: 13px;
-    padding: 15px 14px 14px;
+    padding: 13px 12px 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 10px;
+    gap: 9px;
     background: #ffffff;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
   }}
   .layer-fe {{
     background: #eff6ff;
-    border: 1.6px solid #2563eb;
+    border: 1.8px solid #2563eb;
   }}
   .layer-be {{
     background: #eef2ff;
-    border: 1.6px solid #4f46e5;
+    border: 1.8px solid #4f46e5;
   }}
   .layer-tiles {{
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    gap: 14px;
+    gap: 18px;
   }}
   .tile-wrap {{
     display: flex;
@@ -312,22 +310,22 @@ def build_html() -> str:
     gap: 4px;
   }}
   .tile-label {{
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    color: #475569;
-    line-height: 1.1;
+    color: #334155;
+    line-height: 1.15;
   }}
   .icon-tile {{
     width: 44px;
     height: 44px;
     border-radius: 11px;
     background: #ffffff;
-    border: 1px solid rgba(15, 23, 42, 0.10);
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+    border: 1.2px solid rgba(15, 23, 42, 0.12);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 7px;
+    padding: 6px;
     flex-shrink: 0;
   }}
   .brand-svg {{
@@ -336,17 +334,16 @@ def build_html() -> str:
     display: block;
   }}
   .layer-title {{
-    font-size: 14.5px;
+    font-size: 15.5px;
     font-weight: 700;
-    color: #0f172a;
     line-height: 1.25;
   }}
   .layer-fe .layer-title {{ color: #1e3a8a; }}
   .layer-be .layer-title {{ color: #312e81; }}
   .layer-sub {{
-    font-size: 12.5px;
+    font-size: 13.5px;
     font-weight: 500;
-    color: #475569;
+    color: #334155;
     margin-top: 2px;
   }}
 
@@ -354,110 +351,109 @@ def build_html() -> str:
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 7px 0;
-    gap: 0;
+    padding: 6px 0;
   }}
   .internal-line {{
-    width: 2px;
-    height: 12px;
-    background: #475569;
+    width: 2.2px;
+    height: 10px;
+    background: #334155;
   }}
   .internal-pill {{
-    font-size: 11.8px;
-    font-weight: 600;
-    color: #334155;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1e293b;
     background: #ffffff;
-    border: 1px solid #cbd5e1;
+    border: 1.4px solid #94a3b8;
     border-radius: 999px;
-    padding: 3px 11px;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    padding: 3px 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
     white-space: nowrap;
   }}
   .internal-arrow {{
     width: 0;
     height: 0;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 7px solid #475569;
+    border-left: 5.5px solid transparent;
+    border-right: 5.5px solid transparent;
+    border-top: 8px solid #334155;
   }}
 
   /* --- Cột phải: Các dịch vụ bên ngoài --- */
   .col-external {{
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    width: 446px;
+    gap: 13px;
+    width: 406px;
   }}
   .ext-group {{
     border-radius: 15px;
-    padding: 13px 14px 14px;
+    padding: 11px 12px 12px;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
   }}
   .group-data {{
     background: #f0fdf7;
-    border: 1.5px dashed #10b981;
+    border: 1.7px dashed #059669;
   }}
   .group-cloud {{
     background: #fff5f9;
-    border: 1.5px dashed #ec4899;
+    border: 1.7px dashed #db2777;
   }}
   .group-heading {{
-    font-size: 11.8px;
+    font-size: 12.6px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding-left: 4px;
+    letter-spacing: 0.04em;
+    padding-left: 3px;
   }}
   .group-data .group-heading {{ color: #047857; }}
-  .group-cloud .group-heading {{ color: #be185d; }}
+  .group-cloud .group-heading {{ color: #9d174d; }}
 
   .svc-card {{
     display: flex;
     align-items: center;
-    gap: 13px;
-    padding: 9px 14px 9px 11px;
+    gap: 11px;
+    padding: 8px 11px 8px 9px;
     background: #ffffff;
     border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 1px 5px rgba(15, 23, 42, 0.04);
   }}
   .svc-data {{
-    border: 1.5px solid #059669;
+    border: 1.7px solid #059669;
   }}
   .svc-ext {{
-    border: 1.5px solid #db2777;
+    border: 1.7px solid #db2777;
   }}
   .svc-icons {{
     display: flex;
     align-items: center;
-    gap: 6px;
-    width: 132px;
+    gap: 5px;
+    width: 126px;
     flex-shrink: 0;
   }}
   .svc-icons .icon-tile {{
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    padding: 6px;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    padding: 5px;
   }}
   .svc-text {{
     min-width: 0;
     flex: 1;
   }}
   .svc-title {{
-    font-size: 14px;
+    font-size: 14.8px;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.2;
   }}
   .svc-data .svc-title {{ color: #064e3b; }}
   .svc-ext .svc-title {{ color: #831843; }}
   .svc-sub {{
-    font-size: 12.2px;
+    font-size: 13px;
     font-weight: 500;
-    color: #475569;
+    color: #334155;
     margin-top: 2px;
-    line-height: 1.28;
+    line-height: 1.22;
   }}
 </style>
 </head>
@@ -466,8 +462,8 @@ def build_html() -> str:
   <svg id="connectors" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5"
-              markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#475569" />
+              markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+        <path d="M 0 1.1 L 9.6 5 L 0 8.9 z" fill="#334155" />
       </marker>
     </defs>
   </svg>
@@ -560,7 +556,7 @@ def build_html() -> str:
     }};
   }}
 
-  function orthoPath(x1, y1, x2, y2, midX, r = 10) {{
+  function orthoPath(x1, y1, x2, y2, midX, r = 9) {{
     if (Math.abs(y2 - y1) < 2) {{
       return `M ${{x1}} ${{y1}} L ${{x2}} ${{y2}}`;
     }}
@@ -576,23 +572,23 @@ def build_html() -> str:
     ].join(" ");
   }}
 
-  function addPath(d, color = "#475569") {{
+  function addPath(d) {{
     const p = document.createElementNS(ns, "path");
     p.setAttribute("d", d);
     p.setAttribute("fill", "none");
-    p.setAttribute("stroke", color);
-    p.setAttribute("stroke-width", "1.8");
+    p.setAttribute("stroke", "#334155");
+    p.setAttribute("stroke-width", "2");
     p.setAttribute("stroke-linecap", "round");
     p.setAttribute("stroke-linejoin", "round");
     p.setAttribute("marker-end", "url(#arrow-slate)");
     svg.appendChild(p);
   }}
 
-  function addDot(x, y, color = "#475569") {{
+  function addDot(x, y, color) {{
     const c = document.createElementNS(ns, "circle");
     c.setAttribute("cx", x);
     c.setAttribute("cy", y);
-    c.setAttribute("r", "3.2");
+    c.setAttribute("r", "3.6");
     c.setAttribute("fill", color);
     svg.appendChild(c);
   }}
@@ -600,11 +596,9 @@ def build_html() -> str:
   const actor = rect("actor-users");
   const sys = rect("system-taskpilot");
 
-  // Người dùng -> Hệ thống TaskPilot
   addDot(actor.right, actor.cy, "#f97316");
   addPath(`M ${{actor.right}} ${{actor.cy}} L ${{sys.left - 1}} ${{actor.cy}}`);
 
-  // Hệ thống TaskPilot -> 7 dịch vụ bên ngoài (đường trực giao xếp lớp không giao cắt)
   const targetIds = [
     "svc-supabase",
     "svc-recordings",
@@ -619,12 +613,9 @@ def build_html() -> str:
   const gapEnd = Math.min(...targets.map((t) => t.left));
   const gapW = gapEnd - gapStart;
 
-  // 7 cổng xuất cách đều bên cạnh phải hộp TaskPilot
-  const topY = sys.top + 86;
+  const topY = sys.top + 82;
   const botY = sys.bottom - 52;
   const stepY = (botY - topY) / (targets.length - 1);
-
-  // Xếp vị trí nhánh dọc (midX) hình chữ V mở ra hai phía trên/dưới để không cắt nhau
   const trunkRatios = [0.20, 0.36, 0.52, 0.64, 0.52, 0.36, 0.20];
 
   targets.forEach((t, i) => {{
@@ -634,15 +625,7 @@ def build_html() -> str:
     const midX = gapStart + gapW * trunkRatios[i];
     const color = i < 2 ? "#059669" : "#db2777";
     addDot(x1, y1, color);
-    const p = document.createElementNS(ns, "path");
-    p.setAttribute("d", orthoPath(x1, y1, x2, t.cy, midX, 10));
-    p.setAttribute("fill", "none");
-    p.setAttribute("stroke", "#475569");
-    p.setAttribute("stroke-width", "1.75");
-    p.setAttribute("stroke-linecap", "round");
-    p.setAttribute("stroke-linejoin", "round");
-    p.setAttribute("marker-end", "url(#arrow-slate)");
-    svg.appendChild(p);
+    addPath(orthoPath(x1, y1, x2, t.cy, midX, 9));
   }});
 }})();
 </script>
@@ -651,7 +634,7 @@ def build_html() -> str:
 """
 
 
-def crop_with_padding(img_path: Path, out_path: Path, pad: int = 28) -> tuple[int, int]:
+def crop_and_save(img_path: Path, out_path: Path, pad: int = 18) -> tuple[int, int]:
     with Image.open(img_path) as im:
         rgb = im.convert("RGB")
         bg = Image.new("RGB", rgb.size, (255, 255, 255))
@@ -666,9 +649,18 @@ def crop_with_padding(img_path: Path, out_path: Path, pad: int = 28) -> tuple[in
             (255, 255, 255),
         )
         canvas.paste(cropped, (pad, pad))
+
+        # Xuất đúng chuẩn 300 DPI ở bề rộng 15,5 cm để nét đều cả trong Word và PDF
+        target_w = round(TARGET_WIDTH_CM / 2.54 * TARGET_DPI)
+        target_h = round(canvas.height * (target_w / canvas.width))
+        if canvas.width > target_w:
+            final = canvas.resize((target_w, target_h), Image.Resampling.LANCZOS)
+        else:
+            final = canvas
+
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        canvas.save(out_path, optimize=True)
-        return canvas.size
+        final.save(out_path, optimize=True, dpi=(TARGET_DPI, TARGET_DPI))
+        return final.size
 
 
 def main() -> int:
@@ -693,7 +685,7 @@ def main() -> int:
             "--disable-extensions",
             "--hide-scrollbars",
             "--force-device-scale-factor=3",
-            "--window-size=1320,900",
+            "--window-size=1200,820",
             f"--user-data-dir={profile_dir}",
             f"--screenshot={raw_png}",
             html_path.as_uri(),
@@ -704,8 +696,8 @@ def main() -> int:
                 f"Edge render thất bại (code={res.returncode}):\n{res.stderr}\n{res.stdout}"
             )
 
-        w, h = crop_with_padding(raw_png, OUT_PATH, pad=28)
-        print(f"Đã xuất {OUT_PATH} ({w} x {h} px, scale 3x)")
+        w, h = crop_and_save(raw_png, OUT_PATH, pad=18)
+        print(f"Đã xuất {OUT_PATH} ({w} x {h} px, {TARGET_DPI} DPI @ {TARGET_WIDTH_CM} cm)")
     return 0
 
 
