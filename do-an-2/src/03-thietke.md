@@ -232,7 +232,7 @@ Về phân bổ hạ tầng, tệp thông thường được lưu tại Supabase
 
 Khi người dùng bấm bắt đầu ghi hình, backend khóa độc quyền (exclusive lock) trạng thái ghi trong một giao dịch ngắn trước khi gọi LiveKit. Cách làm này tránh tạo trùng hai phiên ghi nếu nhiều người có quyền bấm cùng lúc. LiveKit kết xuất toàn bộ bố cục phòng họp thành tệp MP4 1080p lưu tại Backblaze B2, rồi thông báo qua webhook có chữ ký số. Backend xác minh cả chữ ký lẫn mã băm nội dung trước khi tin cậy dữ liệu.
 
-Do webhook không bảo đảm đến nơi tuyệt đối, tác vụ nền chủ động hỏi lại LiveKit về các bản ghi đang chờ ngay khi khởi động và lặp lại mỗi 120 giây. {hinh:storage} trình bày vòng đời lưu trữ: bản ghi mới đặt trên Backblaze B2, sau 3 ngày được chuyển sang Google Drive riêng của hệ thống để tiết kiệm dung lượng. Bản gốc chỉ bị xóa sau khi xác nhận dung lượng và mã kiểm tra MD5 hoàn toàn trùng khớp.
+Do webhook có thể bị thất lạc (khi mạng gián đoạn hoặc backend đang khởi động lại), tác vụ nền chủ động hỏi lại LiveKit về các bản ghi đang chờ ngay khi khởi động và lặp lại mỗi 120 giây. {hinh:storage} trình bày vòng đời lưu trữ: bản ghi mới đặt trên Backblaze B2, sau 3 ngày được chuyển sang Google Drive riêng của hệ thống để tiết kiệm dung lượng. Bản gốc chỉ bị xóa sau khi xác nhận dung lượng và mã kiểm tra MD5 hoàn toàn trùng khớp.
 
 !hinh meeting | diagrams/out/ch3_meeting_seq.png | Trình tự tham gia cuộc họp, ghi hình và xem lại | 12.6
 
@@ -364,7 +364,7 @@ Trong giới hạn của các gói dịch vụ miễn phí, {hinh:deploy} triể
 
 Việc chạy một bản backend duy nhất vừa phù hợp tài nguyên vừa là điều kiện bắt buộc cho ba thành phần giữ trạng thái trong bộ nhớ: bộ phân phối tin nhắn STOMP, kho thao tác AI chờ xác nhận và mã trao đổi token sau đăng nhập. Muốn chạy nhiều bản sao trong tương lai, ba thành phần này phải được chuyển sang kho lưu trữ dùng chung bên ngoài.
 
-!hinh deploy | diagrams/out/ch3_deploy.png | Môi trường triển khai của TaskPilot | 13
+!hinh deploy | diagrams/out/ch3_deploy.png | Môi trường triển khai của TaskPilot | 15.5
 
 ### Giám sát
 
@@ -372,4 +372,4 @@ Do Grafana Cloud không thể chủ động gọi vào mạng nội bộ contain
 
 Ngoài bộ chỉ số sẵn có của Spring Boot như thời gian xử lý HTTP và bộ nhớ, nhóm bổ sung chỉ số riêng cho các khâu trọng yếu gồm số lượt và token gọi mô hình AI, số kết nối WebSocket, số tác vụ ghi hình và số webhook nhận được. Nếu thiếu cấu hình Grafana, tầng giám sát tự ngắt mà không cản trở việc chạy cục bộ trên máy cá nhân.
 
-!hinh observe | diagrams/out/ch3_observability.png | Đường đi của chỉ số, log và trace | 11.4
+!hinh observe | diagrams/out/ch3_observability.png | Đường đi của chỉ số, log và trace | 14.5

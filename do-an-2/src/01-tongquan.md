@@ -58,17 +58,17 @@ Báo cáo tập trung vào phần xây dựng mới và tái cấu trúc trong �
 
 Nhóm triển khai theo từng giai đoạn ngắn gồm khảo sát, thiết kế, hiện thực, kiểm thử và viết tài liệu. Mã nguồn nằm trong hai kho backend và frontend trên GitHub. Từ tháng 11/2026, nhóm chuyển hẳn sang làm việc trên nhánh riêng và chỉ hợp nhất qua pull request sau khi các bước CI đều đạt.
 
-{bang:ke-hoach} đối chiếu kế hoạch đề cương với thời điểm hợp nhất thực tế. Do các phần lõi về cộng tác và họp hoàn tất bản đầu sớm, thời gian còn lại được dùng để siết chặt bảo mật và mở rộng kiểm thử.
+{bang:ke-hoach} đối chiếu kế hoạch đề cương với các mốc hợp nhất thực tế lên nhánh `main` (ghi nhận ngày hoàn tất và merge từng phần, không phải tổng số ngày làm). Do các phần lõi về cộng tác và họp hoàn tất bản đầu sớm, thời gian còn lại được dùng để siết chặt bảo mật và mở rộng kiểm thử.
 
-!bang ke-hoach | Kế hoạch theo đề cương và thời điểm thực hiện | 4.6 3.6 7.3
-Giai đoạn | Kế hoạch | Thực hiện
-Tái cấu trúc module AI | 01/09 – 15/09/2026 | Bản đầu ngày 04/09; hoàn thiện cùng cơ chế chuyển mô hình dự phòng ngày 08/10
-Hỏi đáp trên tài liệu (RAG) | 15/09 – 05/10/2026 | Backend ngày 13/09, frontend ngày 21/09
-Trò chuyện và lưu trữ tệp | 05/10 – 20/10/2026 | Ngày 08/10; bổ sung trò chuyện nhóm và tin nhắn nâng cao đến ngày 04/12
-Họp trực tuyến và ghi hình | 20/10 – 15/11/2026 | Bản đầu ngày 08/10; ghi hình phía máy chủ ngày 23/11, nâng lên 1080p ngày 03/12
-Đăng nhập OAuth2 | 15/11 – 24/11/2026 | Ngày 27/10; siết chặt bảo mật từ 15/11 đến 24/11
-Giám sát vận hành | 24/11 – 10/12/2026 | Ngày 23/11
-Trọng số thích ứng và trang phân tích | 10/12 – 22/12/2026 | Trọng số ngày 20/12, trang phân tích ngày 22/12
+!bang ke-hoach | Kế hoạch theo đề cương và mốc hợp nhất thực tế | 4.6 3.6 7.3
+Giai đoạn | Kế hoạch | Mốc hợp nhất (merge)
+Tái cấu trúc module AI | 01/09 – 15/09/2026 | Bản đầu 04/09; hoàn thiện cùng cơ chế chuyển mô hình dự phòng 08/10
+Hỏi đáp trên tài liệu (RAG) | 15/09 – 05/10/2026 | Backend 13/09, frontend 21/09
+Trò chuyện và lưu trữ tệp | 05/10 – 20/10/2026 | Bản đầu 08/10; bổ sung trò chuyện nhóm và tin nhắn nâng cao đến 04/12
+Họp trực tuyến và ghi hình | 20/10 – 15/11/2026 | Bản đầu 08/10; ghi hình phía máy chủ 23/11, nâng lên 1080p 03/12
+Đăng nhập OAuth2 | 15/11 – 24/11/2026 | Bản đầu 27/10; siết chặt bảo mật từ 15/11 đến 24/11
+Giám sát vận hành | 24/11 – 10/12/2026 | Hợp nhất 23/11
+Trọng số thích ứng và trang phân tích | 10/12 – 22/12/2026 | Trọng số 20/12, trang phân tích 22/12
 Kiểm thử và viết báo cáo | 22/12/2026 – 01/01/2027 | Đang thực hiện
 !het
 
