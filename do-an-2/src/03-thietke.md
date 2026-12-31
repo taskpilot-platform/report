@@ -120,7 +120,7 @@ Chi phí | Chạy được trong gói miễn phí của các nhà cung cấp | M
 
 Riêng lưu lượng âm thanh và hình ảnh cuộc họp đi trực tiếp từ trình duyệt tới LiveKit Cloud, vì đi vòng qua backend chỉ làm tăng độ trễ mà không mang lại lợi ích. Mọi khóa bí mật dịch vụ đều giữ ở phía máy chủ. Khi trình duyệt cần kết nối LiveKit, backend chỉ cấp token ngắn hạn giới hạn đúng một phòng họp và một người dùng.
 
-!hinh context | diagrams/out/ch3_context.png | Bối cảnh hệ thống TaskPilot và các dịch vụ bên ngoài | 13.6
+!hinh context | diagrams/out/ch3_context.png | Bối cảnh hệ thống TaskPilot và các dịch vụ bên ngoài | 15.5
 
 ### Các module và ranh giới
 
